@@ -1,0 +1,15 @@
+[package]
+name = "spaceenv"
+version = "0.1.41"
+edition = "2021"
+publish = false
+autotests = false
+autoexamples = false
+autobenches = false
+license = "MIT AND LGPL-3.0-or-later"
+repository = "https://github.com/spacelibres/STKCraft-SpaceEnv"
+description = "Space environment data and models for scientific computing"
+
+[dependencies]
+stkcraft-time = "=0.1.30"
+libm = "=0.2.16"

@@ -1,0 +1,17 @@
+# Changelog
+
+## 0.1.41 — 2026-11-13
+
+- Refine public documentation to describe library interfaces and distribution
+  contents directly.
+- Clarify API comments while preserving runtime algorithms and all license
+  notices.
+- Keep version, dependency lockfile and source inventory consistent.
+
+## 0.1.40 — 2026-11-13
+
+Initial source release of explicit-input atmosphere, activity, magnetic-field,
+visibility, irradiance, historical radiation, parameterized ionosphere and
+particle-data modules. Includes English usage guides, the Albatross logo,
+component attribution and a file inventory. External environment datasets
+are supplied separately.

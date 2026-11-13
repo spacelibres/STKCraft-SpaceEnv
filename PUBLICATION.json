@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "version": "0.1.41",
+  "rust_toolchain": "1.99.1",
+  "documentation_language": "en",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "236c2ca5041ea9d36c13d01f069bdafea62eb787f94b89f352bc5736089189f4",
+      "bytes": 170
+    },
+    {
+      "path": ".github/workflows/build.yml",
+      "sha256": "4712be4e8a1908efac872f32cacdba86e07efe34aca216f6bd47c1f0e8d7a78b",
+      "bytes": 2479
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "1875c993749780c07b146d0074979e56fb114c1fe13b003783995d98d8258a10",
+      "bytes": 465
+    },
+    {
+      "path": "assets/ALBATROSS-LICENSE",
+      "sha256": "a3ca8db95c2a1ace00bb7d5accffd4bfa4de07a9b9325699c3cfa2f0f73d8890",
+      "bytes": 1100
+    },
+    {
+      "path": "assets/albatross.svg",
+      "sha256": "38363ec4746cca7198f6e5683f05bccc79bcd1cc7dbca3481a125237da25989b",
+      "bytes": 988520
+    },
+    {
+      "path": "assets/README.md",
+      "sha256": "102d0d6b9c74cb169d917165bd9e4e1c9d63c869f53d0494475641c69f7f793c",
+      "bytes": 788
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "b924b9f9b12ecb99d31be38958c78b29ea9a1fb94dcdc21653722dba6c42385b",
+      "bytes": 614
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "d2311ae65ffe5637873bb4c18fb3e0946088ed8121189f93e4822a5a05633ec5",
+      "bytes": 375
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "b76ef16435e9e922f122595155fdbce7f235058f43d6cdea08f48cc14618e2d1",
+      "bytes": 647
+    },
+    {
+      "path": "docs/DATA.md",
+      "sha256": "2dbfe3a484a5f27d016e441708311b8c5ee226665cbe4ae86044b3c29664edc1",
+      "bytes": 2713
+    },
+    {
+      "path": "docs/DISTRIBUTION.md",
+      "sha256": "582a7626ddbd65b86a7995822ad50dc95f68b147343db1980c3ecb98b8dbc418",
+      "bytes": 1359
+    },
+    {
+      "path": "docs/MODELS.md",
+      "sha256": "25ec0fe075a15e889ba8d3bd0e7c4185da4f7748121eaf012590ac219ee7b7e0",
+      "bytes": 5925
+    },
+    {
+      "path": "docs/VERSIONING.md",
+      "sha256": "3d3b1c8def2a2e9b9ff23344842b05c1a6cbbd7e8495536e634d11bef99ef21e",
+      "bytes": 1428
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "4d1c00d16f6f5c36446c0afffe3d3b4b10231103fba33740c321ab5d47644d0c",
+      "bytes": 1078
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "e993cab4c5209bb7b63b70e7f4a4166a996137c5976e97840242229e26f2eb1a",
+      "bytes": 740
+    },
+    {
+      "path": "README.md",
+      "sha256": "8447fd43121832e078c02d8175fd2bc9294c47c1de398725864430bbcd989dca",
+      "bytes": 6033
+    },
+    {
+      "path": "src/atmosphere/mod.rs",
+      "sha256": "ab0699b1922662cf6952f7e09ac1bd335fc95acece814ad15b7158ccba55fc91",
+      "bytes": 2152
+    },
+    {
+      "path": "src/atmosphere/nrlmsise00/coefficients.rs",
+      "sha256": "a4a293ffa56ff661a478ef34c39b4a11a31263ccadbd29a34e48fa4611db3fbb",
+      "bytes": 68139
+    },
+    {
+      "path": "src/atmosphere/nrlmsise00/engine.rs",
+      "sha256": "a7653e6ac8e7ab65b2f3c9265671b70b662e4250cb6fb9846105cc636919abd5",
+      "bytes": 47213
+    },
+    {
+      "path": "src/atmosphere/nrlmsise00/LICENSE-MIT",
+      "sha256": "255e36836970fa29e47a7f2062af27fe9574806846e25891545cd0157fb2bccf",
+      "bytes": 1071
+    },
+    {
+      "path": "src/atmosphere/nrlmsise00/mod.rs",
+      "sha256": "51209fd09f3c65c2cad8f8de21bcf5497bd1a8352357db45ce7f2bebbf53888d",
+      "bytes": 7266
+    },
+    {
+      "path": "src/debris/background.rs",
+      "sha256": "3d7b6019e2146e1615f188fe3c80f763bf6a67aa8f417706508f33ec429d42da",
+      "bytes": 12336
+    },
+    {
+      "path": "src/debris/cpe.rs",
+      "sha256": "816fd35ec7c3109014d227125ae16e5c521c8bc955d4e832d78b8d195f29282c",
+      "bytes": 8825
+    },
+    {
+      "path": "src/debris/master.rs",
+      "sha256": "311cb5c44e77d6a569539689deed84f8e51e29defb4628c3f001494e6bbb4be7",
+      "bytes": 41593
+    },
+    {
+      "path": "src/debris/meteoroid.rs",
+      "sha256": "c5a3b50e1cf79daf31d5d20101e331a1275e04b3808a90d09ada58e0e4222a20",
+      "bytes": 60987
+    },
+    {
+      "path": "src/debris/mod.rs",
+      "sha256": "733fe59efcebb761e97bdbe2b3b57a507796a4bf5112ae9a9f4aa4c9be85b82c",
+      "bytes": 2469
+    },
+    {
+      "path": "src/debris/random.rs",
+      "sha256": "3c724945a2f3e2008f34b28d4c76a790fdcd4ecdc45ace0c94a2d740a8c99ffc",
+      "bytes": 2675
+    },
+    {
+      "path": "src/debris/spectrum.rs",
+      "sha256": "0c5f41bdb48c84a595eb3c7ebb58aad347a38687f6a718272c8ddfbcc10cbf18",
+      "bytes": 8622
+    },
+    {
+      "path": "src/debris/track.rs",
+      "sha256": "1cb53af91ab2cc7b9a7ef4d2b15c2ced68662a514a90145b1c3d702cbea6ed80",
+      "bytes": 13948
+    },
+    {
+      "path": "src/debris/volume.rs",
+      "sha256": "c81bfacb7c93b0d109bff88c5ee08146bf48f752739397f5ca6baef285e51edf",
+      "bytes": 4349
+    },
+    {
+      "path": "src/eclipse.rs",
+      "sha256": "8035775ccb326bb636ff1b92451ad159d0298f20e47b2988f3559baa3a62446d",
+      "bytes": 4370
+    },
+    {
+      "path": "src/flux/celestrak.rs",
+      "sha256": "6ae67ec2ee7796716372951135adfc3d75e1a470d09dc99598f63797df35a153",
+      "bytes": 9472
+    },
+    {
+      "path": "src/flux/drivers.rs",
+      "sha256": "55cb8b94bc14cb8d63f81bd7f10635ad49b86da3ce0413275cd644e724fb89be",
+      "bytes": 13205
+    },
+    {
+      "path": "src/flux/mod.rs",
+      "sha256": "db952ab2109f286d8b4bdd5276bb73233985575f8977085c825a9a985ee97147",
+      "bytes": 672
+    },
+    {
+      "path": "src/flux/msis.rs",
+      "sha256": "fcd6ea0a7c137d682a0c7b28285dfdf38aa93d2eb51922f62b934352821a217e",
+      "bytes": 5260
+    },
+    {
+      "path": "src/flux/solmag.rs",
+      "sha256": "46f7f7326fb40f06dc781f379356fe275f06439abe7fa65eb83025dd2307152a",
+      "bytes": 9911
+    },
+    {
+      "path": "src/ionosphere/chapman.rs",
+      "sha256": "2e0e510658a51b537588b29579d467de868c2f1b28dcf00e78997e2720935d9b",
+      "bytes": 5033
+    },
+    {
+      "path": "src/ionosphere/mod.rs",
+      "sha256": "210cf400001f535b5e06d6792cbbeaf46810a61db6433d65c84f325481bc9a83",
+      "bytes": 104
+    },
+    {
+      "path": "src/irradiance/planetary.rs",
+      "sha256": "abe2e64e37366c25d257d2c50a6fb17364220556937b16ef783d716986fa5b20",
+      "bytes": 5915
+    },
+    {
+      "path": "src/irradiance.rs",
+      "sha256": "ee82cbd130a38f4b4b626b2fae9cea944fc95dc3b301093d1e1cf91713c1a033",
+      "bytes": 2799
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "f5a92381a58109df8123d3298628cdd4f009cd700072ae8ea85348023d685402",
+      "bytes": 633
+    },
+    {
+      "path": "src/magnetic/cof.rs",
+      "sha256": "cb538d6792d94443ef0c18ecc400167fea161960816718c839335734de7ea270",
+      "bytes": 14826
+    },
+    {
+      "path": "src/magnetic/dipole.rs",
+      "sha256": "0c2226d04c4650d4ced3ad3ab99c98f88444b55d968dd55fe71f8a0f874c92c6",
+      "bytes": 6803
+    },
+    {
+      "path": "src/magnetic/field.rs",
+      "sha256": "db784c521008430bed6227aea3e2b2f62804cacc8d09e13daccae9a27eb789c3",
+      "bytes": 8239
+    },
+    {
+      "path": "src/magnetic/mod.rs",
+      "sha256": "1ccafb7a0ee3d811ba793426454461041b6d241ebde019f541d29f438c72939a",
+      "bytes": 1251
+    },
+    {
+      "path": "src/radiation/ae8ap8.rs",
+      "sha256": "6a6f69f78c50d3ce78a3204135af751ce6a3f63c39e5c04c66b90118cdce0b58",
+      "bytes": 15551
+    },
+    {
+      "path": "src/radiation/LICENCE-LGPL-3.0",
+      "sha256": "c6a621ddf5b7ad1d9a2860ea80aad0df472b4c789b5560de53bd5e4eb5adf45e",
+      "bytes": 42860
+    },
+    {
+      "path": "src/radiation/mod.rs",
+      "sha256": "930c6ed76ba5d70cedca3c7331f03511c1cb243a85ec7fc37877e99f8d9aceff",
+      "bytes": 167
+    },
+    {
+      "path": "src/time.rs",
+      "sha256": "b67f837f29920e819092282957433ef52909a33f0216478abdbd67be73c0ed20",
+      "bytes": 1818
+    },
+    {
+      "path": "THIRD_PARTY.md",
+      "sha256": "b823fa0cc0f6a0e4d8331238d2aad8ad47cea192eef0e05badf4485a595832fa",
+      "bytes": 1751
+    }
+  ]
+}

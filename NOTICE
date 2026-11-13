@@ -1,0 +1,18 @@
+STKCraft-SpaceEnv
+Copyright (c) 2026 SpaceEnv contributors.
+
+Project-owned source is provided under the MIT license in LICENSE.
+Third-party components keep their original licenses and notices:
+
+NRLMSISE-00 adaptation: Copyright (c) 2025 Steven Michael, MIT.
+See src/atmosphere/nrlmsise00/LICENSE-MIT.
+
+AE-8/AP-8 adaptation: Copyright 1987 D. Bilitza, 2007 S. Bourdarie;
+Rust adaptation copyright 2026 SpaceEnv contributors, LGPL-3.0-or-later.
+See src/radiation/LICENCE-LGPL-3.0 and its source header.
+
+Albatross SVG: supplied from spacelibres/STKCraft_web.
+Its upstream MIT notice is retained in assets/ALBATROSS-LICENSE.
+
+See THIRD_PARTY.md for component boundaries. External model datasets and
+generated build artifacts are not included.

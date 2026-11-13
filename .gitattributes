@@ -1,0 +1,5 @@
+* text=auto eol=lf
+assets/albatross.svg -text
+assets/ALBATROSS-LICENSE -text
+src/atmosphere/nrlmsise00/LICENSE-MIT -text
+src/radiation/LICENCE-LGPL-3.0 -text -whitespace

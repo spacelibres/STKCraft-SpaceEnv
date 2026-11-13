@@ -1,0 +1,115 @@
+# Model coverage and numerical conventions
+
+This document describes the runtime modules in version 0.1.41. Public
+Rust types and error variants are the authoritative interface. This document lists implemented
+interfaces and their boundaries.
+
+## Neutral atmosphere
+
+`atmosphere::us1976` accepts finite geometric altitude in metres from 0 to
+70,000 inclusive and returns temperature, pressure and density. It is a
+restricted standard-atmosphere implementation, not a complete upper atmosphere.
+
+`atmosphere::nrlmsise00` accepts `Nrlmsise00Input`: day of year, UTC seconds,
+geodetic altitude in metres, latitude/longitude in radians, independently
+supplied local apparent solar time, and `Nrlmsise00Activity`. The wrapper accepts
+0–1000 km. It enables the standard physical switches; `Nrlmsise00Ap` selects
+daily Ap or the documented seven-slot history. It does not infer local solar
+time or replace activity with fallback values.
+
+The outputs distinguish GTD7 mass density from GTD7D effective density including
+anomalous oxygen. Species number densities are m^-3 and temperatures are K.
+Pressure, winds, drag coefficients and orbit evolution are not supplied by
+this model.
+
+## Activity and time
+
+`flux` parses CelesTrak and SOLMAG products while retaining measurement and
+quality distinctions. `F107Policy` explicitly selects measurement, mean,
+interpolation, applicability anchor, clock and lag. Time lags and UTC-day
+interpolation policies are separate. Missing data are errors, not invented
+measurements. `Nrlmsise00HistoryInputs` assembles the documented history input.
+
+`time::decimal_year_utc` provides the calendar adapter used by main-field
+models. Its documented treatment of leap seconds must not be confused with a
+general elapsed-time conversion.
+
+## Magnetic field
+
+`magnetic::MagneticModel::parse` reads supplied IGRF multi-epoch or WMM
+single-epoch COF coefficients. `Geodetic` uses WGS84 latitude/longitude in
+degrees and height in kilometres. Main-field components are north, east and
+down in tesla; spherical-harmonic reference radius is 6371.2 km. Evaluation
+uses the supported coefficient epochs and secular-variation interval and
+rejects unsupported dates rather than extrapolating indefinitely.
+
+`CenteredDipole` is a separate degree-one representation with ECEF position in
+metres and field in tesla. Its coordinates are not an automatic adapter to
+the historical magnetic coordinates used by AE-8/AP-8. Neither interface
+implements solar-wind compression, magnetotail physics or a general external
+magnetosphere.
+
+## Visibility and irradiance
+
+`eclipse::visibility` evaluates explicit observer, source and occluder spheres
+under the selected shadow geometry. `irradiance` supplies inverse-square direct
+solar irradiance, receiving-plane projection and uniform-sphere infrared/albedo
+models. Planetary albedo requires explicit quadrature tolerances and budget.
+These are environmental quantities, not spacecraft force or thermal solvers.
+
+## Historical trapped-particle radiation
+
+`radiation::Ae8Ap8Map::parse_ascii` consumes a caller-supplied model map.
+`integral_flux` accepts native historical `L`, `B/B0` and energy in MeV and
+returns omnidirectional integral flux in m^-2 s^-1 when available. A native
+zero/unavailable/below-resolution state is retained distinctly from an input
+or numerical error.
+
+The wrapper's L ranges are 1.2–12 for electrons and 1–11 for protons, with
+B/B0 in 1–1000. Energy limits follow the actual quantized map, not a rounded
+nominal endpoint. Known original AE8MIN record ordering is preserved in its
+specific context; arbitrary malformed maps are not silently sorted. No
+geographic adapter, differential spectrum, dose or device response is provided.
+
+This implementation is LGPL-3.0-or-later; see THIRD_PARTY.md.
+
+## Parameterized ionosphere
+
+`ionosphere::ChapmanAlpha` takes explicit peak number density, peak height and
+scale height. It returns density and a finite-bound vertical integral. TEC is
+in m^-2, not automatically TECU. This is not IRI, a global map, a slant-path
+ray tracer or a communication-link model.
+
+## Debris and meteoroids
+
+`MasterPopulation` reads the supported MASTER PRB container, its 70 size
+thresholds, probability tables and allocated spatial-density layers. Effective
+height and declination grids come from each file's header; allocated padding
+must not be read as additional physical cells. Density contributions are
+km^-3 per native size bin. Probability weights and discrete input sample
+counts are not global physical object counts.
+
+`CpmBackground` queries the verified CPM background layout from explicit
+geocentric radius and equatorial direction, with caller-supplied solar model
+phase. Its supported consumer prefix contains 72 x 36 direction groups per
+cell/class; unknown tail groups are retained without assigning new physical
+meaning. Returned group scales are not a complete corrected orbital flux
+spectrum. `GruenBackground` supplies its documented spherical-target integral
+flux convention. `StreamTable`, spectrum and CPE readers remain separate.
+
+Track helpers operate on caller-supplied sample tables. They do not propagate
+an orbit. The three-LCG/97-slot `MasterUniformRng` is a bounded uniform-core
+helper, not a complete implementation of MASTER's distribution API or call
+scheduling. The older `Ranmar` name remains a deprecated compatibility alias.
+
+Complete arbitrary-orbit integration, all MASTER/MIDAS processing modes,
+collision probability, impact damage and compliance verification are outside
+the implemented public environment interface.
+
+## Verification scope
+
+Supported input domains and error states are part of each public interface.
+File-format validation, numerical comparison and observational accuracy are
+different properties. A successful parse or build is not evidence of complete
+coverage of an original model family. The limitations above remain applicable
+when modules are combined.

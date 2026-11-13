@@ -1,0 +1,56 @@
+name: Production source and documentation
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Verify public inventory and version
+        shell: python
+        run: |
+          import hashlib, json, os, pathlib, subprocess, tomllib
+          root = pathlib.Path(".")
+          inventory = json.loads((root / "PUBLICATION.json").read_text())
+          version = tomllib.loads((root / "Cargo.toml").read_text())["package"]["version"]
+          assert inventory["version"] == version
+          lock = tomllib.loads((root / "Cargo.lock").read_text())
+          assert next(p["version"] for p in lock["package"] if p["name"] == "spaceenv") == version
+          assert f"**{version}**" in (root / "README.md").read_text()
+          assert f"v{version}" in (root / "docs/VERSIONING.md").read_text()
+          tracked = set(subprocess.check_output(["git", "ls-files"], text=True).splitlines())
+          expected = {item["path"] for item in inventory["files"]}
+          assert tracked == expected | {"PUBLICATION.json"}, "unapproved public files"
+          forbidden = {"tests", "examples", "benches", "data", "research", "tools", "output", "target"}
+          for item in inventory["files"]:
+              path = pathlib.Path(item["path"])
+              assert path.parts[0] not in forbidden
+              content = path.read_bytes()
+              assert hashlib.sha256(content).hexdigest() == item["sha256"], path
+              text = content.decode("utf-8")
+              assert not any(0x3400 <= ord(c) <= 0x9FFF for c in text), path
+              if path.suffix == ".rs":
+                  assert "#[test]" not in text and "#[cfg(test)]" not in text, path
+          ref = os.environ.get("GITHUB_REF", "")
+          if ref.startswith("refs/tags/"):
+              assert ref == f"refs/tags/v{version}", "tag/package version mismatch"
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal --component clippy,rustfmt
+          rustup default 1.99.1
+      - run: cargo fmt --check
+      - run: cargo check --locked --lib
+      - run: cargo clippy --locked --lib -- -D warnings
+      - name: Build API documentation
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --locked --no-deps

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.43 — 2026-12-18
+
+- Require verified milestones to be committed and pushed, with remote verification.
+- Document quantitative debris-density interpretation and scientific color scales.
+
 ## 0.1.42 — 2026-12-18
 
 - Add the shared spacelibre interface stylesheet for the local viewer.

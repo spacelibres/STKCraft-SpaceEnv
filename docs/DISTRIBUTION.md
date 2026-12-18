@@ -10,6 +10,7 @@ records each file's SHA-256; it does not recursively hash itself.
 - English API/model/data guidance, version policy and changelog.
 - Complete project and third-party license notices.
 - The supplied Albatross SVG with its original attribution.
+- Shared viewer interface styles in `web/spaceenv.css`.
 
 ## Not included
 

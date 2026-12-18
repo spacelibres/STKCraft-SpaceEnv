@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.42 — 2026-12-18
+
+- Add the shared spacelibre interface stylesheet for the local viewer.
+- Standardize interface hierarchy, contrast and responsive controls.
+- Preserve runtime algorithms and dataset distribution boundaries.
+
 ## 0.1.41 — 2026-11-13
 
 - Refine public documentation to describe library interfaces and distribution

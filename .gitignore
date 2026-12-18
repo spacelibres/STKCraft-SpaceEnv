@@ -36,3 +36,6 @@
 *.cpe
 *.prm
 *.str
+
+!/web/
+!/web/**

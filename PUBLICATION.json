@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.1.41",
+  "version": "0.1.42",
   "rust_toolchain": "1.99.1",
   "documentation_language": "en",
   "files": [
@@ -16,8 +16,8 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "1875c993749780c07b146d0074979e56fb114c1fe13b003783995d98d8258a10",
-      "bytes": 465
+      "sha256": "dbe23379bd31a8e1aee65c71a7e8f2f8afddb600ae672f7c8a9635c9e896b9d0",
+      "bytes": 482
     },
     {
       "path": "assets/ALBATROSS-LICENSE",
@@ -36,18 +36,18 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "b924b9f9b12ecb99d31be38958c78b29ea9a1fb94dcdc21653722dba6c42385b",
+      "sha256": "d2ab18026e87aba901dedc0c3d407c2aabc6ddf8d71ffed18dbdf4e35a638667",
       "bytes": 614
     },
     {
       "path": "Cargo.toml",
-      "sha256": "d2311ae65ffe5637873bb4c18fb3e0946088ed8121189f93e4822a5a05633ec5",
+      "sha256": "e1f0008a957fc385810be64325194b299a485e01ec275688bac404849d9bc234",
       "bytes": 375
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "b76ef16435e9e922f122595155fdbce7f235058f43d6cdea08f48cc14618e2d1",
-      "bytes": 647
+      "sha256": "585d8f9b04f970bc98a126d6df7317f4d2c5b192761826c9a0ed499cc240f700",
+      "bytes": 881
     },
     {
       "path": "docs/DATA.md",
@@ -56,17 +56,17 @@
     },
     {
       "path": "docs/DISTRIBUTION.md",
-      "sha256": "582a7626ddbd65b86a7995822ad50dc95f68b147343db1980c3ecb98b8dbc418",
-      "bytes": 1359
+      "sha256": "683ebe267f21a0fa1b1fd964e7b75b142e9aa5ccd22771c9996e4f7b4cbb11ab",
+      "bytes": 1415
     },
     {
       "path": "docs/MODELS.md",
-      "sha256": "25ec0fe075a15e889ba8d3bd0e7c4185da4f7748121eaf012590ac219ee7b7e0",
+      "sha256": "ad07f984504a7660c0ce4c2bcfb2ef6a219e3128bba5a30ca953c777fd97fe72",
       "bytes": 5925
     },
     {
       "path": "docs/VERSIONING.md",
-      "sha256": "3d3b1c8def2a2e9b9ff23344842b05c1a6cbbd7e8495536e634d11bef99ef21e",
+      "sha256": "44f21749109cba0d0cdf59172a8943a7f312e0090e7d36d8a795b4447df25ab7",
       "bytes": 1428
     },
     {
@@ -81,7 +81,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "8447fd43121832e078c02d8175fd2bc9294c47c1de398725864430bbcd989dca",
+      "sha256": "843747283ffa226b7d146babad5c8685e643318aeabdb9794f4a69dc2c5966fd",
       "bytes": 6033
     },
     {
@@ -253,6 +253,16 @@
       "path": "THIRD_PARTY.md",
       "sha256": "b823fa0cc0f6a0e4d8331238d2aad8ad47cea192eef0e05badf4485a595832fa",
       "bytes": 1751
+    },
+    {
+      "path": "web/README.md",
+      "sha256": "f7925b847d4760756e03f1fa10145f2fbeac5952fcadf8da97116f5babadb72d",
+      "bytes": 648
+    },
+    {
+      "path": "web/spaceenv.css",
+      "sha256": "b743f8be649a293c029a1d2bb80011e87031d4d96bbdc4b86b3830960c28b476",
+      "bytes": 2999
     }
   ]
 }

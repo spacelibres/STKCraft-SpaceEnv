@@ -6,3 +6,4 @@ src/radiation/LICENCE-LGPL-3.0 -text -whitespace
 
 # Preserve the external license notice verbatim, including original whitespace.
 models/glow/Glowlicense.txt -text -whitespace
+models/ovationprime/EXTERNAL-LGPL-3.0 -text -whitespace

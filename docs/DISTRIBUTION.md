@@ -62,3 +62,11 @@ license notice, without external model source, tables, datasets or binaries.
 The external GLOW academic research terms remain applicable; the project's
 MIT license does not grant broader rights to that model. Generated local
 emission profiles, tests and screenshots are excluded from publication.
+
+## Optional precipitation interface
+
+`models/ovationprime` contains original explicit-input interface/driver code
+and an unchanged LGPL license notice only. External model source, coefficient
+tables, reader checkouts, compatibility packages, raw OMNI products, generated
+grids, numerical fixtures and tests are excluded. Original GLOW moment
+reconstruction code does not imply a bundled global optical dataset.

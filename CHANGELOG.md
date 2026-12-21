@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.56 — 2026-12-21
+
+- Add explicit-input OP2010 electron energy/number grids via separately obtained pinned coefficients.
+- Preserve native correction diagnostics and document coefficient-bin centres and NOAA southern seasonal phase.
+- Add source-labelled OMNI minute coupling averages with visible joint coverage and missing values.
+- Add conditional finite-bin spectral reconstruction conserving both moments and a verified native-spectrum GLOW input.
+- Keep incompatible spectra rejected; do not imply a completed global optical reconstruction or independent optical validation.
+
 ## 0.1.55 — 2026-12-21
 
 - Add explicit-input, isolated-process volume-emission columns through a separately obtained pinned GLOW model.

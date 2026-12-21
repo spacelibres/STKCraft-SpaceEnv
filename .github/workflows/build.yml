@@ -120,3 +120,19 @@ jobs:
           assert abs(result["native_power_w_m2"] - 28.0) < 1e-12
           assert WAVELENGTHS_NM[7] == 346.6 and callable(build_runner) and callable(read_ssj)
           PY
+
+      - name: Check optional precipitation interface and moment conservation
+        run: |
+          python3 - <<'PYTHON'
+          import math
+          from models.ovationprime import evaluate
+          from models.ovationprime.driver import newell_coupling, seasonal_day
+          from models.glow.moments import reconstruct
+          assert callable(evaluate) and seasonal_day(355, 'S') == 172
+          assert newell_coupling(0., 5., 400.) == 0.
+          q = 150. * 2e12 * 1.602176634e-19
+          result = reconstruct([100., 200., 400.], [20., 20., 20.],
+              [dict(energy_w_m2=q, number_m2_s=2e12, shape='monoenergetic')], (50., 500.))
+          assert math.isclose(result['native_power_w_m2'], q, rel_tol=1e-12)
+          assert math.isclose(result['native_number_m2_s'], 2e12, rel_tol=1e-12)
+          PYTHON

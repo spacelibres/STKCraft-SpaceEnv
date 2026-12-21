@@ -71,3 +71,11 @@ External numerical source, tables and binaries are not redistributed.
 The pinned source identity is in [PROVENANCE.json](models/glow/PROVENANCE.json).
 The optional CDF reader uses cdflib (MIT) and NumPy (BSD-3-Clause), installed
 separately; no DMSP product, optical profile or third-party data is bundled.
+
+The optional OP2010 interface uses separately obtained OvationPyme (LGPL-3.0)
+and nasaomnireader (MIT). Their pinned identities and external-file hashes are
+in [PROVENANCE.json](models/ovationprime/PROVENANCE.json); the original LGPL
+notice is preserved in [EXTERNAL-LGPL-3.0](models/ovationprime/EXTERNAL-LGPL-3.0).
+No upstream numerical code, coefficients or dependency packages are bundled.
+The optional scientific dependencies retain their licenses in their own
+distributions. NASA OMNI CDF inputs are supplied by the caller.

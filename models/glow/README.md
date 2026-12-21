@@ -121,3 +121,21 @@ rebinning, and exercised real CDF field identity and missing-value handling.
 That confirms interface/numerical correspondence, not independent optical
 validation. The native model, external inputs and conservative input-quality
 policies must be distinguished when interpreting a result.
+
+## Conditional spectra from precipitation moments
+
+`moments.reconstruct(centres_ev, widths_ev, components, band_ev=(30,30000))`
+accepts explicit hemispheric energy flux (W m^-2) and number flux (m^-2 s^-1).
+Every component specifies `shape`: `maxwellian` or `monoenergetic`. It uses
+complete native bins inside the chosen band and assumes zero outside it.
+A positive Maxwellian scale is fitted on that finite grid; a monoenergetic
+component splits between adjacent centres. Both energy and number moments are
+conserved, without silently clamping a mean energy or dropping a component.
+Incompatible moments or an unattainable finite-band shape are rejected.
+
+Pass the result as `native_spectrum=` to `GlowRunner.evaluate`, instead of
+energy knots. Exact grid identity, nonnegative flux and incident power are
+checked again before execution. This is a conditional spectral assumption,
+not a unique inference from two moments. In particular, a wave component is
+not known to be Maxwellian merely because that shape can match its moments.
+No global coordinate mapping or optical volume is supplied automatically.

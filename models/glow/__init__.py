@@ -104,7 +104,7 @@ class GlowRunner:
 
     def evaluate(self, *, utc, latitude_deg, longitude_deg, f107_observed_sfu,
                  f107_previous_observed_sfu, f107_center81_observed_sfu, ap_daily,
-                 energy_ev, hemispheric_energy_flux_w_m2_ev):
+                 energy_ev=None, hemispheric_energy_flux_w_m2_ev=None, native_spectrum=None):
         """Run one static column with all activity and precipitation explicit."""
         if not isinstance(utc, str) or not utc.endswith('Z'):
             raise ValueError('UTC requires explicit Z suffix')
@@ -117,7 +117,20 @@ class GlowRunner:
         if not -90 <= lat <= 90 or not -180 <= lon <= 180 or min(f,fp,fa) <= 0 or not 0 <= ap <= 400:
             raise ValueError('invalid explicit environment inputs')
         centres, widths = zip(*self.grid)
-        spectrum = rebin_energy_flux(energy_ev, hemispheric_energy_flux_w_m2_ev, centres, widths)
+        if native_spectrum is not None:
+            if energy_ev is not None or hemispheric_energy_flux_w_m2_ev is not None:
+                raise ValueError('choose knots or an explicit native spectrum')
+            spectrum=dict(native_spectrum)
+            if spectrum.get('native_centres_ev')!=list(centres) or spectrum.get('native_widths_ev')!=list(widths):
+                raise ValueError('native spectrum grid does not match this external model')
+            vector=[_finite(v,'native flux') for v in spectrum['native_number_flux_cm2_s_ev']]
+            if len(vector)!=len(centres) or min(vector)<0:raise ValueError('invalid native incident spectrum')
+            spectrum['native_number_flux_cm2_s_ev']=vector
+            power=sum(p*c*w*_EV_J*1e4 for p,c,w in zip(vector,centres,widths))
+            if not math.isclose(power,_finite(spectrum['source_power_w_m2'],'incident power'),rel_tol=3e-6,abs_tol=0.):raise ValueError('inconsistent supplied native power')
+            spectrum['native_power_w_m2']=power
+        else:
+            spectrum = rebin_energy_flux(energy_ev, hemispheric_energy_flux_w_m2_ev, centres, widths)
         day = time.timetuple().tm_yday
         sec = time.hour*3600+time.minute*60+time.second+time.microsecond/1e6
         # IRI-90 uses a 50-character filename buffer. Keep paths relative to

@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.55. Public
+This document describes the runtime modules in version 0.1.56. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -256,3 +256,14 @@ states and E=0. It is outside the Rust environment library: callers retain
 initial conditions, scheduling, boundary events and interpretation. Computed
 test-particle paths are distinct from field-line direction cues, measured
 particle observations, flux distributions and auroral emission models.
+
+## Optional electron precipitation moments
+
+[models/ovationprime](../models/ovationprime/README.md) calls a separately
+obtained pinned OP2010 electron model with explicit coupling and UTC. It
+returns three components in both hemispheres with SI energy and number flux,
+coefficient-bin coordinates, visible native corrections and a documented
+NOAA seasonal-phase correction. It is distinct from the probability reader
+and does not supply optical brightness or geodetic altitude mapping.
+The GLOW adapter additionally supports explicitly assumed, moment-conserving
+finite-bin spectra; incompatible moments are rejected.

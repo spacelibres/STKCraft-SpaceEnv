@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.58 — 2026-12-21
+
+- Add calibrated five-telescope differential electron/proton readers with explicit per-MeV SI density units.
+- Preserve native averaging support, energy calibration, uncertainty and channel-level quality without angular or energy integration.
+- Retain counter-support discrepancies as explicit, excluded records instead of discarding an otherwise usable day.
+- Verify a fixed five-day native-array audit and correct shared display-radius conversion in local scientific review layers.
+
 ## 0.1.57 — 2026-12-21
 
 - Add explicit same-UTC AACGM-v2 helpers for conditional fixed-geodetic column placement and inverse queries.

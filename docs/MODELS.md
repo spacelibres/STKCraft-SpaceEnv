@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.57. Public
+This document describes the runtime modules in version 0.1.58. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -272,3 +272,8 @@ The optional GLOW geographic helpers use explicit same-UTC AACGM-v2 placement
 at 110 km with returned coefficient identity and fit roundtrip errors. They
 assign fixed geodetic columns, without claiming modern transport-field
 coupling or an optical-observation reconstruction.
+
+The GOES scientific reader also retains calibrated differential E1-E10/P1-P11
+spectra, separate telescope responses and per-channel quality. Differential
+and integral energy support and angular units remain distinct; no automatic
+omnidirectional or global reconstruction is performed.

@@ -197,3 +197,85 @@ def read_magnetometer(path):
             'good_quality_mask':mask,'good_quality_value':expected,
             'time_support':'published timestamp; one-minute average, exact bounds not provided here',
             'sha256':hashlib.sha256(Path(path).read_bytes()).hexdigest()}
+
+
+def read_mpsh_differential(path):
+    """Read calibrated five-minute E1-E10/P1-P11 directional spectra.
+
+    Spectra remain five separate telescope responses. Effective centres are
+    not interchangeable with response edges. Only protons have published
+    lower/upper energies in this reviewed product; electron edges remain None.
+    No angular integration, spectral interpolation or band integration occurs.
+    """
+    with netCDF4.Dataset(path) as f:
+        if '5-minute Flux Averages' not in f.title:raise ValueError('require reviewed five-minute MPS-HI product')
+        times,satellite=_times(f,300),_platform(f)
+        records=_require(f,'L1bRecordsInAvg',('time',));yaw=_require(f,'yaw_flip_flag',('time',))
+        eclipse=_require(f,'EclipseFlag',('time',));lut=_integer(f['ExpectedLUTNotFound'][...])
+        if '1 if all input' not in f['ExpectedLUTNotFound'].long_name:raise ValueError('unreviewed LUT convention')
+        last_preprovisional={16:'2017-12-15',17:'2018-10-15',18:'2022-09-01',19:'2024-11-27'}
+        species_data={}
+        for species,nchannels,unit in [('Electron',10,'electrons'),('Proton',11,'protons')]:
+            axis=species.lower()+'_diff_chans';dims=('time','telescopes',axis);edims=('telescopes',axis)
+            native_unit=unit+'/(cm^2 sr keV s)'
+            flux=_require(f,'AvgDiff'+species+'Flux',dims,native_unit)
+            uncertainty=_require(f,'AvgDiff'+species+'FluxUncert',dims,native_unit)
+            energy=_require(f,'Diff'+species+'EffectiveEnergy',edims,'keV')
+            valid=_require(f,'Diff'+species+'ValidL1bSamplesInAvg',dims)
+            counters={k:_require(f,'Diff'+species+'DQF'+k+'Sum',dims) for k in ('dtc','oob','err')}
+            for k in counters:
+                if 'threshold exceeded' not in f['Diff'+species+'DQF'+k+'Sum'].long_name:
+                    raise ValueError('unreviewed differential quality-counter convention')
+            if flux.shape!=(len(times),5,nchannels) or energy.shape!=(5,nchannels):raise ValueError('unexpected differential channel count')
+            lower=upper=None
+            if species=='Proton':
+                lower=_require(f,'DiffProtonLowerEnergy',edims,'keV');upper=_require(f,'DiffProtonUpperEnergy',edims,'keV')
+            species_data[species.lower()]=dict(flux=flux,uncertainty=uncertainty,energy=energy,valid=valid,counters=counters,lower=lower,upper=upper,nchannels=nchannels)
+        frames=[]
+        for i,t in enumerate(times):
+            total,y,e=_integer(records[i]),_integer(yaw[i]),_integer(eclipse[i])
+            if y is not None and y not in (0,1,2):raise ValueError('unreviewed yaw code')
+            common=[]
+            if not total:common.append('total input-record count unavailable')
+            if t.date().isoformat()<=last_preprovisional[satellite]:common.append('pre-provisional DQFs unreliable')
+            if lut!=1:common.append('LUT match not confirmed')
+            if y not in (0,2):common.append('yaw orientation unavailable')
+            if e is None or e!=0:common.append('eclipse flagged or unknown')
+            telescopes=[]
+            for telescope in range(5):
+                item={'telescope':telescope+1}
+                for species,d in species_data.items():
+                    channels=[]
+                    for k in range(d['nchannels']):
+                        v,u,energy=(_value(d['flux'][i,telescope,k]),_value(d['uncertainty'][i,telescope,k]),_value(d['energy'][telescope,k]))
+                        count=_integer(d['valid'][i,telescope,k]);q={name:_integer(a[i,telescope,k]) for name,a in d['counters'].items()}
+                        if count is not None and total is not None and count>total:raise ValueError('valid count exceeds total')
+                        if any(x is not None and total is not None and x>total for x in q.values()):raise ValueError('quality count exceeds total input records')
+                        counter_support_unresolved=any(x is not None and count is not None and x>count for x in q.values())
+                        lo=_value(d['lower'][telescope,k]) if d['lower'] is not None else None
+                        hi=_value(d['upper'][telescope,k]) if d['upper'] is not None else None
+                        if lo is not None and hi is not None and (lo<=0 or hi<=lo):raise ValueError('invalid published energy edges')
+                        if energy is not None and energy<=0:raise ValueError('nonpositive effective energy')
+                        reasons=list(common)
+                        if v is None or v<0:reasons.append('missing or negative flux')
+                        if u is None or u<0:reasons.append('missing uncertainty')
+                        if energy is None:reasons.append('missing effective energy')
+                        if species=='proton' and (lo is None or hi is None):reasons.append('missing published proton energy edges')
+                        if not count:reasons.append('no valid contributing samples')
+                        if any(x is None or x>0 for x in q.values()):reasons.append('quality counters nonzero or unknown')
+                        if counter_support_unresolved:reasons.append('quality counter exceeds valid flux sample count; aggregation support unresolved')
+                        channels.append(dict(channel=k+1,effective_energy_mev=None if energy is None else energy/1000,
+                                             lower_energy_mev=None if lo is None else lo/1000,upper_energy_mev=None if hi is None else hi/1000,
+                                             flux_m2_s_sr_mev=None if v is None else v*1e7,
+                                             uncertainty_m2_s_sr_mev=None if u is None else u*1e7,
+                                             valid_samples=count,quality_counts=q,quality_counts_exceed_valid_samples=counter_support_unresolved,strict_reference_usable=not reasons,reasons=reasons))
+                    item[species+'s']=channels
+                telescopes.append(item)
+            frames.append(dict(start_utc=_iso(t),end_utc=_iso(t+timedelta(minutes=5)),representative_utc=_iso(t+timedelta(seconds=150)),
+                               total_records=total,yaw_flip_flag=y,eclipse_flag=e,telescopes=telescopes))
+    return dict(kind='goes-mpsh-differential-spectra',satellite=satellite,frames=frames,
+                flux_unit='m^-2 s^-1 sr^-1 MeV^-1',energy_unit='MeV',nominal_full_cone_angle_deg=30,lut_matched=lut==1,
+                electron_edges='not provided by this reviewed product; not inferred from effective centres',
+                proton_edges='published telescope-dependent lower/upper response-band energies, not an ideal top-hat response',
+                quality_policy='strict zero counters, not a provider validity definition',
+                angular_integration=None,energy_integration=None,sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest())

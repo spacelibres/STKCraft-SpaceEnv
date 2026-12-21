@@ -82,3 +82,44 @@ Local checks exercise civil UTC timing, midpoint support, km/m conversion,
 effective thresholds, SI angular flux units, quality-counter exclusion and
 valid correction bits. Real-product diagnostics retain input SHA256 identities.
 These checks do not prove complete observational validation of all models.
+
+## Differential electron and proton spectra
+
+`read_mpsh_differential(path)` reads the reviewed five-minute product's
+E1-E10 electron and P1-P11 proton channels, separately for all five telescopes.
+It returns native averaging windows and midpoint representative times in
+`frames`, with calibrated centres in **MeV**, flux and provider quadrature
+uncertainty in **m^-2 s^-1 sr^-1 MeV^-1**. The native cm^-2 keV^-1 density
+converts by **10^7**, unlike the integral channel's 10^4 conversion.
+
+Electron effective energies are telescope-specific calibration values, not
+invented energy edges. The reviewed product does not provide calibrated
+per-telescope electron edges; both edge fields remain `None`. Proton edges
+are preserved from the product, but their response-band bounds do not imply
+an ideal rectangular response. No energy integration or interpolation is
+performed. The reader does not infer pitch angles, angular distributions,
+omnidirectional flux, particle orbits or a global radiation map.
+
+Every channel retains flux, uncertainty, valid sample count, all three quality
+counters and its own strict-subset decision. A flagged channel does not erase
+another valid channel or the day. A zero flux remains zero; masked values
+remain `None`. Nonzero/unknown counters, unavailable calibration/uncertainty,
+pre-provisional periods and unconfirmed global status remain excluded.
+The subset is a conservative interface policy, not NOAA's validity definition.
+
+Some 2024-05-08 differential records have 300 quality-trigger counts but only
+293 valid flux samples, despite the counter description referring to valid
+contributing samples. Such records retain both native counts and an explicit
+`quality_counts_exceed_valid_samples` diagnostic; their aggregation support
+is unresolved and they are excluded from the strict subset. Counts are not
+clamped or converted to a bad-sample fraction. Counts above total input records
+remain a rejected input contract. Quality flags are not independent events.
+
+Local verification covered a fixed five-day interval, 2024-05-08 through
+2024-05-12: **151,200 differential channel records** checked directly against
+native NetCDF arrays, including units, calibrated energies and masks. On
+2024-05-10, 3,566 electron and 2,476 proton channel records met the strict
+subset, while none of the 1,440 E11 integral records did. This does not make
+the accepted lower-energy spectra an AE8/AP8 omnidirectional validation.
+Instrument response, energy support and particle populations still matter.
+Raw products, tests and local review figures are not bundled.

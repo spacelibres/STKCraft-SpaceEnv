@@ -75,3 +75,7 @@ AACGM-v2 coefficient packages, global calculation checkpoints, signed optical
 volumes, display regrids and local interface tests remain excluded. Public
 GLOW geographic helpers are original interface code, not a bundled global
 optical dataset or a replacement for separately licensed numerical models.
+
+The differential GOES reader adds original parsing/validation code only. The
+five-day source audit, downloaded NetCDF products, generated spectra, coordinate
+review tools, screenshots and local viewer remain outside this distribution.

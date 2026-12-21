@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.54. Public
+This document describes the runtime modules in version 0.1.55. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -232,6 +232,19 @@ source grid and a fixed 0..100 percent scale. Nearest-node queries wrap
 longitude and explicitly report ambiguous polar rows. This adapter does not
 run OVATION or compute precipitation, optical emissions, curtains, viewing
 conditions or particle dynamics. It uses only the Python standard library.
+
+## Optional conditional emission columns
+
+[models/glow](../models/glow/README.md) interfaces to separately obtained
+NCAR GLOW 0.981 using explicit UTC, geodetic position, activity and incident
+hemispheric electron spectra. It returns native altitude profiles, 15 emission
+channels in photons m^-3 s^-1, Rayleigh columns and transport diagnostics.
+The original interface is MIT; the external model has a separate academic
+research license and is not bundled. Native backgrounds are historical,
+including IRI-90 and a 1973 POGO transport dip, not modern IGRF/T96.
+The optional SSJ CDF reader retains directional flux, uncertainty and source
+support; no angular integration or global/optical reconstruction is automatic.
+OVATION probability does not provide the height or brightness of these columns.
 
 
 ## Separate downstream particle application

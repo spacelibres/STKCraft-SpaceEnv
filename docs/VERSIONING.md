@@ -1,6 +1,6 @@
 # Version policy
 
-Current release: **0.1.54**, Git tag **v0.1.54**.
+Current release: **0.1.55**, Git tag **v0.1.55**.
 
 1. `Cargo.toml`, the root package in `Cargo.lock`, `PUBLICATION.json`, the
    README's version/pinned dependency tag, the annotated Git tag and the GitHub

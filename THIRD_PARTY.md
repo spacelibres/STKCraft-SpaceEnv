@@ -62,3 +62,12 @@ forecast payload or upstream plotting code; it does not imply endorsement.
 The separate magnetic-only particle application is original MIT code. It cites
 published Boris-method descriptions and NIST CODATA 2022/SI constants without
 copying numerical implementations or introducing a scientific-code dependency.
+
+The optional GLOW interface is original MIT code, but its external NCAR GLOW
+0.981 dependency is governed by the [GLOW academic research license](models/glow/Glowlicense.txt),
+which is not MIT and limits use to research, academic and nonprofit purposes
+with additional terms. The original agreement is preserved as a notice.
+External numerical source, tables and binaries are not redistributed.
+The pinned source identity is in [PROVENANCE.json](models/glow/PROVENANCE.json).
+The optional CDF reader uses cdflib (MIT) and NumPy (BSD-3-Clause), installed
+separately; no DMSP product, optical profile or third-party data is bundled.

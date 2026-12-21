@@ -6,7 +6,7 @@
 
 **Explicit-input space-environment models and data readers for scientific computing in Rust.**
 
-Version **0.1.54** · Rust 2021 · GitHub source distribution
+Version **0.1.55** · Rust 2021 · GitHub source distribution
 
 SpaceEnv is a foundation library alongside time and geometry libraries. It
 answers environment questions from explicit model inputs, coefficients and
@@ -18,7 +18,7 @@ Pin the reviewed Git tag in your application's `Cargo.toml`:
 
 ```toml
 [dependencies]
-spaceenv = { git = "https://github.com/spacelibres/STKCraft-SpaceEnv.git", tag = "v0.1.54" }
+spaceenv = { git = "https://github.com/spacelibres/STKCraft-SpaceEnv.git", tag = "v0.1.55" }
 ```
 
 ```rust
@@ -45,7 +45,7 @@ disabled; use the Git dependency above.
 | --- | --- | --- |
 | `atmosphere` | US1976 subset; NRLMSISE-00 neutral species, temperatures and mass densities | US1976: geometric 0–70 km; NRLMSISE-00 wrapper: 0–1000 km, standard physical switches and explicit activity |
 | `flux` | SOLMAG and CelesTrak readers; explicit F10.7 policies and NRLMSISE-00 history inputs | No silent observed/predicted substitution, gap filling or activity fallback |
-| `magnetic` | IGRF/WMM COF parsing, main-field evaluation and centered-dipole coordinates | Supply coefficients and epoch; not an external magnetosphere model |
+| `magnetic` | IGRF/WMM NED and full ECEF fields; adaptive field-line tracing; explicit GSM composition; statistical boundary geometry | Supply coefficients, epoch and frames; external T96 is optional and statistical boundaries remain independent |
 | `eclipse` | Solar visibility using explicit spherical-source/occluder geometry | Geometry only; no ephemeris or propagation |
 | `irradiance` | Direct solar, receiving-plane projection, uniform-sphere infrared and Lambertian albedo | Explicit geometry and parameters; not surface temperature or a force model |
 | `radiation` | Historical AE-8/AP-8 map parsing and omnidirectional integral flux | Native historical `L`, `B/B0` and MeV inputs; no automatic modern-field coordinate conversion |
@@ -55,6 +55,11 @@ disabled; use the Git dependency above.
 
 Read [model coverage and conventions](docs/MODELS.md) before combining modules.
 Availability of a parser is not evidence of complete physical-model coverage.
+
+The optional [GLOW interface](models/glow/README.md) supplies conditional
+volume-emission columns through a separately obtained historical model. Its
+external academic research license remains distinct from this project's MIT
+interface code. No external model, table or observation product is bundled.
 
 ## Data and units
 
@@ -72,7 +77,7 @@ and several raw MASTER accessors retain documented native units. Read
 ## Build and API documentation
 
 ```sh
-git clone --branch v0.1.54 https://github.com/spacelibres/STKCraft-SpaceEnv.git
+git clone --branch v0.1.55 https://github.com/spacelibres/STKCraft-SpaceEnv.git
 cd STKCraft-SpaceEnv
 cargo check --locked --lib
 cargo doc --locked --no-deps
@@ -99,7 +104,7 @@ the library does not establish observational accuracy or complete model coverage
 ## Version and compatibility
 
 `Cargo.toml`, `Cargo.lock`, this README, `PUBLICATION.json`, the annotated Git
-tag and the GitHub release must agree on **0.1.54**. Published tags are
+tag and the GitHub release must agree on **0.1.55**. Published tags are
 immutable. This is a `0.x` API; compatibility changes and limitations are
 recorded in [CHANGELOG.md](CHANGELOG.md). See [versioning](docs/VERSIONING.md).
 

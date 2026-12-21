@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.55 — 2026-12-21
+
+- Add explicit-input, isolated-process volume-emission columns through a separately obtained pinned GLOW model.
+- Preserve native altitude, SI photon rates, Rayleigh quadrature, transport diagnostics and historical-background identity.
+- Add an optional DMSP SSJ CDF electron reader retaining directional energy flux, source uncertainty and geocentric support.
+- Document spectral truncation, conditional angular assumptions and the external model's separate academic research license.
+
 ## 0.1.54 — 2026-12-21
 
 - Use an opaque pure-black scientific canvas and matching page and panel backgrounds.

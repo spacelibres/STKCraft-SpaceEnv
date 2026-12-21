@@ -55,3 +55,10 @@ artifacts are not redistributed.
 The downstream particle application includes original numerical stepping code
 and English API guidance only. Its local frozen-field scenarios, generated
 trajectories, model/reference data, diagnostics, tests and viewer are excluded.
+## Optional GLOW interface
+
+`models/glow` contains original interface code and a preserved external
+license notice, without external model source, tables, datasets or binaries.
+The external GLOW academic research terms remain applicable; the project's
+MIT license does not grant broader rights to that model. Generated local
+emission profiles, tests and screenshots are excluded from publication.

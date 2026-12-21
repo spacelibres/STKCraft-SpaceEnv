@@ -1,18 +1,18 @@
 {
   "schema": 1,
-  "version": "0.1.54",
+  "version": "0.1.55",
   "rust_toolchain": "1.99.1",
   "documentation_language": "en",
   "files": [
     {
       "path": ".gitattributes",
-      "sha256": "236c2ca5041ea9d36c13d01f069bdafea62eb787f94b89f352bc5736089189f4",
-      "bytes": 170
+      "sha256": "976e850a5f9aed00a0c9b3bc33131525e23509cb42fe6ed639ab91c41d930c05",
+      "bytes": 297
     },
     {
       "path": ".github/workflows/build.yml",
-      "sha256": "6b92f11aedd9285ed56f05624c8d375b7cf9a543601c1b1cffdc0cc582bc517d",
-      "bytes": 5280
+      "sha256": "ba62023ccde097712c5ab61958132a412ef1fe2a5a3bb9eead6eb117d96ec41d",
+      "bytes": 5921
     },
     {
       "path": ".gitignore",
@@ -56,18 +56,18 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "36969c5256885cb434c51e46f242d5e50f203a9c0c7173883586433ec6d32a02",
+      "sha256": "f95a8d4d77f23f806d3f4866773e284b22e9534f877f7512ac44127d6d754170",
       "bytes": 614
     },
     {
       "path": "Cargo.toml",
-      "sha256": "76d1ff7e9b52564f57d3bd0f353d0fcac34261afe4fbfcf8b1b3e3f8c3af278d",
+      "sha256": "8347d13512fb439325994302e3dcdff8030842faf74030de87d0229c5e54087e",
       "bytes": 375
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "bdc1d3011238abfcadc100cacb5b6791b21416f576a265dbf6977c31c526d60e",
-      "bytes": 4540
+      "sha256": "7e5d6c39c102fd100f97c35347a10419683e994904bedb61a093dd861153d60f",
+      "bytes": 5053
     },
     {
       "path": "docs/DATA.md",
@@ -76,17 +76,17 @@
     },
     {
       "path": "docs/DISTRIBUTION.md",
-      "sha256": "86e3e67c14e0a3664870e28fc955d63fdf27c4af54ce794a3d2a3165b3c5c467",
-      "bytes": 2714
+      "sha256": "8982a2e5de5aeb793184c91de259f64f77072f82976c15e2242372449c1748ab",
+      "bytes": 3111
     },
     {
       "path": "docs/MODELS.md",
-      "sha256": "cf63213b294acb72a85de083f70fd3bd6c8652baf6ca38620afd20be55bfdb2b",
-      "bytes": 13514
+      "sha256": "d0def3da735d3aaa8077a1029d6fbeb32a76f773e2302b233da14d79606dc2be",
+      "bytes": 14313
     },
     {
       "path": "docs/VERSIONING.md",
-      "sha256": "871b7c8b943f0b371beefae47858452b3dac840a7eafd9d2eb637ca643e27d2f",
+      "sha256": "21f5e5a529b4befcf21b098c3f5cfaf8438f1253df912443b5b9d30139f4f671",
       "bytes": 1428
     },
     {
@@ -138,6 +138,41 @@
       "path": "models/aurora/README.md",
       "sha256": "b80739b7a98530efa916cee86eb8f3d53a20d68e98dc305375e6365b149ddac4",
       "bytes": 3636
+    },
+    {
+      "path": "models/glow/__init__.py",
+      "sha256": "8da92d55fbbf29fae562be004e8128befff53caa43ae1e18ef117486c24b939f",
+      "bytes": 12625
+    },
+    {
+      "path": "models/glow/bridge.f90",
+      "sha256": "914271f67a84feac8bb37fbc1132578204009b397e91a4bb35d27557c2d5caeb",
+      "bytes": 2164
+    },
+    {
+      "path": "models/glow/dmsp.py",
+      "sha256": "d06dd4d1ad38290edf4ac8d0d6de8d8f168f9bd4ba3163b6654dc877113aa021",
+      "bytes": 4974
+    },
+    {
+      "path": "models/glow/Glowlicense.txt",
+      "sha256": "6336997691f134ffea7792ed392c4558754288e33abc3998b015557f6ea924ca",
+      "bytes": 5714
+    },
+    {
+      "path": "models/glow/PROVENANCE.json",
+      "sha256": "430525497a79abe24c6549e7a2bd9c79f64b5d37a965fb3b5460aa050f2deaf4",
+      "bytes": 5756
+    },
+    {
+      "path": "models/glow/README.md",
+      "sha256": "9ec31e6ca895a1fabe7ce4023abfa302ba749a396fc4866ff0e005203bb9809c",
+      "bytes": 6921
+    },
+    {
+      "path": "models/glow/requirements.txt",
+      "sha256": "8daeafdebe7efbc01821325e2e01d22a35eb5d1af9ea1eb047ab8d1007d848c0",
+      "bytes": 27
     },
     {
       "path": "models/goes_science/__init__.py",
@@ -216,8 +251,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "4273606fa03a4dd1a4d25a4a34eba844c176aca929c95ad36b21ca9c0f1a5d26",
-      "bytes": 6033
+      "sha256": "4e3480d533e10926d59707598ca1508533c62e6c4e2e7ed603184685c825b39e",
+      "bytes": 6423
     },
     {
       "path": "src/atmosphere/mod.rs",
@@ -401,8 +436,8 @@
     },
     {
       "path": "THIRD_PARTY.md",
-      "sha256": "a0cce3abd9018e3a57fa102270ea0cbce12a516027a9a02a4638ebc88ebd8ee5",
-      "bytes": 3676
+      "sha256": "b4066ad7483bfa30ec1bfa26d82334c8dd93fd4ee4982f6561cdc0e6b243493d",
+      "bytes": 4308
     },
     {
       "path": "web/README.md",

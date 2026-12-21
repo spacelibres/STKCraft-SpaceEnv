@@ -46,3 +46,9 @@ support externally. Astropy, PyERFA and astropy-iers-data retain their BSD
 3-Clause notices in those distributions. No dependency source, ephemeris or
 Earth-orientation table is copied into this project. NASA OMNI and NOAA GOES
 products are caller-supplied inputs, not redistributed datasets.
+
+
+The optional GOES scientific reader obtains netCDF4-Python (MIT) and NumPy
+externally. The external netCDF/HDF5 libraries retain their own notices in
+those distributions. No scientific NetCDF product or native dependency is
+redistributed in this publication tree.

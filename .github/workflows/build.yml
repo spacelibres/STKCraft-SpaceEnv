@@ -90,3 +90,12 @@ jobs:
           assert math.isclose(sum(x*x for x in state["sun_ecef"]), 1.0, abs_tol=1e-12)
           assert state["sun_ecef"][0] > 0.99
           PY
+
+      - name: Check optional GOES scientific reader dependency
+        run: |
+          "$RUNNER_TEMP/spaceenv-t96/bin/python" -m pip install -r models/goes_science/requirements.txt
+          "$RUNNER_TEMP/spaceenv-t96/bin/python" - <<'PY'
+          import netCDF4
+          from models.goes_science import read_ephemeris, read_mpsh_integral, read_magnetometer
+          assert all(callable(f) for f in (read_ephemeris, read_mpsh_integral, read_magnetometer))
+          PY

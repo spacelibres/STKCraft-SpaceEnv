@@ -1,0 +1,9 @@
+{
+  "source": "NOAA NCEI GOES-R scientific NetCDF products",
+  "reviewed_products": ["ephe-l2-orb1m v0-0-3", "MPS-HI avg5m v2-0-2", "GOES-16 MAG avg1m v2-0-2"],
+  "netcdf4_python": "1.7.5.1.post1",
+  "mpsh_documentation": "GOES-R SEISS L2 MPS-HI ReadMe, 2025-06-03",
+  "ephemeris_documentation": "GOES-R L2 Ephemeris ReadMe, 2026-04-17",
+  "mag_documentation": "GOES-16 MAG L2 one-minute ReadMe, 2020-02-28",
+  "distribution": "original adapters only; no downloaded data or dependencies bundled"
+}

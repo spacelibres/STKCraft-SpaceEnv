@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.49. Public
+This document describes the runtime modules in version 0.1.50. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -173,3 +173,14 @@ Optional Astropy/ERFA conversion provides an offline ITRS Sun vector at UTC
 with final Earth-orientation coverage checks. This component does not supply
 a time-dependent transport solver, observation-model residuals or global
 fields inferred from a satellite time series.
+
+
+## Optional GOES scientific records
+
+[models/goes_science](../models/goes_science/README.md) reads precise ECEF
+positions, five separate MPS-HI integral electron telescopes, and GOES-16 MAG
+magnitudes with quality masks. A valid correction flag is not a bad-data flag.
+Effective thresholds, uncertainty and quality counters remain explicit.
+Point-model/one-minute-magnitude comparisons are local diagnostics, not global
+or vector accuracy validation. Flagged local telescope fluxes do not establish
+an omnidirectional AE8/AP8 validation reference.

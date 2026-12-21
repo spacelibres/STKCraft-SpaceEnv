@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.50 — 2026-12-21
+
+- Read scientific GOES ephemeris, five-telescope integral electrons and magnetic magnitudes with native quality conventions.
+- Retain effective thresholds, uncertainty, contributing counts and flagged measurements without inventing omnidirectional flux.
+- Add local co-located magnetic magnitude diagnostics with explicit sampling and temporal-support limitations.
+
 ## 0.1.49 — 2026-12-21
 
 - Add explicit UTC OMNI hourly driver parsing with missing-value and model-domain rejection.

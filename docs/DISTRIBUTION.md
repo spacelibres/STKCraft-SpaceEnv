@@ -15,12 +15,14 @@ records each file's SHA-256; it does not recursively hash itself.
   in `models/t96/`; upstream numerical source is not redistributed.
 - An optional geographic radiation wrapper in `models/ae8ap8/`, with external
   SpacePy/IRBEM dependency instructions and no bundled native code or maps.
+- A separate original magnetic-only stepping application in
+  `applications/particle_motion/`, outside the Rust environment library.
 
 ## Not included
 
 - External environment datasets and downloaded product files.
 - Test sources, fixtures and generated comparison outputs.
-- Development utilities, sample applications and generated demonstrations.
+- Development utilities, local viewer/report applications and generated demonstrations.
 - Build caches, generated documentation and machine-specific configuration.
 
 The required NRLMSISE-00 coefficient arrays in `src/` are part of the runtime
@@ -48,3 +50,8 @@ outputs and local verification fixtures remain excluded.
 The optional `models/aurora` component contains original forecast parsing and
 query code. Provider model source, forecast grids and local visualization
 artifacts are not redistributed.
+
+
+The downstream particle application includes original numerical stepping code
+and English API guidance only. Its local frozen-field scenarios, generated
+trajectories, model/reference data, diagnostics, tests and viewer are excluded.

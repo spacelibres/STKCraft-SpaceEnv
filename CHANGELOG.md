@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.52 — 2026-12-21
+
+- Add a separate magnetic-only relativistic test-particle application consuming caller-supplied static fields.
+- Keep synchronized SI states, charge-signed gyromotion and explicit step-resolution rejection.
+- Document analytic-helix, step-refinement and selected-interval independent-solver evidence without claiming observed particle tracks.
+
 ## 0.1.51 — 2026-12-21
 
 - Read complete NOAA OVATION geographic probability grids with separate observation and forecast UTC.

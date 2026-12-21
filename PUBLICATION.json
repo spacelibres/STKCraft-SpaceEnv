@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.1.51",
+  "version": "0.1.52",
   "rust_toolchain": "1.99.1",
   "documentation_language": "en",
   "files": [
@@ -11,18 +11,33 @@
     },
     {
       "path": ".github/workflows/build.yml",
-      "sha256": "b7b32d2f23489118b681ff9754aa9680e0ee985ae7a72f57f7e8857607499762",
-      "bytes": 4841
+      "sha256": "6b92f11aedd9285ed56f05624c8d375b7cf9a543601c1b1cffdc0cc582bc517d",
+      "bytes": 5280
     },
     {
       "path": ".gitignore",
-      "sha256": "6d973058a3cf453608f4e52370bbbc3653c7553f8659fba646d11804822afd56",
-      "bytes": 518
+      "sha256": "f763f7ad00098b645eef39c35b4639bd6013637ae80b78faeabc6c84f0a8eb1b",
+      "bytes": 553
     },
     {
       "path": "AGENTS.md",
       "sha256": "a0615725cb6f098db77200d833cdd32a377a89e9f07306ea0b159458e6332b4b",
       "bytes": 926
+    },
+    {
+      "path": "applications/particle_motion/__init__.py",
+      "sha256": "7887fcbc60034d8ad683002827e165a2452a58c43fb535778ad0bb932cc1b411",
+      "bytes": 4241
+    },
+    {
+      "path": "applications/particle_motion/PROVENANCE.json",
+      "sha256": "2b7155256f85749eb4eeeb8e47cba368c0725a3525f7b47047af5b8f3bbbe7d7",
+      "bytes": 543
+    },
+    {
+      "path": "applications/particle_motion/README.md",
+      "sha256": "39bb8bc597d6f15cb4c6b1b477957c1afeb752f1f43be5389b357428606159a1",
+      "bytes": 4534
     },
     {
       "path": "assets/ALBATROSS-LICENSE",
@@ -41,18 +56,18 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "68d6c27b20ded40c7a2ac62a683d4afa0861d2c746592cd560962758a65eb7a8",
+      "sha256": "1d6222a9b60d9c3eb4682cd644b8c384c78708b1232a9527b260c4801aea5b2c",
       "bytes": 614
     },
     {
       "path": "Cargo.toml",
-      "sha256": "54ccc04f5732b945995e5617f7d218ebd1a9861a4c4bf1f8239d3337850a8bdf",
+      "sha256": "52f3f84e2d4d3d06b86028a6c50fbe40a231cbebf4f1a1f089304d3aa42ca875",
       "bytes": 375
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "401bea9da19134480cb0840ddf1886a279ff667f3ecf15761e114ea1d62ef055",
-      "bytes": 3446
+      "sha256": "1ba0eafd7a3c341377c69bcfb07e02c68958a8f40fa300e098b794137020c062",
+      "bytes": 3816
     },
     {
       "path": "docs/DATA.md",
@@ -61,17 +76,17 @@
     },
     {
       "path": "docs/DISTRIBUTION.md",
-      "sha256": "823a3610dc9864bd9afc546f4024251856420e03d58f54460d6925daa794a17d",
-      "bytes": 2333
+      "sha256": "86e3e67c14e0a3664870e28fc955d63fdf27c4af54ce794a3d2a3165b3c5c467",
+      "bytes": 2714
     },
     {
       "path": "docs/MODELS.md",
-      "sha256": "e840daf4e2eb7355e241fc4fa508fa172fd51a4ccb944d51c8a81a76466bd9c2",
-      "bytes": 10435
+      "sha256": "2fcbd63ab68e783f4c857496c40e7e21e50e640772b5f598f9e38a5bf229b28c",
+      "bytes": 11000
     },
     {
       "path": "docs/VERSIONING.md",
-      "sha256": "bd087f77fb59b071c98dd140509118927bceba8368b9c01e6c1939be474caa30",
+      "sha256": "2571a4b401fa5c80b5afb54abf42081ddd8a2ab3a0bed00344ddd07bc6972a7b",
       "bytes": 1428
     },
     {
@@ -201,7 +216,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "5b027f682f63175a77a308a40c721680fa407caef15263c105d5d0e8a1a772d0",
+      "sha256": "a0ff2a66d908d29b88756f8affbe24c82000b632abca0fc4fd0e005f54afef32",
       "bytes": 6033
     },
     {
@@ -381,8 +396,8 @@
     },
     {
       "path": "THIRD_PARTY.md",
-      "sha256": "fb890bbcb556acd5750ebf09ac533261033d1ab13ae0cb7d61e32e2f1abf2c99",
-      "bytes": 3438
+      "sha256": "a0cce3abd9018e3a57fa102270ea0cbce12a516027a9a02a4638ebc88ebd8ee5",
+      "bytes": 3676
     },
     {
       "path": "web/README.md",

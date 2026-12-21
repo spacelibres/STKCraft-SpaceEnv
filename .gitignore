@@ -44,3 +44,6 @@
 
 !/models/
 !/models/**
+
+!/applications/
+!/applications/**

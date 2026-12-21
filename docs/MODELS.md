@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.51. Public
+This document describes the runtime modules in version 0.1.52. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -194,3 +194,14 @@ source grid and a fixed 0..100 percent scale. Nearest-node queries wrap
 longitude and explicitly report ambiguous polar rows. This adapter does not
 run OVATION or compute precipitation, optical emissions, curtains, viewing
 conditions or particle dynamics. It uses only the Python standard library.
+
+
+## Separate downstream particle application
+
+[applications/particle_motion](../applications/particle_motion/README.md)
+consumes a caller-supplied static magnetic field in one inertial Cartesian
+frame. It performs magnetic-only relativistic stepping with explicit SI
+states and E=0. It is outside the Rust environment library: callers retain
+initial conditions, scheduling, boundary events and interpretation. Computed
+test-particle paths are distinct from field-line direction cues, measured
+particle observations, flux distributions and auroral emission models.

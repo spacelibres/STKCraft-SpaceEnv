@@ -57,3 +57,8 @@ redistributed in this publication tree.
 The aurora adapter references NOAA SWPC's distributed OVATION product and
 archived format documentation. It includes no NOAA/JHU model implementation,
 forecast payload or upstream plotting code; it does not imply endorsement.
+
+
+The separate magnetic-only particle application is original MIT code. It cites
+published Boris-method descriptions and NIST CODATA 2022/SI constants without
+copying numerical implementations or introducing a scientific-code dependency.

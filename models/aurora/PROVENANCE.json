@@ -1,9 +1,0 @@
-{
-  "product": "NOAA SWPC OVATION geographic probability forecast JSON",
-  "endpoint": "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json",
-  "provider_documentation": "https://www.swpc.noaa.gov/products/aurora-30-minute-forecast",
-  "format_reference": "https://github.com/NOAA-SWPC/OVATION-legacy/tree/e3e90c718143c848709c04e0b68d00982846f857",
-  "reference_scope": "archived plotting and custom MultiPoint format only; current operational revision not inferred",
-  "quantity": "provider aurora probability estimate, percent",
-  "distribution": "original standard-library adapter only; no provider code or forecast data bundled"
-}

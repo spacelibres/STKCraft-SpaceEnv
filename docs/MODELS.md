@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.61. Public
+This document describes the runtime modules in version 0.1.62. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -181,114 +181,12 @@ different properties. A successful parse or build is not evidence of complete
 coverage of an original model family. The limitations above remain applicable
 when modules are combined.
 
+## Native implementation boundary
 
-## Optional external magnetic field
-
-The Python component [models/t96](../models/t96/README.md) evaluates T96 external
-GSM field vectors with explicit dynamic pressure, Dst, IMF By/Bz and dipole
-tilt. It is separate from the Rust internal-field API. It does not automatically
-combine frames, infer observations or alter the current viewer. The component
-pins its numerical dependency and exposes unit and input-domain conventions.
-
-
-## Optional historical geographic radiation
-
-[models/ae8ap8](../models/ae8ap8/README.md) provides the pinned native IRBEM
-geographic mapping chain for AE8/AP8. GEO Cartesian input uses Re=6371.2 km;
-default output is omnidirectional integral flux above explicit MeV thresholds,
-in m^-2 s^-1. Explicit differential mode returns the native +/-0.001 MeV
-central difference in m^-2 s^-1 MeV^-1, with complete energy support and a
-separate output key. Missing/below-resolution results remain nullable. Historical
-Jensen-Cain or GSFC mapping is selected by the map identity, independently
-of modern IGRF/T96. No event-time response, dose or particle path is implied.
-The Rust native-coordinate evaluator remains unchanged.
-
-
-## Optional UTC space-weather records
-
-[models/spaceweather](../models/spaceweather/README.md) reads NASA OMNI2 hourly
-GSM drivers and NOAA GOES local integral observations. UTC intervals, missing
-values, T96 input policy, satellite identity and angular units are explicit.
-Optional Astropy/ERFA conversion provides an offline ITRS Sun vector at UTC
-with final Earth-orientation coverage checks. This component does not supply
-a time-dependent transport solver, observation-model residuals or global
-fields inferred from a satellite time series.
-
-The component also supplies complete native-hour plans, retaining `None` for
-absent records, and a same-UTC final-EOP ITRS/GCRS rotation. It does not
-interpolate or create a time-dependent field solver. Consumers must rotate
-Earth-fixed geometries and the solar direction together and retain separately
-dated observations and radiation/auroral products on their own time support.
-
-
-## Optional GOES scientific records
-
-[models/goes_science](../models/goes_science/README.md) reads precise ECEF
-positions, five separate MPS-HI integral electron telescopes, and GOES-16 MAG
-magnitudes with quality masks. A valid correction flag is not a bad-data flag.
-Effective thresholds, uncertainty and quality counters remain explicit.
-Point-model/one-minute-magnitude comparisons are local diagnostics, not global
-or vector accuracy validation. Flagged local telescope fluxes do not establish
-an omnidirectional AE8/AP8 validation reference.
-
-
-## Optional aurora forecast records
-
-[models/aurora](../models/aurora/README.md) reads the published NOAA SWPC
-OVATION geographic probability estimate. It retains both UTC times, the full
-source grid and a fixed 0..100 percent scale. Nearest-node queries wrap
-longitude and explicitly report ambiguous polar rows. This adapter does not
-run OVATION or compute precipitation, optical emissions, curtains, viewing
-conditions or particle dynamics. It uses only the Python standard library.
-
-## Optional conditional emission columns
-
-[models/glow](../models/glow/README.md) interfaces to separately obtained
-NCAR GLOW 0.981 using explicit UTC, geodetic position, activity and incident
-hemispheric electron spectra. It returns native altitude profiles, 15 emission
-channels in photons m^-3 s^-1, Rayleigh columns and transport diagnostics.
-The original interface is MIT; the external model has a separate academic
-research license and is not bundled. Native backgrounds are historical,
-including IRI-90 and a 1973 POGO transport dip, not modern IGRF/T96.
-The optional SSJ CDF reader retains directional flux, uncertainty and source
-support; no angular integration or global/optical reconstruction is automatic.
-OVATION probability does not provide the height or brightness of these columns.
-
-
-## Separate downstream particle application
-
-[applications/particle_motion](../applications/particle_motion/README.md)
-consumes a caller-supplied static magnetic field in one inertial Cartesian
-frame. It performs magnetic-only relativistic stepping with explicit SI
-states and E=0. It is outside the Rust environment library: callers retain
-initial conditions, scheduling, boundary events and interpretation. Computed
-test-particle paths are distinct from field-line direction cues, measured
-particle observations, flux distributions and auroral emission models.
-
-## Optional electron precipitation moments
-
-[models/ovationprime](../models/ovationprime/README.md) calls a separately
-obtained pinned OP2010 electron model with explicit coupling and UTC. It
-returns three components in both hemispheres with SI energy and number flux,
-coefficient-bin coordinates, visible native corrections and a documented
-NOAA seasonal-phase correction. It is distinct from the probability reader
-and does not supply optical brightness or geodetic altitude mapping.
-The GLOW adapter additionally supports explicitly assumed, moment-conserving
-finite-bin spectra; incompatible moments are rejected.
-
-The optional GLOW geographic helpers use explicit same-UTC AACGM-v2 placement
-at 110 km with returned coefficient identity and fit roundtrip errors. They
-assign fixed geodetic columns, without claiming modern transport-field
-coupling or an optical-observation reconstruction.
-
-The GOES scientific reader also retains calibrated differential E1-E10/P1-P11
-spectra, separate telescope responses and per-channel quality. Differential
-and integral energy support and angular units remain distinct; no automatic
-omnidirectional or global reconstruction is performed.
-
-The separate native BRF magnetic-vector reader and nominal MPS-HI cone helper
-relate telescope look axes to observed magnetic averages. Arrival-velocity
-pitch angles use the opposite direction to outward look axes. Numbering,
-nominal 35-degree separation and 15-degree half-cones are source-labelled;
-this geometry does not supply calibrated angular responses, a particle pitch
-distribution, equatorial mapping or particle-model residuals.
+Only the Rust interfaces described above are included. T96 external fields,
+historical geographic AE-8/AP-8 mapping, differential AE-8/AP-8 spectra,
+OMNI/GOES scientific readers, OP2010 precipitation and GLOW emission columns
+are not implemented in the Rust crate. Prior source releases included separate
+reference prototypes; those did not provide these capabilities to Rust callers.
+The external-field callback is an extension point, not a T96 implementation.
+See [Rust integration and backlog](RUST-INTEGRATION.md).

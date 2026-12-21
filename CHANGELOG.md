@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.62 — 2026-12-21
+
+- Correct the distribution to a Rust-only environment library; remove separate Python reference packages from the public source tree.
+- Distinguish callable Rust APIs from unported T96, geographic radiation, scientific-reader and auroral prototypes. Earlier entries describing those components refer to separate prototypes, not native Rust APIs.
+- Implement standard Display/Error traits for statistical-boundary errors so downstream Rust applications can propagate them with `?`.
+- Preserve existing Rust APIs and numerical algorithms; no Python model has been replaced by a stub or process wrapper.
+- Compile and run the documented integration program as an independent Rust consumer; reject non-Rust runtime files in the publication audit.
+
+
 ## 0.1.61 — 2026-12-21
 
 - Add complete native OMNI hourly plans with explicit missing records and unchanged model eligibility.

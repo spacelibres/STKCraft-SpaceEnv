@@ -1,2 +1,0 @@
--r requirements.txt
-aacgmv2==2.7.1

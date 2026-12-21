@@ -1,8 +1,0 @@
-{
-  "component": "downstream magnetic-only relativistic test-particle step",
-  "method": "synchronized drift-half / relativistic Boris momentum rotation / drift-half",
-  "scope": "static caller-supplied B in one inertial Cartesian frame; E=0",
-  "constant_source": "NIST CODATA 2022 and exact SI c/e",
-  "implementation": "original standard-library code; no upstream numerical code copied",
-  "validation_scope": "analytic helices and downstream selected-interval independent solver comparisons; not particle observations or model accuracy"
-}

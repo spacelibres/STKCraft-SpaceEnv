@@ -1,0 +1,85 @@
+# Rust integration
+
+SpaceEnv is a Rust library. Its production runtime is the `spaceenv` crate
+and its Cargo dependencies. Calling it does not start Python or an external
+model executable. Importing a Rust module does not enable an unported model.
+
+Pin the Git tag shown in the README. Use the following program in your own
+Cargo application's `src/main.rs`. It runs without data; optional positional
+arguments enable caller-supplied IGRF/WMM coefficients and an AE8-MIN ASCII map:
+
+```rust
+use spaceenv::{
+    atmosphere::us1976,
+    ionosphere::ChapmanAlpha,
+    magnetic::{Geodetic, MagneticModel, Shue1998},
+    radiation::{Ae8Ap8Map, Ae8Ap8Model, IntegralFlux},
+};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let air = us1976(30_000.0)?;
+    let layer = ChapmanAlpha::new(1e12, 300_000.0, 50_000.0)?;
+    let boundary = Shue1998::new(2.0, -5.0)?;
+    println!("density_kg_m3={}", air.density_kg_m3);
+    println!("electron_density_m3={}", layer.density(400_000.0)?);
+    println!("vertical_tec_m2={}", layer.vertical_tec(100_000.0, 1_000_000.0)?);
+    println!("magnetopause_nose_re={}", boundary.nose_re());
+
+    if let Some(path) = args.first() {
+        let model = MagneticModel::parse(&std::fs::read_to_string(path)?)?;
+        let field = model.evaluate(2025.0, Geodetic::new(0.0, 0.0, 400.0))?;
+        println!("internal_field_total_t={}", field.total_t());
+    }
+    if let Some(path) = args.get(1) {
+        let map = Ae8Ap8Map::parse_ascii(Ae8Ap8Model::Ae8Min, &std::fs::read_to_string(path)?)?;
+        // Explicit native historical map coordinates, NOT a geographic position.
+        match map.integral_flux(3.0, 1.0, 1.0)? {
+            IntegralFlux::Available { flux_m2_s, .. } => {
+                println!("ae8min_integral_m2_s={flux_m2_s}");
+            }
+            IntegralFlux::UnavailableOrBelowResolution => {
+                println!("ae8min_integral=unavailable_or_below_resolution");
+            }
+        }
+    }
+    Ok(())
+}
+```
+
+The CI workflow compiles and runs this exact program as an independent Cargo
+consumer. Optional file paths require the matching original format, epoch
+coverage and model identity. Compilation alone does not validate external
+data; numerical verification records remain separate.
+
+## Calling conventions
+
+- Pass explicit coefficients, dates, frames and activity records. There is
+  no hidden download, interpreter, global scenario or fallback model.
+- Magnetic geodetic inputs use degrees and kilometres; fields use tesla.
+  Statistical boundary radii use model Earth radii. These are independent
+  calculations, not an automatically coupled magnetosphere solution.
+- AE8/AP8 accepts historical native `L`, `B/B0` and MeV; integral output uses
+  m^-2 s^-1. Geographic conversion and per-MeV differential spectra are not
+  currently Rust capabilities. An unavailable result must not become zero.
+- `with_external_field_ecef` and field-line tracing accept caller-owned Rust
+  callbacks. The callback must obey the documented units and frames. A callback
+  interface is not a bundled T96 implementation.
+- Ephemerides, Earth orientation and orbit propagation belong to the caller
+  or geometry/time libraries. A renderer consumes results outside this crate.
+
+## Native implementation backlog
+
+| Capability | Current Rust status | Required next implementation |
+| --- | --- | --- |
+| T96 external magnetic field | Not implemented; callback extension only | Native evaluator, driver domains, frame conventions and independent reference comparison |
+| Geographic AE8/AP8 | Not implemented; native map-coordinate integral evaluator exists | Historical field and magnetic-coordinate mapping, separate from modern IGRF |
+| Differential AE8/AP8 | Not implemented | Explicit energy stencil, domain/resolution handling and independent comparison |
+| OMNI/GOES scientific products | Not implemented; existing SOLMAG/CelesTrak readers are separate | Native parsing, timestamps, quality masks, calibrated units and format boundaries |
+| OP2010 / GLOW / global aurora | Not implemented; Chapman-alpha is a separate parameterized model | Model/license assessment, native numerical implementation and validation |
+| Particle trajectories and rendering | Downstream application responsibility | Consume Rust fields/fluxes without moving application logic into the environment library |
+
+Reference prototypes from earlier releases are excluded from the production
+distribution. They are evidence for future work, not alternative runtime
+backends. Each model becomes supported only when its native Rust API, error
+behavior, documented conventions and numerical checks are completed together.

@@ -6,6 +6,14 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct BoundaryError;
 
+impl std::fmt::Display for BoundaryError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("statistical boundary input or result outside supported domain")
+    }
+}
+
+impl std::error::Error for BoundaryError {}
+
 /// Shue et al. (1998), DOI 10.1029/98JA01103, equations 1, 10 and 11.
 /// This interface adopts the conservative driver policy recommended by
 /// the 2020 assessment DOI 10.1029/2019JA027289: 0.5 < P < 8 nPa and

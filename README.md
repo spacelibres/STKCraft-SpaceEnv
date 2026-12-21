@@ -6,7 +6,7 @@
 
 **Explicit-input space-environment models and data readers for scientific computing in Rust.**
 
-Version **0.1.61** · Rust 2021 · GitHub source distribution
+Version **0.1.62** · Rust 2021 · GitHub source distribution
 
 SpaceEnv is a foundation library alongside time and geometry libraries. It
 answers environment questions from explicit model inputs, coefficients and
@@ -18,7 +18,7 @@ Pin the reviewed Git tag in your application's `Cargo.toml`:
 
 ```toml
 [dependencies]
-spaceenv = { git = "https://github.com/spacelibres/STKCraft-SpaceEnv.git", tag = "v0.1.61" }
+spaceenv = { git = "https://github.com/spacelibres/STKCraft-SpaceEnv.git", tag = "v0.1.62" }
 ```
 
 ```rust
@@ -39,13 +39,23 @@ These numbers are explicit example parameters, not global model defaults.
 This example needs no external dataset. Publication to crates.io remains
 disabled; use the Git dependency above.
 
-## Implemented modules
+## Rust integration contract
+
+All functionality listed below is implemented in Rust and callable through
+`spaceenv`. The runtime requires no Python interpreter, subprocess service or
+external Fortran executable. Local reference prototypes are not shipped and
+do not count as implemented crate capabilities.
+
+See [Rust integration](docs/RUST-INTEGRATION.md) for a callable magnetic and
+radiation example and the explicit native implementation backlog.
+
+## Implemented Rust modules
 
 | Module | Available functionality | Important boundary |
 | --- | --- | --- |
 | `atmosphere` | US1976 subset; NRLMSISE-00 neutral species, temperatures and mass densities | US1976: geometric 0–70 km; NRLMSISE-00 wrapper: 0–1000 km, standard physical switches and explicit activity |
 | `flux` | SOLMAG and CelesTrak readers; explicit F10.7 policies and NRLMSISE-00 history inputs | No silent observed/predicted substitution, gap filling or activity fallback |
-| `magnetic` | IGRF/WMM NED and full ECEF fields; adaptive field-line tracing; explicit GSM composition; statistical boundary geometry | Supply coefficients, epoch and frames; external T96 is optional and statistical boundaries remain independent |
+| `magnetic` | IGRF/WMM NED and full ECEF fields; adaptive field-line tracing; explicit GSM composition; statistical boundary geometry | Supply coefficients, epoch and frames; external-field callback is caller-supplied; T96 is not implemented in this crate |
 | `eclipse` | Solar visibility using explicit spherical-source/occluder geometry | Geometry only; no ephemeris or propagation |
 | `irradiance` | Direct solar, receiving-plane projection, uniform-sphere infrared and Lambertian albedo | Explicit geometry and parameters; not surface temperature or a force model |
 | `radiation` | Historical AE-8/AP-8 map parsing and omnidirectional integral flux | Native historical `L`, `B/B0` and MeV inputs; no automatic modern-field coordinate conversion |
@@ -55,11 +65,6 @@ disabled; use the Git dependency above.
 
 Read [model coverage and conventions](docs/MODELS.md) before combining modules.
 Availability of a parser is not evidence of complete physical-model coverage.
-
-The optional [GLOW interface](models/glow/README.md) supplies conditional
-volume-emission columns through a separately obtained historical model. Its
-external academic research license remains distinct from this project's MIT
-interface code. No external model, table or observation product is bundled.
 
 ## Data and units
 
@@ -77,7 +82,7 @@ and several raw MASTER accessors retain documented native units. Read
 ## Build and API documentation
 
 ```sh
-git clone --branch v0.1.61 https://github.com/spacelibres/STKCraft-SpaceEnv.git
+git clone --branch v0.1.62 https://github.com/spacelibres/STKCraft-SpaceEnv.git
 cd STKCraft-SpaceEnv
 cargo check --locked --lib
 cargo doc --locked --no-deps
@@ -104,7 +109,7 @@ the library does not establish observational accuracy or complete model coverage
 ## Version and compatibility
 
 `Cargo.toml`, `Cargo.lock`, this README, `PUBLICATION.json`, the annotated Git
-tag and the GitHub release must agree on **0.1.61**. Published tags are
+tag and the GitHub release must agree on **0.1.62**. Published tags are
 immutable. This is a `0.x` API; compatibility changes and limitations are
 recorded in [CHANGELOG.md](CHANGELOG.md). See [versioning](docs/VERSIONING.md).
 
@@ -123,19 +128,3 @@ See [NOTICE](NOTICE) and [third-party attribution](THIRD_PARTY.md).
 
 Model names identify supported scientific inputs and interfaces. Attribution
 to a model or data publisher does not imply endorsement of this project.
-
-The optional [OP2010 electron interface](models/ovationprime/README.md) returns
-hemispheric energy/number flux with explicit drivers and pinned external
-coefficients. Its LGPL model dependency is obtained separately. Conditional
-GLOW spectral reconstruction conserves both moments without claiming a unique
-physical spectrum or an observed global aurora.
-
-Optional GLOW column placement accepts same-UTC magnetic coordinates through
-separately installed AACGM-v2. It retains coordinate identity and diagnostic
-fit errors; the resulting fixed geodetic columns do not imply modern
-magnetic-background coupling or global optical-observation accuracy.
-
-GOES scientific adapters include calibrated electron/proton differential
-spectra with explicit angular and energy units, per-channel quality and native
-averaging support. These local observations are distinct from historical
-omnidirectional radiation models and do not establish a global measured map.

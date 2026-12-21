@@ -18,7 +18,7 @@ jobs:
       - name: Verify public inventory and version
         shell: python
         run: |
-          import hashlib, json, os, pathlib, subprocess, tomllib
+          import hashlib, json, os, pathlib, re, subprocess, tomllib
           root = pathlib.Path(".")
           inventory = json.loads((root / "PUBLICATION.json").read_text())
           version = tomllib.loads((root / "Cargo.toml").read_text())["package"]["version"]
@@ -30,16 +30,18 @@ jobs:
           tracked = set(subprocess.check_output(["git", "ls-files"], text=True).splitlines())
           expected = {item["path"] for item in inventory["files"]}
           assert tracked == expected | {"PUBLICATION.json"}, "unapproved public files"
-          forbidden = {"tests", "examples", "benches", "data", "research", "tools", "output", "target"}
+          forbidden = {"tests", "examples", "benches", "data", "research", "tools", "output", "target", "models", "applications"}
           for item in inventory["files"]:
               path = pathlib.Path(item["path"])
               assert path.parts[0] not in forbidden
+              assert path.suffix not in {".py", ".pyc", ".f", ".f90", ".so", ".dll", ".exe"}
               content = path.read_bytes()
               assert hashlib.sha256(content).hexdigest() == item["sha256"], path
               text = content.decode("utf-8")
               assert not any(0x3400 <= ord(c) <= 0x9FFF for c in text), path
               if path.suffix == ".rs":
                   assert "#[test]" not in text and "#[cfg(test)]" not in text, path
+                  assert not re.search(r"std\s*::\s*process|\bpyo3\b|\bcpython\b|\blibloading\b", text), path
           ref = os.environ.get("GITHUB_REF", "")
           if ref.startswith("refs/tags/"):
               assert ref == f"refs/tags/v{version}", "tag/package version mismatch"
@@ -55,115 +57,20 @@ jobs:
           RUSTDOCFLAGS: -D warnings
         run: cargo doc --locked --no-deps
 
-      - name: Check optional external-field component
+      - name: Compile and run documented Rust consumer
+        shell: bash
         run: |
-          python3 -m venv "$RUNNER_TEMP/spaceenv-t96"
-          "$RUNNER_TEMP/spaceenv-t96/bin/python" -m pip install -r models/t96/requirements.txt
-          "$RUNNER_TEMP/spaceenv-t96/bin/python" - <<'PY'
-          import math
-          from models.t96 import ExternalFieldInput, evaluate
-          field = evaluate(ExternalFieldInput(2.0, -87.0, 2.0, -5.0, -0.533585131), [-5.1, 0.3, 2.8])
-          expected = (61.17831041891597, -1.4611958991749145, -40.44973158310239)
-          assert all(math.isclose(a, b, rel_tol=0, abs_tol=1e-5) for a,b in zip(field, expected))
+          consumer="$RUNNER_TEMP/spaceenv-consumer"
+          mkdir -p "$consumer/src"
+          python3 - "$consumer" <<'PY'
+          import pathlib, re, sys
+          destination = pathlib.Path(sys.argv[1])
+          document = pathlib.Path("docs/RUST-INTEGRATION.md").read_text()
+          source, = re.findall(r"```rust\n(.*?)```", document, re.S)
+          (destination / "src/main.rs").write_text(source)
+          crate = str(pathlib.Path.cwd())
+          (destination / "Cargo.toml").write_text(
+              '[package]\nname="spaceenv-consumer"\nversion="0.0.0"\nedition="2021"\n'
+              '[dependencies]\nspaceenv={path="' + crate + '"}\n')
           PY
-
-      - name: Check optional geographic radiation component
-        run: |
-          "$RUNNER_TEMP/spaceenv-t96/bin/python" -m pip install -r models/ae8ap8/requirements.txt
-          "$RUNNER_TEMP/spaceenv-t96/bin/python" - <<'PY'
-          import math
-          from models.ae8ap8 import evaluate_geo
-          result = evaluate_geo("ae8min", [1.0], [[3.0, 0.0, 0.0]])
-          assert result["flux_unit"] == "m^-2 s^-1"
-          assert result["magnetic_model"] == "Jensen-Cain 1960"
-          assert math.isfinite(result["flux_m2_s"][0][0]) and result["flux_m2_s"][0][0] > 0
-          for model in ("ae8min", "ae8max", "ap8min", "ap8max"):
-              energy = 1.0 if model.startswith("ae8") else 10.0
-              spectrum = evaluate_geo(model, [energy], [[3.0, 0.0, 0.0]], flux_type="differential")
-              assert spectrum["flux_unit"] == "m^-2 s^-1 MeV^-1"
-              assert spectrum["flux_m2_s_mev"][0][0] > 0
-          PY
-
-      - name: Check optional UTC solar-state component
-        run: |
-          "$RUNNER_TEMP/spaceenv-t96/bin/python" -m pip install -r models/spaceweather/requirements.txt
-          "$RUNNER_TEMP/spaceenv-t96/bin/python" - <<'PY'
-          import math
-          from models.spaceweather import solar_state, earth_rotation, hourly_sequence
-          state = solar_state("2024-03-20T12:00:00Z")
-          assert state["coordinate_system"] == "ITRS"
-          assert math.isclose(sum(x*x for x in state["sun_ecef"]), 1.0, abs_tol=1e-12)
-          assert state["sun_ecef"][0] > 0.99
-          orientation = earth_rotation("2024-03-20T12:00:00Z")
-          assert orientation["iers_b_sha256"] == state["iers_b_sha256"]
-          assert orientation["source_frame"] == "ITRS" and orientation["target_frame"] == "GCRS"
-          matrix = orientation["matrix_itrs_to_gcrs"]
-          assert all(math.isclose(sum(a*b for a,b in zip(matrix[i], matrix[j])), float(i==j), abs_tol=1e-12) for i in range(3) for j in range(3))
-          plan = hourly_sequence({"rows": []}, "2024-01-01T00:00:00Z", "2024-01-01T02:00:00Z")
-          assert plan["missing_record_count"] == 2 and all(item["record"] is None for item in plan["items"])
-          PY
-
-      - name: Check optional scientific reader dependencies
-        run: |
-          "$RUNNER_TEMP/spaceenv-t96/bin/python" -m pip install -r models/goes_science/requirements.txt
-          "$RUNNER_TEMP/spaceenv-t96/bin/python" - <<'PY'
-          import netCDF4
-          from models.goes_science import read_ephemeris, read_mpsh_integral, read_mpsh_differential, read_magnetometer, read_magnetic_body_vectors, nominal_mpsh_pitch_angles
-          from models.aurora import read_ovation, nearest
-          assert all(callable(f) for f in (read_ephemeris, read_mpsh_integral, read_mpsh_differential, read_magnetometer, read_magnetic_body_vectors, nominal_mpsh_pitch_angles, read_ovation, nearest))
-          cones = nominal_mpsh_pitch_angles([0, 0, -1])
-          assert cones['species']['electrons'][3]['arrival_pitch_angle_deg'] == 180
-          assert cones['angular_response'] is None
-          PY
-
-      - name: Check downstream magnetic-only application
-        run: |
-          python3 - <<'PY'
-          from applications.particle_motion import Particle, State, magnetic_push
-          state = State(0.0, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0))
-          result = magnetic_push(state, Particle(1.0, 0.0), 0.01, lambda position: (0.0, 0.0, 0.0))
-          assert result.time_s == 0.01 and result.position_m == state.position_m
-          PY
-
-      - name: Check optional emission interface imports and SI rebinning
-        run: |
-          "$RUNNER_TEMP/spaceenv-t96/bin/python" -m pip install -r models/glow/requirements.txt
-          "$RUNNER_TEMP/spaceenv-t96/bin/python" - <<'PY'
-          from models.glow import rebin_energy_flux, build_runner, WAVELENGTHS_NM
-          from models.glow.dmsp import read_ssj
-          result = rebin_energy_flux([1.0, 5.0], [3.0, 11.0], [1.0, 3.0, 5.0], [2.0, 2.0, 2.0])
-          assert abs(result["native_power_w_m2"] - 28.0) < 1e-12
-          assert WAVELENGTHS_NM[7] == 346.6 and callable(build_runner) and callable(read_ssj)
-          PY
-
-      - name: Check optional precipitation interface and moment conservation
-        run: |
-          python3 - <<'PYTHON'
-          import math
-          from models.ovationprime import evaluate
-          from models.ovationprime.driver import newell_coupling, seasonal_day
-          from models.glow.moments import reconstruct
-          assert callable(evaluate) and seasonal_day(355, 'S') == 172
-          assert newell_coupling(0., 5., 400.) == 0.
-          q = 150. * 2e12 * 1.602176634e-19
-          result = reconstruct([100., 200., 400.], [20., 20., 20.],
-              [dict(energy_w_m2=q, number_m2_s=2e12, shape='monoenergetic')], (50., 500.))
-          assert math.isclose(result['native_power_w_m2'], q, rel_tol=1e-12)
-          assert math.isclose(result['native_number_m2_s'], 2e12, rel_tol=1e-12)
-          PYTHON
-
-      - name: Check optional same-UTC geographic placement
-        run: |
-          "$RUNNER_TEMP/spaceenv-t96/bin/python" -m pip install -r models/glow/requirements-global.txt
-          "$RUNNER_TEMP/spaceenv-t96/bin/python" - <<'PYTHON'
-          from models.glow.geographic import place, query
-          utc = '2014-12-21T05:10:00Z'
-          positioned = place(utc, [70., -70.], [.125, 23.625])
-          assert positioned['identity']['version'] == '2.7.1'
-          assert all(n and n['roundtrip_magnetic_angle_deg'] < .1 for n in positioned['nodes'])
-          nodes = positioned['nodes']
-          back = query(utc, [n['latitude_deg'] for n in nodes], [n['longitude_deg'] for n in nodes])
-          assert all(n is not None for n in back['nodes'])
-          assert back['nodes'][0]['magnetic_latitude_deg'] > 0
-          assert back['nodes'][1]['magnetic_latitude_deg'] < 0
-          PYTHON
+          cargo run --manifest-path "$consumer/Cargo.toml"

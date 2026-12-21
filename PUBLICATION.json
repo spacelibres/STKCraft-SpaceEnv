@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.1.61",
+  "version": "0.1.62",
   "rust_toolchain": "1.99.1",
   "documentation_language": "en",
   "files": [
@@ -11,8 +11,8 @@
     },
     {
       "path": ".github/workflows/build.yml",
-      "sha256": "a3b0d2961f68fdd049cd48c2d6f434f6cf4809608dd3a3704d8c75497ccb0383",
-      "bytes": 9020
+      "sha256": "ef7f4db023d4437d4e00cf9674d9fb4265e774faf08cff922f718e296bf39df5",
+      "bytes": 3534
     },
     {
       "path": ".gitignore",
@@ -21,23 +21,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "827781f730b79ed82e3beb90f286d08d2848b914b3700d468e2ea5b9a9628aea",
-      "bytes": 1537
-    },
-    {
-      "path": "applications/particle_motion/__init__.py",
-      "sha256": "7887fcbc60034d8ad683002827e165a2452a58c43fb535778ad0bb932cc1b411",
-      "bytes": 4241
-    },
-    {
-      "path": "applications/particle_motion/PROVENANCE.json",
-      "sha256": "2b7155256f85749eb4eeeb8e47cba368c0725a3525f7b47047af5b8f3bbbe7d7",
-      "bytes": 543
-    },
-    {
-      "path": "applications/particle_motion/README.md",
-      "sha256": "39bb8bc597d6f15cb4c6b1b477957c1afeb752f1f43be5389b357428606159a1",
-      "bytes": 4534
+      "sha256": "10323bbc1721084d36296cc59817f4b2ef948ee25a55a534629ebb00902c314f",
+      "bytes": 2170
     },
     {
       "path": "assets/ALBATROSS-LICENSE",
@@ -56,18 +41,18 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "a3f3d94eb682b4b6f9e02ef930d899ffa7e08fbaf52a940fd87c174c1aac4440",
+      "sha256": "07639a889f2f107785cf5b3000d3827b626ff54852536626898071549e680411",
       "bytes": 614
     },
     {
       "path": "Cargo.toml",
-      "sha256": "ecd6c234ed2e58e83d38bdd497c7e9dc5791a45a6bf813e077704ea8f14a75db",
+      "sha256": "1579aa9a166b14ca174235961b837d06e844eab77fdac177a7f8887ab6b8806e",
       "bytes": 375
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "acb4961c7aaa476e3dbc6a6f971d7e5a17b08f704a6c9f092851a1a95530c139",
-      "bytes": 7866
+      "sha256": "faf426643dfb476c5db4a694e4586775b6cb112bbe2e1e1ec826cee024220f70",
+      "bytes": 8637
     },
     {
       "path": "docs/DATA.md",
@@ -76,17 +61,22 @@
     },
     {
       "path": "docs/DISTRIBUTION.md",
-      "sha256": "64c5c8c3e932d746750339eb384eae0180278210390bc2aecf20d8e087c09666",
-      "bytes": 4962
+      "sha256": "029220f9defec7f27b957ce4b42ff789cffaab1134d80d452c9faba5272d4915",
+      "bytes": 1655
     },
     {
       "path": "docs/MODELS.md",
-      "sha256": "a8dc4e3dffe33953f0364cea1af7a7d3fdd5b1c7fabf540d9172355f1777bd35",
-      "bytes": 16480
+      "sha256": "e5cd6b14dd9b18c02906032c9759853a44ef4426f88773522169a3befc5b72d4",
+      "bytes": 10929
+    },
+    {
+      "path": "docs/RUST-INTEGRATION.md",
+      "sha256": "c67bf84bbf09c5b7e85622ecd02b9f69382bded76ace708b8e34d0625ef877f7",
+      "bytes": 4713
     },
     {
       "path": "docs/VERSIONING.md",
-      "sha256": "9b5b5eb7b42139714f34f82b91a5ea75a0d0c5e0399b3863de9b7ba42f088e57",
+      "sha256": "3961c1f50e909864d7ac4839d36e8030bd27afc7aa5bb6b365f3d09321d6330a",
       "bytes": 1428
     },
     {
@@ -95,214 +85,14 @@
       "bytes": 1078
     },
     {
-      "path": "models/ae8ap8/__init__.py",
-      "sha256": "da264ef01c150df6679fcdb6ef5ae3ae39d15ced6424e7c9722171a72d37ffb2",
-      "bytes": 5817
-    },
-    {
-      "path": "models/ae8ap8/__main__.py",
-      "sha256": "3a189ee51f2c7b29a6aec36bf5e9fc57ea75b475665ac1057ad3e9049dcd689d",
-      "bytes": 869
-    },
-    {
-      "path": "models/ae8ap8/PROVENANCE.json",
-      "sha256": "371050cdc84ce1759cf8ae69c90445f593c6256e23a98e01d87b429fedfa3e75",
-      "bytes": 731
-    },
-    {
-      "path": "models/ae8ap8/README.md",
-      "sha256": "8640316431b8a876f6db2cafdc439d20ffab26fe926649213ec7d2830dc8108c",
-      "bytes": 5712
-    },
-    {
-      "path": "models/ae8ap8/requirements.txt",
-      "sha256": "f2dd22c59f2d69eab2ac74130ee7a8cab8cd893735ba554151dad4ccde4e53da",
-      "bytes": 28
-    },
-    {
-      "path": "models/ae8ap8/SPACEPY-LICENSE.md",
-      "sha256": "38ef6890c277e060e4b7f8a0d9bfa53431173960f62390d3132fe438f7a73dcb",
-      "bytes": 2525
-    },
-    {
-      "path": "models/aurora/__init__.py",
-      "sha256": "06bc1b1887974a017391ac69c28e8c19ac8a532849bf95480a886b9e01f2dd7b",
-      "bytes": 4139
-    },
-    {
-      "path": "models/aurora/PROVENANCE.json",
-      "sha256": "7bd3cde8168d22bdfc36727b6452ff8376dcee23433e3f476ba8ec78e9381cbc",
-      "bytes": 646
-    },
-    {
-      "path": "models/aurora/README.md",
-      "sha256": "b80739b7a98530efa916cee86eb8f3d53a20d68e98dc305375e6365b149ddac4",
-      "bytes": 3636
-    },
-    {
-      "path": "models/glow/__init__.py",
-      "sha256": "b3d758c6e16e2debf2e54c9591eca217d0d687bbeb4d99a648224bcc0d84ad2b",
-      "bytes": 13696
-    },
-    {
-      "path": "models/glow/bridge.f90",
-      "sha256": "914271f67a84feac8bb37fbc1132578204009b397e91a4bb35d27557c2d5caeb",
-      "bytes": 2164
-    },
-    {
-      "path": "models/glow/dmsp.py",
-      "sha256": "d06dd4d1ad38290edf4ac8d0d6de8d8f168f9bd4ba3163b6654dc877113aa021",
-      "bytes": 4974
-    },
-    {
-      "path": "models/glow/geographic.py",
-      "sha256": "1ab2ca855564f63f58dd7ced4557898ef36a7c43990e44d1cb2a58c3c5feb308",
-      "bytes": 4071
-    },
-    {
-      "path": "models/glow/Glowlicense.txt",
-      "sha256": "6336997691f134ffea7792ed392c4558754288e33abc3998b015557f6ea924ca",
-      "bytes": 5714
-    },
-    {
-      "path": "models/glow/moments.py",
-      "sha256": "e9ba603707bdad6c05d348cd94fd9863fe531f5e2bcc2b525aec771d378eb8c4",
-      "bytes": 4033
-    },
-    {
-      "path": "models/glow/PROVENANCE.json",
-      "sha256": "430525497a79abe24c6549e7a2bd9c79f64b5d37a965fb3b5460aa050f2deaf4",
-      "bytes": 5756
-    },
-    {
-      "path": "models/glow/README.md",
-      "sha256": "f90c17e6cee805d9b63e8b020a8527f413d07fd2d0978977c554ea0f0a03b7e7",
-      "bytes": 9902
-    },
-    {
-      "path": "models/glow/requirements-global.txt",
-      "sha256": "15f2c8454b674a66521656a8933a25dfefb5534d16860bf3da7955147def6cea",
-      "bytes": 35
-    },
-    {
-      "path": "models/glow/requirements.txt",
-      "sha256": "8daeafdebe7efbc01821325e2e01d22a35eb5d1af9ea1eb047ab8d1007d848c0",
-      "bytes": 27
-    },
-    {
-      "path": "models/goes_science/__init__.py",
-      "sha256": "11e31c65baeecd070b611cd41a9072322bf177df79f84e26a0e56b34db093a83",
-      "bytes": 21564
-    },
-    {
-      "path": "models/goes_science/PROVENANCE.json",
-      "sha256": "2d3c7390a25f28fe37b384209fe8529f95eb44d016ad41a726e78f5dcd13cf6d",
-      "bytes": 798
-    },
-    {
-      "path": "models/goes_science/README.md",
-      "sha256": "cc0c1187f02c80a150846d39eb01a0ce7d39acad3091c9e8a9a9251dc0ea7fe5",
-      "bytes": 10632
-    },
-    {
-      "path": "models/goes_science/requirements.txt",
-      "sha256": "51fc0275334b23812aed61eacdda3f5734ab96664c5bb76c6f24277b6e395be6",
-      "bytes": 36
-    },
-    {
-      "path": "models/ovationprime/__init__.py",
-      "sha256": "81a84bd5a4d04d49002038ce88f709f99d152c893b15aab8d5a2b5f1e8e292fe",
-      "bytes": 3645
-    },
-    {
-      "path": "models/ovationprime/driver.py",
-      "sha256": "09168629654264eb5dad9e2ae0f42595528812e3178ba1ebb3540fede24d06d5",
-      "bytes": 4604
-    },
-    {
-      "path": "models/ovationprime/EXTERNAL-LGPL-3.0",
-      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
-      "bytes": 7651
-    },
-    {
-      "path": "models/ovationprime/PROVENANCE.json",
-      "sha256": "c827f15710b6f2a1bc28c6574bcc8969c0e6c06e16cf052f75b0153b2300d23b",
-      "bytes": 7617
-    },
-    {
-      "path": "models/ovationprime/README.md",
-      "sha256": "0c51bebbd9aef2491a857e1c4ea585b35179021b69eebe88c61cdb60da40bef8",
-      "bytes": 5016
-    },
-    {
-      "path": "models/ovationprime/requirements.txt",
-      "sha256": "8e1372a32d1797b0f9f264a35e45f48dd938b8ff34e730c107348a6ef9826f55",
-      "bytes": 94
-    },
-    {
-      "path": "models/ovationprime/worker.py",
-      "sha256": "7b0df841a10c6bcf5cacd4351a7af62771a40d92c4dfa8a4dd62218d63fef939",
-      "bytes": 3103
-    },
-    {
-      "path": "models/spaceweather/__init__.py",
-      "sha256": "f03e5b3a763c23416667320f2daf57bd860e0928fb3b0cbdacf8c2652acc9de7",
-      "bytes": 11299
-    },
-    {
-      "path": "models/spaceweather/PROVENANCE.json",
-      "sha256": "92da5a6265e49254aef3725835290302a6be0847f1c6e5c4cfef73a23ba6f5cc",
-      "bytes": 742
-    },
-    {
-      "path": "models/spaceweather/README.md",
-      "sha256": "f10abb7626a1620506721114389ba1f051bb23570c30d1982efcbaef9b5dca7a",
-      "bytes": 7708
-    },
-    {
-      "path": "models/spaceweather/requirements.txt",
-      "sha256": "1c753ee12893b75aa01da74e8f137fbfa7cb4f3ba2b97b22ab268e189bed68a8",
-      "bytes": 82
-    },
-    {
-      "path": "models/t96/__init__.py",
-      "sha256": "4727e866885798e6c1d47c0b0c3e865422337df94491b24492940aa0afa7780c",
-      "bytes": 2540
-    },
-    {
-      "path": "models/t96/__main__.py",
-      "sha256": "2a233f3fb452e1ab046775a81961c9244d00afe50c51d37ef235feed7f4639a3",
-      "bytes": 1011
-    },
-    {
-      "path": "models/t96/PROVENANCE.json",
-      "sha256": "d82b8376a763bf2a273976b7a68a442be134f5d92bb2c1fe46826b2f1cc82b78",
-      "bytes": 602
-    },
-    {
-      "path": "models/t96/README.md",
-      "sha256": "5970d0bf9ed0b9e2d6b823313e1ca1a11cb33c0df9edee9c10e8c749cac84530",
-      "bytes": 3526
-    },
-    {
-      "path": "models/t96/requirements.txt",
-      "sha256": "3067abc34f0bc83f31c56d207a42fb999fc2eff4266475f703af08176f9596c2",
-      "bytes": 120
-    },
-    {
-      "path": "models/t96/stream.py",
-      "sha256": "fb1600e686c6d8906c2396241e6dc0ab43229457680ea03877d258dd46d72385",
-      "bytes": 938
-    },
-    {
       "path": "NOTICE",
       "sha256": "e993cab4c5209bb7b63b70e7f4a4166a996137c5976e97840242229e26f2eb1a",
       "bytes": 740
     },
     {
       "path": "README.md",
-      "sha256": "7745e8b0d3d21f38c901597dd0cff6a11c5f6d70310da4cabdd54265085a86e4",
-      "bytes": 7375
+      "sha256": "1a98972bab97176682ac2ae2fed2f596305e60460af60d16cc253f4d065d5645",
+      "bytes": 6587
     },
     {
       "path": "src/atmosphere/mod.rs",
@@ -431,8 +221,8 @@
     },
     {
       "path": "src/magnetic/boundary.rs",
-      "sha256": "48549c03375d6aaf6e187a1bb7360ed4815a85c55a068b8dc86b07cab391f0fe",
-      "bytes": 3944
+      "sha256": "f8d644732b28ac5e6a00dbdc5b0adfbce327a16cdf737f59653399874283c14f",
+      "bytes": 4199
     },
     {
       "path": "src/magnetic/cof.rs",
@@ -486,8 +276,8 @@
     },
     {
       "path": "THIRD_PARTY.md",
-      "sha256": "91f8285e8c4f0167ee5f8ecb622c1a18413048afdb82a32d76e47953d8f72bd2",
-      "bytes": 5181
+      "sha256": "b823fa0cc0f6a0e4d8331238d2aad8ad47cea192eef0e05badf4485a595832fa",
+      "bytes": 1751
     },
     {
       "path": "web/README.md",

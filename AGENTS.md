@@ -15,3 +15,7 @@ essential controls, UTC, quantitative readouts and units; place model
 contracts, limitations and provenance in collapsed source details.
 Verify the actual desktop/mobile render, including background pixels and
 panel placement. Do not change scientific data or scales to obtain an effect.
+
+## Native Rust library contract
+
+Production environment capabilities must be implemented in Rust and callable from an independent Cargo consumer. Do not substitute Python, PyO3, interpreter services or external model subprocesses for native implementations. Local reference prototypes are not production capabilities and must remain outside the published tree. Keep native implementation status, units, errors and validation scope explicit. Compile and run the documented Rust consumer before each release. Missing model implementations remain explicitly unsupported until their native APIs and numerical verification are complete.

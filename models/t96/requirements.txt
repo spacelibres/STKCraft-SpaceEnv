@@ -1,3 +1,0 @@
-numpy==2.4.6
-scipy==1.17.1
-geopack @ git+https://github.com/tsssss/geopack.git@ab7efdc824b6613036648e21c18ee2ea413cf080

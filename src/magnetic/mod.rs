@@ -30,3 +30,9 @@ pub const REFERENCE_RADIUS_KM: f64 = 6371.2;
 
 mod dipole;
 pub use dipole::{CenteredDipole, DipoleCoordinates, DipoleError};
+
+mod trace;
+pub use trace::{
+    trace_field_line, FieldLine, FieldLineSample, TraceConfig, TraceDirection, TraceError,
+    TraceStop,
+};

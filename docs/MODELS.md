@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.44. Public
+This document describes the runtime modules in version 0.1.45. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -50,6 +50,17 @@ at least 6378.137 km, independently of the geodetic COF height envelope.
 Coefficient time limits still apply. This mathematical continuation does not
 establish high-altitude accuracy or include magnetospheric currents. The
 existing geodetic evaluator retains its own height policy.
+
+`trace_field_line` integrates dr/ds = +/- B/|B| for an explicit fixed-state
+Cartesian field callback. Lengths are metres and stored fields are tesla.
+RK4 step doubling controls local absolute error, not guaranteed global error.
+The caller supplies spherical stopping radii, all step sizes, tolerance,
+arc-length and attempted-step limits. Stops distinguish both radial surfaces,
+arc limit, work limit and step underflow. Invalid configurations, seed/domain
+errors, invalid fields and evaluator failures are explicit. Radial endpoints
+lie within the tolerance band; no out-of-domain surface extrapolation is used.
+A partial line is not automatically closed, nor is it a particle trajectory
+or an evaluation of general magnetic invariants.
 
 `CenteredDipole` is a separate degree-one representation with ECEF position in
 metres and field in tesla. Its coordinates are not an automatic adapter to

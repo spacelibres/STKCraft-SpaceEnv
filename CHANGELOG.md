@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.45 — 2026-12-21
+
+- Add configurable Cartesian field-line integration with RK4 local error
+  control, spherical stopping bands and explicit termination states.
+- Document the difference between field geometry and particle trajectories.
+
 ## 0.1.44 — 2026-12-21
 
 - Add full internal spherical-harmonic ECEF field evaluation with explicit

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.1.44",
+  "version": "0.1.45",
   "rust_toolchain": "1.99.1",
   "documentation_language": "en",
   "files": [
@@ -41,18 +41,18 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "1d4aca7e9bbcce74c4410b8fe2883c19c6c959708e2ecbd8a87bc7c7c4519be4",
+      "sha256": "5fa6ebaddd7ced78eb2a7ed07dae19a9ba18e0b25430c241f261ac0c00f12d3d",
       "bytes": 614
     },
     {
       "path": "Cargo.toml",
-      "sha256": "1eec3e79590104f3680f3006aee1012b4f1aaacef84040334de741776f7a4f4b",
+      "sha256": "1f420e98ab218b5bc43ca307cd244b9d711bfdada04338c1d6bfb755c81b5730",
       "bytes": 375
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "587f750f9c579bead23f07d0f62af5f2c12533f72504a7e93713792c7fd9166d",
-      "bytes": 1354
+      "sha256": "684d1312de4ec5c5adc2079855b869b05d461c9311400855b97fd90858bd3486",
+      "bytes": 1599
     },
     {
       "path": "docs/DATA.md",
@@ -66,12 +66,12 @@
     },
     {
       "path": "docs/MODELS.md",
-      "sha256": "ed3c11b898099d6be474687fbee92bb2bfa2da99a1f2f374a21203834074c521",
-      "bytes": 6439
+      "sha256": "8982978cee5e1af8f073033eb88cdcbf94fc29d9ab3572dee83b3c3f97a9f32f",
+      "bytes": 7178
     },
     {
       "path": "docs/VERSIONING.md",
-      "sha256": "f8fad92c04f4eb88cda37f96a7296b4a542716a89be26172f8c40503d789a89a",
+      "sha256": "f5acc5f419c9c3b468684a4f218167e0f254cdb814b6a74ddb70c89cffe5e6bf",
       "bytes": 1428
     },
     {
@@ -86,7 +86,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "411e5bed41b7d114eb8c699042acad82e19981599600a655f4c1141a26c0a875",
+      "sha256": "b522bee11c941a6582866d64ce3f8c019ba705d58354d603972dfb317ed557ff",
       "bytes": 6033
     },
     {
@@ -231,8 +231,13 @@
     },
     {
       "path": "src/magnetic/mod.rs",
-      "sha256": "1ccafb7a0ee3d811ba793426454461041b6d241ebde019f541d29f438c72939a",
-      "bytes": 1251
+      "sha256": "8491209a2e9e3fa8fb1c2b8d5db6ccc30cde03d98591f02c1ca388feebe2b058",
+      "bytes": 1389
+    },
+    {
+      "path": "src/magnetic/trace.rs",
+      "sha256": "ce5cbb1105a6a6b63863d837d4ce4f7102835d9fa4b5d0008ff5e7bdc91d59f7",
+      "bytes": 5819
     },
     {
       "path": "src/radiation/ae8ap8.rs",

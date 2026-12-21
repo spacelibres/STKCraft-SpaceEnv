@@ -54,3 +54,15 @@ jobs:
         env:
           RUSTDOCFLAGS: -D warnings
         run: cargo doc --locked --no-deps
+
+      - name: Check optional external-field component
+        run: |
+          python3 -m venv "$RUNNER_TEMP/spaceenv-t96"
+          "$RUNNER_TEMP/spaceenv-t96/bin/python" -m pip install -r models/t96/requirements.txt
+          "$RUNNER_TEMP/spaceenv-t96/bin/python" - <<'PY'
+          import math
+          from models.t96 import ExternalFieldInput, evaluate
+          field = evaluate(ExternalFieldInput(2.0, -87.0, 2.0, -5.0, -0.533585131), [-5.1, 0.3, 2.8])
+          expected = (61.17831041891597, -1.4611958991749145, -40.44973158310239)
+          assert all(math.isclose(a, b, rel_tol=0, abs_tol=1e-5) for a,b in zip(field, expected))
+          PY

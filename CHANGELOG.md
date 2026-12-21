@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.46 — 2026-12-21
+
+- Add an optional explicit-input Python T96 external-field component, with
+  pinned numerical dependencies, GSM units and serialized evaluation.
+- Document reference-version differences and numerical validation limits.
+
 ## 0.1.45 — 2026-12-21
 
 - Add configurable Cartesian field-line integration with RK4 local error

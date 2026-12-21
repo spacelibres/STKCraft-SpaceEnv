@@ -24,3 +24,11 @@ MIT-licensed.
 Environment datasets are obtained separately from their publishers under their
 own terms. Dataset permissions are distinct from the source-code licenses
 listed above. Brand attribution does not imply institutional endorsement.
+
+
+The optional Python T96 wrapper obtains `tsssss/geopack` at the commit recorded
+in `models/t96/PROVENANCE.json`; its source is not redistributed here. The
+Python project declares MIT (copyright Sheng Tian); the physical T96 model
+is by Nikolai Tsyganenko. The dependency and original model terms apply when
+obtaining model implementations. NumPy and SciPy retain their own dependency
+licenses. This optional installation does not change the Rust package SPDX.

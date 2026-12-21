@@ -1,0 +1,12 @@
+{
+  "upstream": "https://github.com/tsssss/geopack",
+  "commit": "ab7efdc824b6613036648e21c18ee2ea413cf080",
+  "path": "geopack/t96.py",
+  "sha256": "365f0ef730c8b489788c5ddc57376fde85bd67fc61896423fac18c747a44510e",
+  "license": "Upstream Python distribution declares MIT; see upstream and original model terms",
+  "python_port_copyright": "2018 Sheng Tian",
+  "physical_model_author": "Nikolai Tsyganenko",
+  "model": "T96, June 22 1996",
+  "source_modifications": "External dependency, not redistributed in this package",
+  "wrapper": "explicit-input validation, serialization and JSON interface"
+}

@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.45. Public
+This document describes the runtime modules in version 0.1.46. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -132,3 +132,12 @@ File-format validation, numerical comparison and observational accuracy are
 different properties. A successful parse or build is not evidence of complete
 coverage of an original model family. The limitations above remain applicable
 when modules are combined.
+
+
+## Optional external magnetic field
+
+The Python component [models/t96](../models/t96/README.md) evaluates T96 external
+GSM field vectors with explicit dynamic pressure, Dst, IMF By/Bz and dipole
+tilt. It is separate from the Rust internal-field API. It does not automatically
+combine frames, infer observations or alter the current viewer. The component
+pins its numerical dependency and exposes unit and input-domain conventions.

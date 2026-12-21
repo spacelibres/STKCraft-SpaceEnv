@@ -11,6 +11,8 @@ records each file's SHA-256; it does not recursively hash itself.
 - Complete project and third-party license notices.
 - The supplied Albatross SVG with its original attribution.
 - Shared viewer interface styles in `web/spaceenv.css`.
+- An optional Python T96 wrapper and pinned external-dependency instructions
+  in `models/t96/`; upstream numerical source is not redistributed.
 
 ## Not included
 

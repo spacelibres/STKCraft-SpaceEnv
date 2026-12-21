@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.49 — 2026-12-21
+
+- Add explicit UTC OMNI hourly driver parsing with missing-value and model-domain rejection.
+- Preserve GOES integral observations as local directional-flux time series with satellite identity.
+- Add optional offline solar/ITRS state conversion with final Earth-orientation coverage checks.
+
 ## 0.1.48 — 2026-12-21
 
 - Add an optional geographic AE8/AP8 integral-flux provider with historical

@@ -1,0 +1,11 @@
+{
+  "omni_product": "NASA SPDF low-resolution OMNI2 annual hourly ASCII",
+  "omni_documentation": "https://omniweb.gsfc.nasa.gov/html/ow_data.html",
+  "goes_product": "NOAA SWPC integral proton/electron 5-minute JSON",
+  "goes_documentation": "https://www.swpc.noaa.gov/products/goes-electron-flux",
+  "solar_provider": "Astropy 8.0.2 get_sun (ERFA) and ITRS",
+  "eop_provider": "astropy-iers-data 0.2026.11.9.0.35.9 final IERS B",
+  "data_policy": "explicit caller inputs; no downloaded product or EOP table redistributed",
+  "time_policy": "UTC hourly intervals; midpoint static model state; no gap interpolation",
+  "observation_policy": "preserve local satellite support and sr^-1; no global reconstruction or automatic 4pi conversion"
+}

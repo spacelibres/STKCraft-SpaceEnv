@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.1.48",
+  "version": "0.1.49",
   "rust_toolchain": "1.99.1",
   "documentation_language": "en",
   "files": [
@@ -11,8 +11,8 @@
     },
     {
       "path": ".github/workflows/build.yml",
-      "sha256": "4ad36730db9094c1baa9c07eae4fd3d94e9105f66978c8381df63f5e22f555e0",
-      "bytes": 3727
+      "sha256": "f0f42e47655f055e44d889f66854a4cac931a0b31ce7851d04a50f59fc045362",
+      "bytes": 4289
     },
     {
       "path": ".gitignore",
@@ -41,18 +41,18 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "e78727b691e9e7759795e19473ef168a6929786f840bd8cd0ce50f09c1fd6c80",
+      "sha256": "dd3c7f83237af264c1937f59092acc82256a5e7249c383ba67fc3a7237ac9629",
       "bytes": 614
     },
     {
       "path": "Cargo.toml",
-      "sha256": "19385a3acfe0a08f4ec32078ec8290469ac5b02934d47e3d84c9392516241a02",
+      "sha256": "0164551fb39b7a7b2ce7726b70af7994e7e871ae8ab10c51964db4efb112310a",
       "bytes": 375
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "94d1ebcad57311d0624ee8cbe58fcbbc8a58fbf4670293d0de87f8a96ecc1d97",
-      "bytes": 2416
+      "sha256": "648fcb18e808eb2d50439136da5e6958a06310bc01f7a0607a8b1050b772cde4",
+      "bytes": 2734
     },
     {
       "path": "docs/DATA.md",
@@ -61,17 +61,17 @@
     },
     {
       "path": "docs/DISTRIBUTION.md",
-      "sha256": "56dedf8800f36f83af758943608b7b9ea882adee499729628a6271d9cd77ad0f",
-      "bytes": 1714
+      "sha256": "adab7021fbef65f817981007ad3dd7f26e80e1f41cba1aa60e226afeb06f1d23",
+      "bytes": 1938
     },
     {
       "path": "docs/MODELS.md",
-      "sha256": "0e308b541391dd943466bfd0d4780605ad3e045edc832381ff88ad29f6cb2fac",
-      "bytes": 8849
+      "sha256": "bcd00f5c0b45fb8b8a88d1ae8e110cef5aea75c66f9b54e233c8835a7baaebf1",
+      "bytes": 9397
     },
     {
       "path": "docs/VERSIONING.md",
-      "sha256": "fe6b13ab04bc9f4adfced1deb9ffa0989820d0ea6bbd785d3557fcdc1d3e60b0",
+      "sha256": "55c32dcc83843198cf28e73ca7d172c8c6be283e1ad25cd5571ccb34b9a3e41d",
       "bytes": 1428
     },
     {
@@ -110,6 +110,26 @@
       "bytes": 2525
     },
     {
+      "path": "models/spaceweather/__init__.py",
+      "sha256": "4c571d1ea17e0662b06f2a6b9e0e899bc856ca9c92059ee7b10d888a13f98b0c",
+      "bytes": 8065
+    },
+    {
+      "path": "models/spaceweather/PROVENANCE.json",
+      "sha256": "92da5a6265e49254aef3725835290302a6be0847f1c6e5c4cfef73a23ba6f5cc",
+      "bytes": 742
+    },
+    {
+      "path": "models/spaceweather/README.md",
+      "sha256": "e69f9b587fe881649d94831a28cb3e460769328abfb3b897aedbc9584c8b6c15",
+      "bytes": 4437
+    },
+    {
+      "path": "models/spaceweather/requirements.txt",
+      "sha256": "1c753ee12893b75aa01da74e8f137fbfa7cb4f3ba2b97b22ab268e189bed68a8",
+      "bytes": 82
+    },
+    {
       "path": "models/t96/__init__.py",
       "sha256": "4727e866885798e6c1d47c0b0c3e865422337df94491b24492940aa0afa7780c",
       "bytes": 2540
@@ -146,7 +166,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "359f0abb19aa5c0d6ec2614ff2045ce33f36601705d1c09636fabd0d39d78f59",
+      "sha256": "a2fd5c5a705d5e2550046da621ad8aaa234f4cd77491c269623555d9e8fdf54f",
       "bytes": 6033
     },
     {
@@ -326,8 +346,8 @@
     },
     {
       "path": "THIRD_PARTY.md",
-      "sha256": "5222dec966ae52d31726ad4fbc392d2a496e65d5566e9237497508e3eff8b4bb",
-      "bytes": 2576
+      "sha256": "7e819ed85edfff24b9b8b97a675b088a91c9eb44df4484c6599dc8f7aaea43cf",
+      "bytes": 2944
     },
     {
       "path": "web/README.md",

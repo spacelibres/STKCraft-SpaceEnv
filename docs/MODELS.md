@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.48. Public
+This document describes the runtime modules in version 0.1.49. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -162,3 +162,14 @@ m^-2 s^-1. Missing/below-resolution results remain nullable. Historical
 Jensen-Cain or GSFC mapping is selected by the map identity, independently
 of modern IGRF/T96. No event-time response, dose or particle path is implied.
 The Rust native-coordinate evaluator remains unchanged.
+
+
+## Optional UTC space-weather records
+
+[models/spaceweather](../models/spaceweather/README.md) reads NASA OMNI2 hourly
+GSM drivers and NOAA GOES local integral observations. UTC intervals, missing
+values, T96 input policy, satellite identity and angular units are explicit.
+Optional Astropy/ERFA conversion provides an offline ITRS Sun vector at UTC
+with final Earth-orientation coverage checks. This component does not supply
+a time-dependent transport solver, observation-model residuals or global
+fields inferred from a satellite time series.

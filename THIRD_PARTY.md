@@ -39,3 +39,10 @@ IRBEM component externally. SpacePy's Triad license agreement and IRBEM's LGPL n
 remain in that distribution. NASA radiation maps are part of the external
 provider; this wrapper does not redistribute them. Source and model identities
 are recorded in `models/ae8ap8/PROVENANCE.json`.
+
+
+The optional UTC solar-state component obtains Astropy and its ERFA/IERS
+support externally. Astropy, PyERFA and astropy-iers-data retain their BSD
+3-Clause notices in those distributions. No dependency source, ephemeris or
+Earth-orientation table is copied into this project. NASA OMNI and NOAA GOES
+products are caller-supplied inputs, not redistributed datasets.

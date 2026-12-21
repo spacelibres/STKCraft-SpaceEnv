@@ -33,3 +33,8 @@ The build workflow verifies inventory identities, version consistency,
 production compilation, linting and API documentation. Runtime interfaces and
 limitations are described in [MODELS.md](MODELS.md). These checks do not replace
 validation of a caller's input data or the assessment of model suitability.
+
+
+The optional `models/spaceweather` adapters contain original parsing and
+validation code. Scientific dependencies, Earth-orientation tables and
+NASA/NOAA products are obtained separately and are not included in this tree.

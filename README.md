@@ -6,7 +6,7 @@
 
 **Explicit-input space-environment models and data readers for scientific computing in Rust.**
 
-Version **0.1.48** · Rust 2021 · GitHub source distribution
+Version **0.1.49** · Rust 2021 · GitHub source distribution
 
 SpaceEnv is a foundation library alongside time and geometry libraries. It
 answers environment questions from explicit model inputs, coefficients and
@@ -18,7 +18,7 @@ Pin the reviewed Git tag in your application's `Cargo.toml`:
 
 ```toml
 [dependencies]
-spaceenv = { git = "https://github.com/spacelibres/STKCraft-SpaceEnv.git", tag = "v0.1.48" }
+spaceenv = { git = "https://github.com/spacelibres/STKCraft-SpaceEnv.git", tag = "v0.1.49" }
 ```
 
 ```rust
@@ -72,7 +72,7 @@ and several raw MASTER accessors retain documented native units. Read
 ## Build and API documentation
 
 ```sh
-git clone --branch v0.1.48 https://github.com/spacelibres/STKCraft-SpaceEnv.git
+git clone --branch v0.1.49 https://github.com/spacelibres/STKCraft-SpaceEnv.git
 cd STKCraft-SpaceEnv
 cargo check --locked --lib
 cargo doc --locked --no-deps
@@ -99,7 +99,7 @@ the library does not establish observational accuracy or complete model coverage
 ## Version and compatibility
 
 `Cargo.toml`, `Cargo.lock`, this README, `PUBLICATION.json`, the annotated Git
-tag and the GitHub release must agree on **0.1.48**. Published tags are
+tag and the GitHub release must agree on **0.1.49**. Published tags are
 immutable. This is a `0.x` API; compatibility changes and limitations are
 recorded in [CHANGELOG.md](CHANGELOG.md). See [versioning](docs/VERSIONING.md).
 

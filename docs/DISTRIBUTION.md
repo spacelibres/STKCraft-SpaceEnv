@@ -43,3 +43,8 @@ NASA/NOAA products are obtained separately and are not included in this tree.
 `models/goes_science` contains original scientific-product adapters only.
 Downloaded NetCDF files, instrument documentation, screenshots, diagnostic
 outputs and local verification fixtures remain excluded.
+
+
+The optional `models/aurora` component contains original forecast parsing and
+query code. Provider model source, forecast grids and local visualization
+artifacts are not redistributed.

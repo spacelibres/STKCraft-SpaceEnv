@@ -52,3 +52,8 @@ The optional GOES scientific reader obtains netCDF4-Python (MIT) and NumPy
 externally. The external netCDF/HDF5 libraries retain their own notices in
 those distributions. No scientific NetCDF product or native dependency is
 redistributed in this publication tree.
+
+
+The aurora adapter references NOAA SWPC's distributed OVATION product and
+archived format documentation. It includes no NOAA/JHU model implementation,
+forecast payload or upstream plotting code; it does not imply endorsement.

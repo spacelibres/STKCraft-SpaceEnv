@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.51 — 2026-12-21
+
+- Read complete NOAA OVATION geographic probability grids with separate observation and forecast UTC.
+- Preserve source coordinate identity, missing/zero distinction and fixed percent scale.
+- Report inconsistent polar endpoint rows as ambiguous, without inventing values or emission heights.
+
 ## 0.1.50 — 2026-12-21
 
 - Read scientific GOES ephemeris, five-telescope integral electrons and magnetic magnitudes with native quality conventions.

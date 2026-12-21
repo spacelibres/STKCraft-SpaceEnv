@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.50. Public
+This document describes the runtime modules in version 0.1.51. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -184,3 +184,13 @@ Effective thresholds, uncertainty and quality counters remain explicit.
 Point-model/one-minute-magnitude comparisons are local diagnostics, not global
 or vector accuracy validation. Flagged local telescope fluxes do not establish
 an omnidirectional AE8/AP8 validation reference.
+
+
+## Optional aurora forecast records
+
+[models/aurora](../models/aurora/README.md) reads the published NOAA SWPC
+OVATION geographic probability estimate. It retains both UTC times, the full
+source grid and a fixed 0..100 percent scale. Nearest-node queries wrap
+longitude and explicitly report ambiguous polar rows. This adapter does not
+run OVATION or compute precipitation, optical emissions, curtains, viewing
+conditions or particle dynamics. It uses only the Python standard library.

@@ -1,0 +1,13 @@
+{
+  "dependency": "SpacePy",
+  "version": "0.8.0",
+  "upstream": "https://github.com/spacepy/spacepy/tree/release-0.8.0",
+  "native_component": "IRBEM",
+  "irbem_build": "irbem-lib-20261127-b334492",
+  "mapping_source": "AE8_AP8.f",
+  "mapping_source_sha256": "79d1c613ada891059ae82fbc3c6d8463a65fb8262b0448993a4c3a3db32d3cef",
+  "model_sources": "https://ccmc.gsfc.nasa.gov/models/AE-8_AP-8_RADBELT~1.0/",
+  "coordinate_mapping": "fly_in_nasa_aeap1, external field disabled; Jensen-Cain 1960 except AP8MAX uses GSFC 12/66 updated to 1970",
+  "normalization": "B0=31165.3/L^3 nT in the native historical mapping",
+  "distribution": "external dependency; no numerical library, native source or maps redistributed by this wrapper"
+}

@@ -66,3 +66,15 @@ jobs:
           expected = (61.17831041891597, -1.4611958991749145, -40.44973158310239)
           assert all(math.isclose(a, b, rel_tol=0, abs_tol=1e-5) for a,b in zip(field, expected))
           PY
+
+      - name: Check optional geographic radiation component
+        run: |
+          "$RUNNER_TEMP/spaceenv-t96/bin/python" -m pip install -r models/ae8ap8/requirements.txt
+          "$RUNNER_TEMP/spaceenv-t96/bin/python" - <<'PY'
+          import math
+          from models.ae8ap8 import evaluate_geo
+          result = evaluate_geo("ae8min", [1.0], [[3.0, 0.0, 0.0]])
+          assert result["flux_unit"] == "m^-2 s^-1"
+          assert result["magnetic_model"] == "Jensen-Cain 1960"
+          assert math.isfinite(result["flux_m2_s"][0][0]) and result["flux_m2_s"][0][0] > 0
+          PY

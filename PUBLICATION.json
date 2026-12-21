@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.1.47",
+  "version": "0.1.48",
   "rust_toolchain": "1.99.1",
   "documentation_language": "en",
   "files": [
@@ -11,8 +11,8 @@
     },
     {
       "path": ".github/workflows/build.yml",
-      "sha256": "91a31ae34555264ce5a1e5e127c4b02d4ac91265f75f4724ffd62a4a8524792b",
-      "bytes": 3135
+      "sha256": "4ad36730db9094c1baa9c07eae4fd3d94e9105f66978c8381df63f5e22f555e0",
+      "bytes": 3727
     },
     {
       "path": ".gitignore",
@@ -41,18 +41,18 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "cb4c4c3801320051ecf9e8bbdc0cd1ec7f1c04069178813a516c7a28d46fe6c8",
+      "sha256": "e78727b691e9e7759795e19473ef168a6929786f840bd8cd0ce50f09c1fd6c80",
       "bytes": 614
     },
     {
       "path": "Cargo.toml",
-      "sha256": "025f8669b230441abfd6a0d140345cdb8f23727f886f8cee40bde1dbe9bdfd76",
+      "sha256": "19385a3acfe0a08f4ec32078ec8290469ac5b02934d47e3d84c9392516241a02",
       "bytes": 375
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "35b6cf4d33f0aa96c58236dc0c568a7fbf1c30e5e78d1f5881ba2875afd6ed8f",
-      "bytes": 2076
+      "sha256": "94d1ebcad57311d0624ee8cbe58fcbbc8a58fbf4670293d0de87f8a96ecc1d97",
+      "bytes": 2416
     },
     {
       "path": "docs/DATA.md",
@@ -61,23 +61,53 @@
     },
     {
       "path": "docs/DISTRIBUTION.md",
-      "sha256": "54ee4a1a231e7c04fa8422a808488df41676b0a75e72dcf3bbbdcc4612c14b69",
-      "bytes": 1560
+      "sha256": "56dedf8800f36f83af758943608b7b9ea882adee499729628a6271d9cd77ad0f",
+      "bytes": 1714
     },
     {
       "path": "docs/MODELS.md",
-      "sha256": "9894dba93b35c983ac6d2253629e52104a4d9b19486be180c5d0fb24075cbcc6",
-      "bytes": 8293
+      "sha256": "0e308b541391dd943466bfd0d4780605ad3e045edc832381ff88ad29f6cb2fac",
+      "bytes": 8849
     },
     {
       "path": "docs/VERSIONING.md",
-      "sha256": "d4da06c1aef1e84155d3fad6cfd723d2fd18603e66595e9ebec4d6e732435f8e",
+      "sha256": "fe6b13ab04bc9f4adfced1deb9ffa0989820d0ea6bbd785d3557fcdc1d3e60b0",
       "bytes": 1428
     },
     {
       "path": "LICENSE",
       "sha256": "4d1c00d16f6f5c36446c0afffe3d3b4b10231103fba33740c321ab5d47644d0c",
       "bytes": 1078
+    },
+    {
+      "path": "models/ae8ap8/__init__.py",
+      "sha256": "2f4e47d6bc90bfe0593fa4d7f133e158b609776b8601c46714cfc8e602b71a24",
+      "bytes": 5067
+    },
+    {
+      "path": "models/ae8ap8/__main__.py",
+      "sha256": "82b539440f674eae749a4842dc73a268291320b70e806637c1d84adf8c48dcf1",
+      "bytes": 733
+    },
+    {
+      "path": "models/ae8ap8/PROVENANCE.json",
+      "sha256": "371050cdc84ce1759cf8ae69c90445f593c6256e23a98e01d87b429fedfa3e75",
+      "bytes": 731
+    },
+    {
+      "path": "models/ae8ap8/README.md",
+      "sha256": "20d346b949f669b34bcfb0cc7a0d72d6d39c267f7acd2a7e3dd190e78fbccaa2",
+      "bytes": 3693
+    },
+    {
+      "path": "models/ae8ap8/requirements.txt",
+      "sha256": "f2dd22c59f2d69eab2ac74130ee7a8cab8cd893735ba554151dad4ccde4e53da",
+      "bytes": 28
+    },
+    {
+      "path": "models/ae8ap8/SPACEPY-LICENSE.md",
+      "sha256": "38ef6890c277e060e4b7f8a0d9bfa53431173960f62390d3132fe438f7a73dcb",
+      "bytes": 2525
     },
     {
       "path": "models/t96/__init__.py",
@@ -116,7 +146,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "50c6d73b93a6c29fc408c1f8a73ee122c7e6a7a0ac0f4bbc9011e89604ae3c99",
+      "sha256": "359f0abb19aa5c0d6ec2614ff2045ce33f36601705d1c09636fabd0d39d78f59",
       "bytes": 6033
     },
     {
@@ -296,8 +326,8 @@
     },
     {
       "path": "THIRD_PARTY.md",
-      "sha256": "4b2c2d0f179600c8552948faf77d65410d8a7417a19d4aab1a63cfc7808c109d",
-      "bytes": 2213
+      "sha256": "5222dec966ae52d31726ad4fbc392d2a496e65d5566e9237497508e3eff8b4bb",
+      "bytes": 2576
     },
     {
       "path": "web/README.md",

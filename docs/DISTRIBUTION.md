@@ -13,6 +13,8 @@ records each file's SHA-256; it does not recursively hash itself.
 - Shared viewer interface styles in `web/spaceenv.css`.
 - An optional Python T96 wrapper and pinned external-dependency instructions
   in `models/t96/`; upstream numerical source is not redistributed.
+- An optional geographic radiation wrapper in `models/ae8ap8/`, with external
+  SpacePy/IRBEM dependency instructions and no bundled native code or maps.
 
 ## Not included
 

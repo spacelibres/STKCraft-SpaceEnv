@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.48 — 2026-12-21
+
+- Add an optional geographic AE8/AP8 integral-flux provider with historical
+  magnetic-coordinate mapping, explicit energy domains and nullable results.
+- Validate native array dimensions and preserve batch energy/position ordering.
+- Replace synthetic radiation rings in the local viewer with sampled flux data.
+
 ## 0.1.47 — 2026-12-21
 
 - Add explicit fixed-state GSM rotations and internal/external field composition

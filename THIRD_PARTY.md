@@ -32,3 +32,10 @@ Python project declares MIT (copyright Sheng Tian); the physical T96 model
 is by Nikolai Tsyganenko. The dependency and original model terms apply when
 obtaining model implementations. NumPy and SciPy retain their own dependency
 licenses. This optional installation does not change the Rust package SPDX.
+
+
+The optional geographic radiation wrapper obtains SpacePy 0.8.0 and its
+IRBEM component externally. SpacePy's Triad license agreement and IRBEM's LGPL notices
+remain in that distribution. NASA radiation maps are part of the external
+provider; this wrapper does not redistribute them. Source and model identities
+are recorded in `models/ae8ap8/PROVENANCE.json`.

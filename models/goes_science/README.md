@@ -123,3 +123,48 @@ subset, while none of the 1,440 E11 integral records did. This does not make
 the accepted lower-energy spectra an AE8/AP8 omnidirectional validation.
 Instrument response, energy support and particle populations still matter.
 Raw products, tests and local review figures are not bundled.
+
+## Native magnetic vectors and nominal viewing geometry
+
+`read_magnetic_body_vectors(path)` reads the reviewed GOES-16 MAG product's
+`b_brf` in **nT**, explicitly in spacecraft body reference frame (BRF).
+The reviewed native coordinate codes `[0, 1, 2]` mean `(x, y, z)`;
+changed component ordering is rejected rather than silently projected.
+It retains the original minute label, magnitude, orbit, flags and sample count.
+`vector_norm_nt` is the norm of the averaged vector; it does **not** replace
+the independently published averaged `magnitude_nt`. Missing components and
+zero vectors cannot define an angle. Bad records retain values and reasons.
+No attitude transformation or instantaneous magnetic field is inferred.
+
+`nominal_mpsh_pitch_angles(body_vector_nt)` supplies a separate geometric
+calculation. Its input must be a finite nonzero BRF vector. The outward look
+axes lie in the BRF YZ plane, centred on -Z, with 35-degree separation:
+
+| Species | Telescope 1 | Telescope 2 | Telescope 3 | Telescope 4 | Telescope 5 |
+| --- | --- | --- | --- | --- | --- |
+| Electron angle from -Z toward +Y | -35° | +35° | -70° | 0° | +70° |
+| Proton angle from -Z toward +Y | -70° | 0° | +70° | -35° | +35° |
+
+For angle theta the look axis is `(0, sin(theta), -cos(theta))`. The
+**arriving velocity** points opposite the outward look axis. The returned
+`arrival_pitch_angle_deg` is its angle to B; `look_field_angle_deg` is the
+supplementary angle. `nominal_arrival_pitch_bounds_deg` clips centre ±15°
+to [0°, 180°]. These are nominal geometric cones, not calibrated response
+weights, probability intervals, pointing uncertainties, measured particle
+directions or equatorial pitch angles. The same telescope number has
+different electron/proton orientations.
+
+The local review joins the five native MAG minute labels within each selected
+MPS-HI five-minute window, retaining every quality decision. It does not
+interpolate, average the angles, presume exact MAG averaging bounds or claim
+continuous extrema between samples. Unknown particle yaw status or incomplete
+magnetic support makes the window ineligible. Both supported yaw states use
+the fixed **body** axes and native **body** field; no geographic north/south
+orientation or guessed yaw rotation is needed. Channel flux quality remains
+separate from geometric support. This is a nominal viewing diagnostic, not
+an angular-distribution inversion or an omnidirectional-model residual.
+
+Sources: [NOAA Data Book, Figure 5-7, page 5-9](https://ospo.noaa.gov/resources/documents/GOES-RSeriesDataBook.pdf#page=83)
+for numbering and Y-axis sign; [NOAA 2016 validation workshop, page 31](https://www.ngdc.noaa.gov/stp/space-weather/online-publications/stp_sii/goes-r/SWxValidationWorkshop_Final_02may16.pdf#page=31)
+for centre separation and cone half-angle. Nominal dimensions do not replace
+an energy-dependent detector response or an on-orbit alignment calibration.

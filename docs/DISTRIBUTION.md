@@ -79,3 +79,9 @@ optical dataset or a replacement for separately licensed numerical models.
 The differential GOES reader adds original parsing/validation code only. The
 five-day source audit, downloaded NetCDF products, generated spectra, coordinate
 review tools, screenshots and local viewer remain outside this distribution.
+
+Native GOES BRF parsing and nominal telescope-cone geometry are original
+interface code. Instrument PDF references, observed vectors, derived viewing
+angles, local tests and figures are not bundled. Nominal cones do not imply
+a distributed detector response, on-orbit alignment calibration or particle
+model validation dataset.

@@ -199,6 +199,75 @@ def read_magnetometer(path):
             'sha256':hashlib.sha256(Path(path).read_bytes()).hexdigest()}
 
 
+def read_magnetic_body_vectors(path):
+    """Read native one-minute BRF averages without an attitude conversion.
+
+    The norm of an averaged vector need not equal the averaged magnitude.
+    Native flags and time labels are retained; no instantaneous field or
+    exact averaging bounds are inferred.
+    """
+    digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    mag = read_magnetometer(path)
+    with netCDF4.Dataset(path) as f:
+        coordinates = _require(f, 'coordinate', ('coordinate',))
+        if [_value(v) for v in coordinates] != [0., 1., 2.]:
+            raise ValueError('unreviewed magnetic component ordering')
+        vectors = _require(f, 'b_brf', ('time', 'coordinate'), 'nT')
+        if f['b_brf'].long_name != 'magnetic_field_body_reference_frame':
+            raise ValueError('unreviewed magnetic vector frame')
+        if vectors.shape != (len(mag['rows']), 3):
+            raise ValueError('require three body-frame magnetic components')
+        rows = []
+        for row, raw in zip(mag['rows'], vectors):
+            vector = [_value(v) for v in raw]
+            reasons = list(row['reasons'])
+            norm = None if None in vector else math.hypot(*vector)
+            if norm is not None and not math.isfinite(norm):
+                raise ValueError('non-finite magnetic vector norm')
+            if norm is None or norm == 0:
+                reasons.append('missing or zero magnetic body vector')
+            rows.append(dict(row, body_vector_nt=vector, vector_norm_nt=norm,
+                             vector_reference_usable=not reasons, vector_reasons=reasons))
+    if digest != mag['sha256'] or digest != hashlib.sha256(Path(path).read_bytes()).hexdigest():
+        raise ValueError('magnetic product changed during reading')
+    return dict(kind='goes-magnetic-body-vectors', satellite=mag['satellite'], rows=rows,
+                coordinate_frame='spacecraft body reference frame (BRF)', field_unit='nT',
+                time_support=mag['time_support'], sha256=digest)
+
+
+def nominal_mpsh_pitch_angles(body_vector_nt):
+    """Nominal cones against a nonzero BRF vector, not response inversion.
+
+    NOAA Data Book Fig. 5-7 fixes telescope numbering and the Y sign. The
+    2016 validation workshop p.31 specifies 35-degree centre separation and
+    15-degree cone half-angle. Look axes point outwards; arriving velocities
+    have the opposite sign. Cone bounds are geometric, not probabilities.
+    """
+    if len(body_vector_nt) != 3 or any(v is None or not math.isfinite(v) for v in body_vector_nt):
+        raise ValueError('require a finite three-component BRF vector')
+    norm = math.hypot(*body_vector_nt)
+    if norm == 0 or not math.isfinite(norm):
+        raise ValueError('require a finite nonzero magnetic norm')
+    result = {}
+    for species, angles in [('electrons', (-35, 35, -70, 0, 70)),
+                            ('protons', (-70, 0, 70, -35, 35))]:
+        rows = []
+        for telescope, angle in enumerate(angles, 1):
+            a = math.radians(angle)
+            look = [0., math.sin(a), -math.cos(a)]
+            cosine = sum(x * y for x, y in zip(look, body_vector_nt)) / norm
+            look_angle = math.degrees(math.acos(max(-1., min(1., cosine))))
+            pitch = 180. - look_angle
+            rows.append(dict(telescope=telescope, look_axis_brf=look,
+                             arrival_velocity_axis_brf=[-x for x in look],
+                             look_field_angle_deg=look_angle, arrival_pitch_angle_deg=pitch,
+                             nominal_arrival_pitch_bounds_deg=[max(0., pitch-15.), min(180., pitch+15.)]))
+        result[species] = rows
+    return dict(species=result, cone_half_angle_deg=15.,
+                angular_response=None, equatorial_pitch_angle=None,
+                convention='arrival velocity is opposite to outward look axis; angles against native averaged BRF B')
+
+
 def read_mpsh_differential(path):
     """Read calibrated five-minute E1-E10/P1-P11 directional spectra.
 

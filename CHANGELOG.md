@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.59 — 2026-12-21
+
+- Add native GOES-16 BRF magnetic vectors with explicit quality and averaging support.
+- Add source-labelled nominal MPS-HI look/arrival geometry with species-specific telescope numbering and finite cones.
+- Preserve local minute samples and gaps without response inversion, equatorial mapping or omnidirectional reconstruction.
+
 ## 0.1.58 — 2026-12-21
 
 - Add calibrated five-telescope differential electron/proton readers with explicit per-MeV SI density units.

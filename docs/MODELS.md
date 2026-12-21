@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.58. Public
+This document describes the runtime modules in version 0.1.59. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -277,3 +277,10 @@ The GOES scientific reader also retains calibrated differential E1-E10/P1-P11
 spectra, separate telescope responses and per-channel quality. Differential
 and integral energy support and angular units remain distinct; no automatic
 omnidirectional or global reconstruction is performed.
+
+The separate native BRF magnetic-vector reader and nominal MPS-HI cone helper
+relate telescope look axes to observed magnetic averages. Arrival-velocity
+pitch angles use the opposite direction to outward look axes. Numbering,
+nominal 35-degree separation and 15-degree half-cones are source-labelled;
+this geometry does not supply calibrated angular responses, a particle pitch
+distribution, equatorial mapping or particle-model residuals.

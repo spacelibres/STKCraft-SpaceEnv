@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.53 — 2026-12-21
+
+- Add explicit-input Shue 1998 magnetopause and Jelinek 2012 dayside bow-shock geometry.
+- Reject out-of-policy drivers, undefined antisolar intersections and unsupported bow-shock axial locations.
+- Retain OMNI upstream speed and magnetosonic Mach separately from T96 driver validity.
+- Document aberrated-axis responsibility, statistical support and independent field-model boundaries.
+
 ## 0.1.52 — 2026-12-21
 
 - Add a separate magnetic-only relativistic test-particle application consuming caller-supplied static fields.

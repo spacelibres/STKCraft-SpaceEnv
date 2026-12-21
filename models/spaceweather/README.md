@@ -21,6 +21,11 @@ solar = solar_state(hour["representative_utc"])
 Input is the NASA SPDF annual, whitespace-separated OMNI2 ASCII product with
 55 words; a trailing word 56 is accepted but unused. The adapter reads words
 16/17 (IMF By/Bz GSM, nT), 29 (flow pressure, nPa) and 41 (Kyoto Dst, nT).
+The separate `upstream` record retains word 25 (`speed_km_s`, fill 9999)
+and word 55 (`fast_mach`, fill 99.9). The latter is OMNI's magnetosonic
+Mach number, not its Alfven Mach number. Missing boundary inputs do not
+invalidate an otherwise usable T96 driver record; each consumer must apply
+its own model requirements. No nominal values are silently substituted.
 It preserves source spacecraft IDs and contributing-point counts. Published
 fill values map to `None`. Malformed records, duplicate/non-increasing UTC
 hours and invalid calendar days are rejected.

@@ -39,3 +39,6 @@ pub use trace::{
 
 mod gsm;
 pub use gsm::{CombinedField, CombinedFieldError, GsmFrame, GsmFrameError};
+
+mod boundary;
+pub use boundary::{BoundaryError, Jelinek2012BowShock, Shue1998};

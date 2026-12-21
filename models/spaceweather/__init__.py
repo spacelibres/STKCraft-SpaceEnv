@@ -63,9 +63,16 @@ def parse_omni_hourly(text):
             reasons.append("Dst outside T96 adapter range [-100,20] nT")
         if any(v is not None and abs(v) > 10 for v in (by, bz)):
             reasons.append("IMF outside T96 adapter range +/-10 nT")
+        upstream = {}
+        for key, index, fill in (("speed_km_s", 24, 9999), ("fast_mach", 54, 99.9)):
+            value = float(w[index])
+            if not math.isfinite(value):
+                raise ValueError(f"OMNI line {number}: non-finite {key}")
+            upstream[key] = None if value == fill else value
         rows.append({"start_utc": iso(start), "end_utc": iso(start+timedelta(hours=1)),
                      "representative_utc": iso(start+timedelta(minutes=30)),
-                     "drivers": drivers, "t96_usable": not reasons, "reasons": reasons,
+                     "drivers": drivers, "upstream": upstream,
+                     "t96_usable": not reasons, "reasons": reasons,
                      "imf_spacecraft_id": int(w[4]), "plasma_spacecraft_id": int(w[5]),
                      "imf_points": None if w[6] == "999" else int(w[6]),
                      "plasma_points": None if w[7] == "999" else int(w[7])})

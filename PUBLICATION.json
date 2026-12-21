@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.1.52",
+  "version": "0.1.53",
   "rust_toolchain": "1.99.1",
   "documentation_language": "en",
   "files": [
@@ -56,18 +56,18 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "1d6222a9b60d9c3eb4682cd644b8c384c78708b1232a9527b260c4801aea5b2c",
+      "sha256": "1e67e7d27d08bac7c2d77bbf0c39d6a348187fdd5cd0e1b8f7420778e6df42ba",
       "bytes": 614
     },
     {
       "path": "Cargo.toml",
-      "sha256": "52f3f84e2d4d3d06b86028a6c50fbe40a231cbebf4f1a1f089304d3aa42ca875",
+      "sha256": "1efdc44b9d2248ee5f69e3a5301846a8e86e740914527604e590bdbab099f93a",
       "bytes": 375
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "1ba0eafd7a3c341377c69bcfb07e02c68958a8f40fa300e098b794137020c062",
-      "bytes": 3816
+      "sha256": "e83bd20ae28d1430a5b78292d6a52b04cacb15aecf0e318d38f20e2910bd8126",
+      "bytes": 4231
     },
     {
       "path": "docs/DATA.md",
@@ -81,12 +81,12 @@
     },
     {
       "path": "docs/MODELS.md",
-      "sha256": "2fcbd63ab68e783f4c857496c40e7e21e50e640772b5f598f9e38a5bf229b28c",
-      "bytes": 11000
+      "sha256": "ecd9ac63673d10e9394e1deabe5c808cd771108da50e8e84d60011b71d8b47ea",
+      "bytes": 13514
     },
     {
       "path": "docs/VERSIONING.md",
-      "sha256": "2571a4b401fa5c80b5afb54abf42081ddd8a2ab3a0bed00344ddd07bc6972a7b",
+      "sha256": "bf16e61c66ddb0de1844d3ed7722edd6829c55c25c79c31ef56e5d11cc2c5904",
       "bytes": 1428
     },
     {
@@ -161,8 +161,8 @@
     },
     {
       "path": "models/spaceweather/__init__.py",
-      "sha256": "4c571d1ea17e0662b06f2a6b9e0e899bc856ca9c92059ee7b10d888a13f98b0c",
-      "bytes": 8065
+      "sha256": "2adcaf2023178e29825bdcd1dbb4357a457fff3c05aede143dee692764e01b26",
+      "bytes": 8427
     },
     {
       "path": "models/spaceweather/PROVENANCE.json",
@@ -171,8 +171,8 @@
     },
     {
       "path": "models/spaceweather/README.md",
-      "sha256": "e69f9b587fe881649d94831a28cb3e460769328abfb3b897aedbc9584c8b6c15",
-      "bytes": 4437
+      "sha256": "ffda28085a848d743481da2977c8dd2a939d6bf2b7d4e589d2f62651dad3f35d",
+      "bytes": 4801
     },
     {
       "path": "models/spaceweather/requirements.txt",
@@ -216,7 +216,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "a0ff2a66d908d29b88756f8affbe24c82000b632abca0fc4fd0e005f54afef32",
+      "sha256": "2f03d6eba7d04dec010f1cb37d2907acaeefc9ce73840ee59ce820baea1ba498",
       "bytes": 6033
     },
     {
@@ -345,6 +345,11 @@
       "bytes": 633
     },
     {
+      "path": "src/magnetic/boundary.rs",
+      "sha256": "48549c03375d6aaf6e187a1bb7360ed4815a85c55a068b8dc86b07cab391f0fe",
+      "bytes": 3944
+    },
+    {
       "path": "src/magnetic/cof.rs",
       "sha256": "93f6d4e4c36114f5151dbbd58fe96fe1ab2c0f2209db233df09c86bc318f1f29",
       "bytes": 16797
@@ -366,8 +371,8 @@
     },
     {
       "path": "src/magnetic/mod.rs",
-      "sha256": "3336292861013bff906db11ec13bdc853eb548987505420b9724e77f52d76088",
-      "bytes": 1474
+      "sha256": "17ff7defee5cc4fe4f80514bc461a77c2429d77325dcae086453bda6c1d84d0f",
+      "bytes": 1555
     },
     {
       "path": "src/magnetic/trace.rs",

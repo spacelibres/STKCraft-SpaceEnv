@@ -1,8 +1,46 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.52. Public
+This document describes the runtime modules in version 0.1.53. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
+
+## Statistical magnetospheric boundaries
+
+`magnetic::Shue1998` evaluates dimensionless nose distance, tail flaring and
+radial surface distance from pressure (nPa), upstream GSM Bz (nT) and polar
+angle (radians). It follows Shue et al. (1998),
+[DOI 10.1029/98JA01103](https://doi.org/10.1029/98JA01103).
+The library adopts the conservative driver admission recommendation in
+[Staples et al. (2020)](https://doi.org/10.1029/2019JA027289):
+**0.5 < pressure < 8 nPa, -15 < Bz < 10 nT**. This deliberately rejects
+extreme-storm extrapolation rather than asserting reliable storm accuracy.
+The exact antisolar direction has no finite radial intersection and returns
+`BoundaryError`; a finite far-tail radius is still a formula extension.
+
+`magnetic::Jelinek2012BowShock` implements the pressure-only paraboloid of
+[Jelinek et al. (2012)](https://doi.org/10.1029/2011JA017252), equations 14-16:
+`nose = 15.02 * pressure^(-1/6.55)`, with flaring parameter 1.17.
+It admits **0.6 <= pressure <= 11 nPa**, the authors' recommended range.
+The library additionally requires an explicit **fast magnetosonic Mach > 4**,
+motivated by their paragraph 25; Mach is not a fitted parameter in the
+pressure-only equation. Only the dayside axial interval [0, nose] is exposed.
+Observational support is primarily dayside low latitude; revolving the
+profile over all azimuths is the model's symmetry assumption, not high-latitude
+validation. Missing speed/Mach must not be replaced with invented upstream data.
+
+Both return dimensionless Earth radii and require the caller to supply the
+appropriate aberrated sunward axis and physical radius convention. They
+provide no implicit UTC, ephemeris, frame rotation or mesh. An unaberrated
+GSM X axis is not the aberrated upstream axis. A documented nominal orbital
+aberration is possible using 30 km/s and solar-wind speed; it neglects
+transverse wind. Each caller must identify this approximation explicitly.
+See [NOAA MAG10 ATBD, section 3.4.2.4](https://www.ngdc.noaa.gov/stp/space-weather/online-publications/stp_sii/spades/algorithm-theoretic-basis-documents/atbds_mag/atbd_mag10_magnetopause-crossing_v1-0.pdf).
+
+These statistical geometries are independent of the T96 field provider.
+They neither replace its own boundary treatment nor establish open/closed
+field topology, reconnection, magnetosheath plasma, or boundary-crossing
+accuracy. Numerical equation checks and driver rejection checks are distinct
+from spacecraft validation. All invalid inputs are rejected without clamping.
 
 ## Neutral atmosphere
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.44 — 2026-12-21
+
+- Add full internal spherical-harmonic ECEF field evaluation with explicit
+  exterior-domain, unit and time-validity conventions.
+- Preserve geodetic evaluation boundaries and distinguish internal-source
+  continuation from a full magnetosphere model.
+
 ## 0.1.43 — 2026-12-18
 
 - Require verified milestones to be committed and pushed, with remote verification.

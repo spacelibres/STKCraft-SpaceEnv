@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.43. Public
+This document describes the runtime modules in version 0.1.44. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -42,6 +42,14 @@ degrees and height in kilometres. Main-field components are north, east and
 down in tesla; spherical-harmonic reference radius is 6371.2 km. Evaluation
 uses the supported coefficient epochs and secular-variation interval and
 rejects unsupported dates rather than extrapolating indefinitely.
+
+`MagneticModel::internal_field_ecef` evaluates the complete internal harmonic
+field at an Earth-fixed Cartesian position in metres, returning tesla in the
+same axes. It explicitly continues the internal-source expansion for radius
+at least 6378.137 km, independently of the geodetic COF height envelope.
+Coefficient time limits still apply. This mathematical continuation does not
+establish high-altitude accuracy or include magnetospheric currents. The
+existing geodetic evaluator retains its own height policy.
 
 `CenteredDipole` is a separate degree-one representation with ECEF position in
 metres and field in tesla. Its coordinates are not an automatic adapter to

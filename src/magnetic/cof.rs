@@ -361,6 +361,55 @@ impl MagneticModel {
         synthesize(position, &self.coefficients_at(time_year))
     }
 
+    /// Full internal spherical-harmonic field in Earth-fixed Cartesian axes.
+    ///
+    /// Position is in metres; the returned vector is in tesla. This explicit
+    /// exterior continuation is restricted to radius >= WGS84 equatorial radius.
+    /// It does not apply the geodetic COF height envelope used by `evaluate`.
+    /// This is an internal-source field, not a complete magnetosphere model;
+    /// no external currents, solar-wind response or accuracy at high altitude
+    /// are implied. Coefficient time validity remains enforced.
+    pub fn internal_field_ecef(
+        &self,
+        year: f64,
+        position_m: [f64; 3],
+    ) -> Result<[f64; 3], MagneticError> {
+        if !year.is_finite() || position_m.iter().any(|v| !v.is_finite()) {
+            return Err(MagneticError::NonFiniteInput);
+        }
+        let (min_year, max_year) = self.validity;
+        if year < min_year || year > max_year {
+            return Err(MagneticError::TimeOutsideValidity {
+                time_year: year,
+                min_year,
+                max_year,
+            });
+        }
+        let [x, y, z] = position_m.map(|v| v / 1000.0);
+        let rho = x.hypot(y);
+        let r = rho.hypot(z);
+        if !r.is_finite() {
+            return Err(MagneticError::NonFiniteInput);
+        }
+        if r < super::WGS84_A_KM {
+            return Err(MagneticError::HeightOutsideRange {
+                height_km: r - super::WGS84_A_KM,
+                min_km: 0.0,
+                max_km: f64::INFINITY,
+            });
+        }
+        let lon = y.atan2(x);
+        let (sl, cl) = lon.sin_cos();
+        let s = z / r;
+        let c = rho / r;
+        let f = super::field::spherical_field(r, s, c, lon, 1.0, 0.0, &self.coefficients_at(year))?;
+        Ok([
+            -s * cl * f.north_t - sl * f.east_t - c * cl * f.down_t,
+            -s * sl * f.north_t + cl * f.east_t - c * sl * f.down_t,
+            c * f.north_t - s * f.down_t,
+        ])
+    }
+
     /// Evaluate the field at a civil UTC date.
     ///
     /// IGRF and WMM use decimal years in UTC and ignore leap seconds. The

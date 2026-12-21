@@ -128,11 +128,31 @@ pub(crate) fn synthesize(
     coefficients: &CoefficientsAtTime,
 ) -> Result<Field, MagneticError> {
     let (lat_rad, lon_rad) = geo.validate()?;
-    let max_degree = coefficients.max_degree;
 
     let (radius_km, cos_colat, sin_colat, cos_delta, sin_delta) =
         geodetic_to_geocentric(lat_rad, geo.height_km);
 
+    spherical_field(
+        radius_km,
+        cos_colat,
+        sin_colat,
+        lon_rad,
+        cos_delta,
+        sin_delta,
+        coefficients,
+    )
+}
+
+pub(crate) fn spherical_field(
+    radius_km: f64,
+    cos_colat: f64,
+    sin_colat: f64,
+    lon_rad: f64,
+    cos_delta: f64,
+    sin_delta: f64,
+    coefficients: &CoefficientsAtTime,
+) -> Result<Field, MagneticError> {
+    let max_degree = coefficients.max_degree;
     let size = max_degree * (max_degree + 3) / 2 + 1;
     let mut p = vec![0.0; size];
     let mut dp = vec![0.0; size];

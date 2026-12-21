@@ -70,3 +70,8 @@ and an unchanged LGPL license notice only. External model source, coefficient
 tables, reader checkouts, compatibility packages, raw OMNI products, generated
 grids, numerical fixtures and tests are excluded. Original GLOW moment
 reconstruction code does not imply a bundled global optical dataset.
+
+AACGM-v2 coefficient packages, global calculation checkpoints, signed optical
+volumes, display regrids and local interface tests remain excluded. Public
+GLOW geographic helpers are original interface code, not a bundled global
+optical dataset or a replacement for separately licensed numerical models.

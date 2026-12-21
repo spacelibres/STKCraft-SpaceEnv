@@ -139,3 +139,33 @@ checked again before execution. This is a conditional spectral assumption,
 not a unique inference from two moments. In particular, a wave component is
 not known to be Maxwellian merely because that shape can match its moments.
 No global coordinate mapping or optical volume is supplied automatically.
+
+## Same-UTC geographic placement
+
+Optional `geographic.place(utc, magnetic_latitude_deg, magnetic_local_time_hours)`
+places paired nodes at **110 km** using separately installed AACGM-v2 2.7.1.
+`geographic.query(utc, latitude_deg, longitude_deg)` supplies the inverse display
+queries at the same reference level. Install [requirements-global.txt](requirements-global.txt)
+only when these helpers are needed. No coordinate coefficients are bundled.
+Nondefault coefficient-path overrides are rejected; the effective package
+coefficient hashes and method are returned. Invalid coordinate results remain
+`None`, and fit roundtrip angular errors are retained, not hidden as exactness.
+
+These are **fixed geodetic columns above the reference positions**, not magnetic
+flux tubes, loss-cone/focusing corrections or a modern GLOW magnetic background.
+The library's coefficient conversion is an approximation. A local 2014 sample
+had a maximum magnetic-coordinate roundtrip error of about 0.0973 degrees;
+that is a measured fit diagnostic, not a general error bound.
+
+A local same-UTC conditional calculation exercised 1,920 sampled columns and
+retained 1,174 admitted outputs and 746 explicit gaps under the documented
+spectral/transport policies. Total profiles and separately computed zero-
+precipitation backgrounds were retained. Their signed differences are not
+probabilities or observations. Independent global optical accuracy, radiative
+transfer, modern background coupling and temporal auroral dynamics are not
+established by that calculation. Generated volumes and the local viewer are
+excluded from this source distribution.
+
+Coordinate reference: [AACGM-v2 API](https://aacgmv2.readthedocs.io/en/latest/reference/aacgmv2.html).
+The optional package is MIT-licensed and obtained separately; original
+coordinate tables and notices remain in its external distribution.

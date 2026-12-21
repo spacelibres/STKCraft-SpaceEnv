@@ -79,3 +79,9 @@ notice is preserved in [EXTERNAL-LGPL-3.0](models/ovationprime/EXTERNAL-LGPL-3.0
 No upstream numerical code, coefficients or dependency packages are bundled.
 The optional scientific dependencies retain their licenses in their own
 distributions. NASA OMNI CDF inputs are supplied by the caller.
+
+Optional same-UTC column placement uses separately installed AACGM-v2 2.7.1
+(MIT). Its numerical library, coefficients and upstream notices are retained
+in that external distribution and are not bundled here. The interface returns
+coefficient identity without implying that coordinate fitting updates GLOW's
+historical transport background.

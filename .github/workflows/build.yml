@@ -136,3 +136,19 @@ jobs:
           assert math.isclose(result['native_power_w_m2'], q, rel_tol=1e-12)
           assert math.isclose(result['native_number_m2_s'], 2e12, rel_tol=1e-12)
           PYTHON
+
+      - name: Check optional same-UTC geographic placement
+        run: |
+          "$RUNNER_TEMP/spaceenv-t96/bin/python" -m pip install -r models/glow/requirements-global.txt
+          "$RUNNER_TEMP/spaceenv-t96/bin/python" - <<'PYTHON'
+          from models.glow.geographic import place, query
+          utc = '2014-12-21T05:10:00Z'
+          positioned = place(utc, [70., -70.], [.125, 23.625])
+          assert positioned['identity']['version'] == '2.7.1'
+          assert all(n and n['roundtrip_magnetic_angle_deg'] < .1 for n in positioned['nodes'])
+          nodes = positioned['nodes']
+          back = query(utc, [n['latitude_deg'] for n in nodes], [n['longitude_deg'] for n in nodes])
+          assert all(n is not None for n in back['nodes'])
+          assert back['nodes'][0]['magnetic_latitude_deg'] > 0
+          assert back['nodes'][1]['magnetic_latitude_deg'] < 0
+          PYTHON

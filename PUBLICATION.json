@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.1.56",
+  "version": "0.1.57",
   "rust_toolchain": "1.99.1",
   "documentation_language": "en",
   "files": [
@@ -11,8 +11,8 @@
     },
     {
       "path": ".github/workflows/build.yml",
-      "sha256": "93a0365babb38c1363f4a4d8256f20fc7287d724fd3a7cc5b4ab3dc0fa944853",
-      "bytes": 6752
+      "sha256": "6726467fdd237f9da0ee1247e7fea8adbbb603727d4a7359f2597a17948ea691",
+      "bytes": 7651
     },
     {
       "path": ".gitignore",
@@ -56,18 +56,18 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "dc53e8f43af3cc5bec579faf95aaeb8f99bcbd3da10e14ac261c7a129dd2def0",
+      "sha256": "b561550094268e47de57b50b2b915843d5dade98f8d3254964b8bc30e30d36db",
       "bytes": 614
     },
     {
       "path": "Cargo.toml",
-      "sha256": "17d52afae84036e07a03566ba36fef207fd2c7fe7017094005c9d2ffcf1b8456",
+      "sha256": "8b69a9a29e5d4aebe56491c9bf134e086bf6f13c368f3431e082a868b09445aa",
       "bytes": 375
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "337865d411fc9523c88a6e0dca63073dcde3d08f2336b10a82bfe810ba08262b",
-      "bytes": 5642
+      "sha256": "80553985dc86ad847265359606dbe28cafe479bf50d6e4bd8379efb3399f799c",
+      "bytes": 6112
     },
     {
       "path": "docs/DATA.md",
@@ -76,17 +76,17 @@
     },
     {
       "path": "docs/DISTRIBUTION.md",
-      "sha256": "0e0f417712018b30a1c2d8191501c80af73e3242db1db437c274339a5ef2adfd",
-      "bytes": 3523
+      "sha256": "9b7b40d3702167e7d750788c6a8f795994887c15cbe08f2137770f7340d8d550",
+      "bytes": 3826
     },
     {
       "path": "docs/MODELS.md",
-      "sha256": "0beecf224556548630ab0f8d313b501070e1b96795210cd7d2a5dfecf786c3c9",
-      "bytes": 14932
+      "sha256": "59a759e73b8a2553530adace20326a614597dcf667088e25c10905c255c53a2d",
+      "bytes": 15209
     },
     {
       "path": "docs/VERSIONING.md",
-      "sha256": "9075c266f51c5b2cfcf1d00c39f06caf17d858485193aa8358e44cfe3defaecf",
+      "sha256": "6bc577d1eb7d42bf22efb81d1d07173fbf756191cde8ccc7e2589b6510a70152",
       "bytes": 1428
     },
     {
@@ -155,6 +155,11 @@
       "bytes": 4974
     },
     {
+      "path": "models/glow/geographic.py",
+      "sha256": "1ab2ca855564f63f58dd7ced4557898ef36a7c43990e44d1cb2a58c3c5feb308",
+      "bytes": 4071
+    },
+    {
       "path": "models/glow/Glowlicense.txt",
       "sha256": "6336997691f134ffea7792ed392c4558754288e33abc3998b015557f6ea924ca",
       "bytes": 5714
@@ -171,8 +176,13 @@
     },
     {
       "path": "models/glow/README.md",
-      "sha256": "4da5850fca8f836e2eb598c27beded6b4e23c2cc84e0bc3a947d62447ee26404",
-      "bytes": 8031
+      "sha256": "f90c17e6cee805d9b63e8b020a8527f413d07fd2d0978977c554ea0f0a03b7e7",
+      "bytes": 9902
+    },
+    {
+      "path": "models/glow/requirements-global.txt",
+      "sha256": "15f2c8454b674a66521656a8933a25dfefb5534d16860bf3da7955147def6cea",
+      "bytes": 35
     },
     {
       "path": "models/glow/requirements.txt",
@@ -291,8 +301,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "ceace3c9fccd8c518924af849c1aa1f3e86f5b5392f510eef712758e8e04c3bb",
-      "bytes": 6779
+      "sha256": "09e9a63fdd1c241b3fde5cf56bfbbcfcda6493e5b018d26b64aae6478740f695",
+      "bytes": 7072
     },
     {
       "path": "src/atmosphere/mod.rs",
@@ -476,8 +486,8 @@
     },
     {
       "path": "THIRD_PARTY.md",
-      "sha256": "1fd3cdb5669990c886debf95b6a74d755a552bfdc1007f15ca894382de34b1e5",
-      "bytes": 4839
+      "sha256": "91f8285e8c4f0167ee5f8ecb622c1a18413048afdb82a32d76e47953d8f72bd2",
+      "bytes": 5181
     },
     {
       "path": "web/README.md",

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.57 — 2026-12-21
+
+- Add explicit same-UTC AACGM-v2 helpers for conditional fixed-geodetic column placement and inverse queries.
+- Return coordinate coefficient identity, missing-value support and measured fit roundtrip diagnostics.
+- Document native historical backgrounds, separate zero-precipitation profiles and signed optical increments.
+- Record local full-column/checkpoint and display verification without claiming independent global optical validation.
+
 ## 0.1.56 — 2026-12-21
 
 - Add explicit-input OP2010 electron energy/number grids via separately obtained pinned coefficients.

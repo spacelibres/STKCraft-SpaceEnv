@@ -24,3 +24,9 @@ MIT-licensed.
 Environment datasets are obtained separately from their publishers under their
 own terms. Dataset permissions are distinct from the source-code licenses
 listed above. Brand attribution does not imply institutional endorsement.
+
+The separate MCP adapter uses the official `rmcp` Rust SDK (Apache-2.0),
+Tokio (MIT), Serde/serde_json (MIT OR Apache-2.0) and sha2
+(MIT OR Apache-2.0), pinned in `mcp/Cargo.toml` and its own lockfile.
+Their source and notices remain in their dependency distributions.
+These are adapter dependencies, not dependencies of the root Rust library.

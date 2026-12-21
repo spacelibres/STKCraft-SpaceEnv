@@ -13,6 +13,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Verify public inventory and version
@@ -42,6 +43,12 @@ jobs:
               if path.suffix == ".rs":
                   assert "#[test]" not in text and "#[cfg(test)]" not in text, path
                   assert not re.search(r"std\s*::\s*process|\bpyo3\b|\bcpython\b|\blibloading\b", text), path
+          adapter = tomllib.loads((root / "mcp/Cargo.toml").read_text())
+          assert adapter["package"]["version"] == version
+          assert adapter["dependencies"]["spaceenv"] == {"path": "..", "version": "=" + version}
+          adapter_lock = tomllib.loads((root / "mcp/Cargo.lock").read_text())
+          for name in ("spaceenv", "spaceenv-mcp"):
+              assert next(p["version"] for p in adapter_lock["package"] if p["name"] == name) == version
           ref = os.environ.get("GITHUB_REF", "")
           if ref.startswith("refs/tags/"):
               assert ref == f"refs/tags/v{version}", "tag/package version mismatch"
@@ -74,3 +81,37 @@ jobs:
               '[dependencies]\nspaceenv={path="' + crate + '"}\n')
           PY
           cargo run --manifest-path "$consumer/Cargo.toml"
+
+      - name: Check standalone Rust MCP server
+        run: |
+          cargo fmt --manifest-path mcp/Cargo.toml --check
+          cargo check --locked --manifest-path mcp/Cargo.toml
+          cargo clippy --locked --manifest-path mcp/Cargo.toml -- -D warnings
+          cargo build --locked --manifest-path mcp/Cargo.toml
+          mcp/target/debug/spaceenv-mcp --version
+      - name: Verify MCP initialization and live tool calls
+        shell: python
+        run: |
+          import json, subprocess
+          process = subprocess.Popen(["mcp/target/debug/spaceenv-mcp"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+          def exchange(message):
+              process.stdin.write(json.dumps(message) + "\n")
+              process.stdin.flush()
+              return json.loads(process.stdout.readline())
+          try:
+              hello = exchange({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"publication-check","version":"1"}}})
+              assert "result" in hello, hello
+              assert hello["result"]["protocolVersion"] == "2025-11-25"
+              assert hello["result"]["serverInfo"]["name"] == "spaceenv-mcp"
+              assert hello["result"]["serverInfo"]["version"] == "0.1.63"
+              process.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
+              process.stdin.flush()
+              listing = exchange({"jsonrpc":"2.0","id":2,"method":"tools/list"})
+              assert len(listing["result"]["tools"]) == 9
+              for name, arguments in [("spaceenv_capabilities", {}), ("spaceenv_us1976", {"altitude_m":30000.0}), ("spaceenv_workflow", {})]:
+                  result = exchange({"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":name,"arguments":arguments}})["result"]
+                  assert not result.get("isError"), result
+                  assert result["structuredContent"]["status"] == "ok"
+          finally:
+              process.stdin.close()
+              assert process.wait(timeout=10) == 0

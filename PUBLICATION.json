@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.1.62",
+  "version": "0.1.63",
   "rust_toolchain": "1.99.1",
   "documentation_language": "en",
   "files": [
@@ -11,18 +11,18 @@
     },
     {
       "path": ".github/workflows/build.yml",
-      "sha256": "ef7f4db023d4437d4e00cf9674d9fb4265e774faf08cff922f718e296bf39df5",
-      "bytes": 3534
+      "sha256": "67a30262925fd5ea64f9c7fa63eb91c81ab99ab2afdd543527d343e697a0ef5b",
+      "bytes": 6111
     },
     {
       "path": ".gitignore",
-      "sha256": "f763f7ad00098b645eef39c35b4639bd6013637ae80b78faeabc6c84f0a8eb1b",
-      "bytes": 553
+      "sha256": "0c28a6ba1917b5bfe1eba9fa22c8eeb6606dafd7d98e686196e321c39f358614",
+      "bytes": 749
     },
     {
       "path": "AGENTS.md",
-      "sha256": "10323bbc1721084d36296cc59817f4b2ef948ee25a55a534629ebb00902c314f",
-      "bytes": 2170
+      "sha256": "5e0f7510f476fdc072f37aebabd63e714d4ad4039d25897fdc16f64437ef39c1",
+      "bytes": 2638
     },
     {
       "path": "assets/ALBATROSS-LICENSE",
@@ -41,18 +41,18 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "07639a889f2f107785cf5b3000d3827b626ff54852536626898071549e680411",
+      "sha256": "e00527754ea2cd5e57e6493cbe646e5914b60d9d0e831cf8d4caf78dd9f49f59",
       "bytes": 614
     },
     {
       "path": "Cargo.toml",
-      "sha256": "1579aa9a166b14ca174235961b837d06e844eab77fdac177a7f8887ab6b8806e",
+      "sha256": "718516a8a7a8a0894b46528b2bdf6e28954dbe9e21fad6afacd083508b4269ec",
       "bytes": 375
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "faf426643dfb476c5db4a694e4586775b6cb112bbe2e1e1ec826cee024220f70",
-      "bytes": 8637
+      "sha256": "5b730b2be2dcb3ee7fb41cf98fe0b3efc0763926ac221c1aa987eb4fb8bd9c03",
+      "bytes": 9208
     },
     {
       "path": "docs/DATA.md",
@@ -61,12 +61,17 @@
     },
     {
       "path": "docs/DISTRIBUTION.md",
-      "sha256": "029220f9defec7f27b957ce4b42ff789cffaab1134d80d452c9faba5272d4915",
-      "bytes": 1655
+      "sha256": "f7fab1961ac6d1d559930129ec6b1e2558460169b52c1b7170eea63b955522f6",
+      "bytes": 1822
+    },
+    {
+      "path": "docs/MCP.md",
+      "sha256": "b0204f2e2fe076feac2997766121a15c87ae1f52f5379b5fed49a71cedd650c8",
+      "bytes": 5987
     },
     {
       "path": "docs/MODELS.md",
-      "sha256": "e5cd6b14dd9b18c02906032c9759853a44ef4426f88773522169a3befc5b72d4",
+      "sha256": "5e1de4d910a306a58649f1943dec8c7ee06b6c814afa722ecd43d51aa4c72a41",
       "bytes": 10929
     },
     {
@@ -76,7 +81,7 @@
     },
     {
       "path": "docs/VERSIONING.md",
-      "sha256": "3961c1f50e909864d7ac4839d36e8030bd27afc7aa5bb6b365f3d09321d6330a",
+      "sha256": "c9cbc7094727d3cf6bc996245d930e6d699b21415ceba8de7462455d25d9eceb",
       "bytes": 1428
     },
     {
@@ -85,14 +90,54 @@
       "bytes": 1078
     },
     {
+      "path": "mcp/Cargo.lock",
+      "sha256": "bacaac7cf3c875f633fc1040cf38ad309f4bfb9303e6ab9375ea4e3635b1011b",
+      "bytes": 20763
+    },
+    {
+      "path": "mcp/Cargo.toml",
+      "sha256": "da281cb559ca5fa08f8f82e908447865dd9491d9738d325f02e8325fe82d1ac2",
+      "bytes": 612
+    },
+    {
+      "path": "mcp/src/inputs.rs",
+      "sha256": "5e6775e9c41eacacc8e1d2ee9e68167898b1ba01cd125cdc311214e50658f47d",
+      "bytes": 3438
+    },
+    {
+      "path": "mcp/src/main.rs",
+      "sha256": "28f702514ed475b8114d0717dca22501b3b9393bd87388d82cffe9077aab55be",
+      "bytes": 970
+    },
+    {
+      "path": "mcp/src/server.rs",
+      "sha256": "0f8ea085df24df266af2f8806ebf531a83bf1a437e0461cd084bc58f232e2ff5",
+      "bytes": 19300
+    },
+    {
       "path": "NOTICE",
       "sha256": "e993cab4c5209bb7b63b70e7f4a4166a996137c5976e97840242229e26f2eb1a",
       "bytes": 740
     },
     {
       "path": "README.md",
-      "sha256": "1a98972bab97176682ac2ae2fed2f596305e60460af60d16cc253f4d065d5645",
-      "bytes": 6587
+      "sha256": "35521563617e77ca43ccb9af81e8ba2578082d200ba62fc2386e1f9eb1866a54",
+      "bytes": 6922
+    },
+    {
+      "path": "skills/spacelibre-spaceenv/agents/openai.yaml",
+      "sha256": "86da20cbda1364d580c4c1aef06433d3d7531a074b4aec0425f8125de1680cba",
+      "bytes": 270
+    },
+    {
+      "path": "skills/spacelibre-spaceenv/references/CONNECTION.md",
+      "sha256": "5a64aee98c4eb37da2e10d948f609b2fd946eb9850a257382f667c8b6a341b02",
+      "bytes": 2272
+    },
+    {
+      "path": "skills/spacelibre-spaceenv/SKILL.md",
+      "sha256": "31979645d3df5b813f81a510c03faaedc642e3eb582b3307ad176669e8cdd0cb",
+      "bytes": 4082
     },
     {
       "path": "src/atmosphere/mod.rs",
@@ -276,8 +321,8 @@
     },
     {
       "path": "THIRD_PARTY.md",
-      "sha256": "b823fa0cc0f6a0e4d8331238d2aad8ad47cea192eef0e05badf4485a595832fa",
-      "bytes": 1751
+      "sha256": "a9dbaa334c3d44bed14dcf1ddae96023cea02ed8dbe7ed3f04547c1253ef3073",
+      "bytes": 2096
     },
     {
       "path": "web/README.md",

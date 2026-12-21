@@ -5,12 +5,15 @@ records each file's SHA-256; it does not recursively hash itself.
 
 ## Included
 
+- Standalone native Rust MCP adapter in `mcp/`, with its independent Cargo lockfile.
+- English agent skill and connection reference in `skills/spacelibre-spaceenv/`.
 - Runtime Rust modules and required compiled-in numerical coefficients.
 - Cargo metadata, the pinned dependency lockfile and build configuration.
 - English API/model/data guidance, version policy and changelog.
 - Complete project and third-party license notices.
 - The supplied Albatross SVG with its original attribution.
 - Shared viewer interface styles in `web/spaceenv.css`.
+
 ## Not included
 
 - Python reference prototypes, application scripts and external model executables.

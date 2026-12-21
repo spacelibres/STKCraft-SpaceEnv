@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.63 — 2026-12-22
+
+- Add a separate native Rust stdio MCP server using the pinned official SDK; keep the library dependency graph unchanged.
+- Expose nine read-only tools, explicit startup input registration, exact source hashes, native units, bounded workloads and preserved missing/error states.
+- Add the English spacelibre-spaceenv skill and connection guide, embedded verbatim in the workflow tool.
+- Verify SDK protocol interoperability and adapter/native numerical equivalence; no new environment algorithm or unsupported model implementation is claimed.
+
+
 ## 0.1.62 — 2026-12-21
 
 - Correct the distribution to a Rust-only environment library; remove separate Python reference packages from the public source tree.

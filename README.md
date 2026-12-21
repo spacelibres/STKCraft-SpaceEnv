@@ -6,7 +6,7 @@
 
 **Explicit-input space-environment models and data readers for scientific computing in Rust.**
 
-Version **0.1.62** · Rust 2021 · GitHub source distribution
+Version **0.1.63** · Rust 2021 · GitHub source distribution
 
 SpaceEnv is a foundation library alongside time and geometry libraries. It
 answers environment questions from explicit model inputs, coefficients and
@@ -18,7 +18,7 @@ Pin the reviewed Git tag in your application's `Cargo.toml`:
 
 ```toml
 [dependencies]
-spaceenv = { git = "https://github.com/spacelibres/STKCraft-SpaceEnv.git", tag = "v0.1.62" }
+spaceenv = { git = "https://github.com/spacelibres/STKCraft-SpaceEnv.git", tag = "v0.1.63" }
 ```
 
 ```rust
@@ -48,6 +48,13 @@ do not count as implemented crate capabilities.
 
 See [Rust integration](docs/RUST-INTEGRATION.md) for a callable magnetic and
 radiation example and the explicit native implementation backlog.
+
+## MCP and agent skill
+
+The separate Rust `spaceenv-mcp` package exposes read-only tools for the native
+models. It is optional; the library dependency graph remains unchanged.
+The bundled `spacelibre-spaceenv` skill provides model/tool selection, units,
+input identity and missing-value rules. See [MCP and skill setup](docs/MCP.md).
 
 ## Implemented Rust modules
 
@@ -82,7 +89,7 @@ and several raw MASTER accessors retain documented native units. Read
 ## Build and API documentation
 
 ```sh
-git clone --branch v0.1.62 https://github.com/spacelibres/STKCraft-SpaceEnv.git
+git clone --branch v0.1.63 https://github.com/spacelibres/STKCraft-SpaceEnv.git
 cd STKCraft-SpaceEnv
 cargo check --locked --lib
 cargo doc --locked --no-deps
@@ -109,7 +116,7 @@ the library does not establish observational accuracy or complete model coverage
 ## Version and compatibility
 
 `Cargo.toml`, `Cargo.lock`, this README, `PUBLICATION.json`, the annotated Git
-tag and the GitHub release must agree on **0.1.62**. Published tags are
+tag and the GitHub release must agree on **0.1.63**. Published tags are
 immutable. This is a `0.x` API; compatibility changes and limitations are
 recorded in [CHANGELOG.md](CHANGELOG.md). See [versioning](docs/VERSIONING.md).
 

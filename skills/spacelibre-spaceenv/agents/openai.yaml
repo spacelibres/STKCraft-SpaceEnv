@@ -1,0 +1,4 @@
+interface:
+  display_name: "SpaceEnv"
+  short_description: "Use native Rust space-environment models via MCP"
+  default_prompt: "Use $spacelibre-spaceenv to inspect available models and compute the requested space-environment quantities with explicit inputs and units."

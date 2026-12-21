@@ -42,8 +42,15 @@
 
 !/AGENTS.md
 
-!/models/
-!/models/**
-
-!/applications/
-!/applications/**
+# The standalone native adapter and its matching skill are approved production paths.
+!/mcp/
+/mcp/*
+!/mcp/Cargo.toml
+!/mcp/Cargo.lock
+!/mcp/src/
+!/mcp/src/**
+/mcp/target/
+!/skills/
+/skills/*
+!/skills/spacelibre-spaceenv/
+!/skills/spacelibre-spaceenv/**

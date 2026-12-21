@@ -5,7 +5,8 @@ magnetosphere calculations and preserves GOES observations as local time
 series. It does not change the Rust library's dependency graph.
 
 `parse_omni_hourly(text)` and `parse_goes_integral(text, species)` use the Python
-standard library. `solar_state(utc)` additionally needs
+standard library. `hourly_sequence` also uses only the standard library.
+`solar_state(utc)` and `earth_rotation(utc)` additionally need
 `python -m pip install -r models/spaceweather/requirements.txt`.
 
 ```python
@@ -19,7 +20,8 @@ solar = solar_state(hour["representative_utc"])
 ## OMNI2 hourly conventions
 
 Input is the NASA SPDF annual, whitespace-separated OMNI2 ASCII product with
-55 words; a trailing word 56 is accepted but unused. The adapter reads words
+55, 56 or 57 words. Optional trailing Lyman-alpha and proton quasi-invariant
+columns are accepted but unused; they do not shift earlier fields. The adapter reads words
 16/17 (IMF By/Bz GSM, nT), 29 (flow pressure, nPa) and 41 (Kyoto Dst, nT).
 The separate `upstream` record retains word 25 (`speed_km_s`, fill 9999)
 and word 55 (`fast_mach`, fill 99.9). The latter is OMNI's magnetosonic
@@ -45,6 +47,18 @@ without approving a model calculation. Inputs are never clipped to make a
 storm fit the model. A sequence of static calculations does not solve
 time-dependent induction, magnetic reconnection or particle transport.
 
+## Complete native-hour plans
+
+`hourly_sequence(product, start_utc, end_utc)` enumerates every UTC hour in
+**[start, end)**, including missing hours. Both endpoints must be exact hour
+boundaries, in increasing order. Each `items` entry contains interval bounds,
+a midpoint representative UTC and the original `record` or **`None`**.
+An absent record is distinct from a present but model-ineligible record.
+The helper never substitutes a neighbouring hour or quiet driver. It returns
+`missing_record_count` and `time_interpolation=False`; it does not run a
+magnetic solver. A caller must retain missing and rejected intervals in its
+time plan rather than select only successful events.
+
 ## Solar direction
 
 `solar_state` uses Astropy/ERFA `get_sun`, transforms the geocentric vector to
@@ -54,6 +68,32 @@ downloads and rejects UTC outside the final EOP coverage. ITRS is the
 Earth-fixed geographic basis for subsequent IGRF/GSM construction; geographic
 and geomagnetic axes are not interchangeable. The actual T96 dipole tilt must
 be derived with the same epoch's magnetic dipole axis, not solar declination.
+
+## Same-UTC geocentric orientation
+
+`earth_rotation(utc)` returns a row-major **`matrix_itrs_to_gcrs`** that
+multiplies column position/direction vectors: `v_gcrs = M @ v_itrs`.
+ERFA `c2t06a` (IAU 2006/2000A) combines TT/UT1, precession-nutation and
+polar motion using the same bundled **final IERS B** coverage policy as the
+solar helper. UTC, source/target frames, ERFA version and EOP SHA256 are
+explicit. It performs no download or EOP extrapolation.
+Precession-nutation uses the IAU model; observed celestial-pole offsets
+`dX/dY` are not applied. Numerical agreement with another implementation of
+that convention is not an absolute Earth-orientation accuracy estimate.
+
+This is a geocentric coordinate rotation, not a heliocentric orbit or a full
+position/velocity state transformation. It does not add a further 23.44-degree
+tilt or an arbitrary display spin. When a consumer uses celestial axes, it
+must transform the Earth, geographic field geometry, boundary geometry and
+solar direction consistently at the same UTC. Independent observations with
+different averaging/midpoint times must not be presented as exact simultaneous
+celestial positions. The original model inputs and field magnitudes remain
+unchanged by this proper rotation.
+
+Local review uses complete independent hourly solutions and a discrete UTC
+presentation clock. It does not interpolate field lines or solve reconnection,
+induction or MHD. Historical AE8/AP8 maps and separately dated auroral products
+do not acquire time-dependent responses merely because another view advances.
 
 ## GOES integral observations
 
@@ -82,3 +122,10 @@ sentinels, model-range rejection, satellite identity, SI conversion and solar
 day/night geometry. These validate adapter behavior; they do not establish
 independent global magnetosphere or radiation accuracy. No downloaded data,
 Earth-orientation tables or scientific dependencies are redistributed here.
+
+The complete-day local check retains 24 native hours, 14 eligible magnetic
+solutions and 10 excluded hours. Five previously reviewed states (three with
+traces and two excluded) retain exact geometry/status. The rotation is cross-checked against Astropy's direct
+ITRS/GCRS coordinate path; such consistency is not an independent physical
+validation of a global time-evolving magnetosphere. Presentation tools, model
+outputs, tests and local figures remain outside the public distribution.

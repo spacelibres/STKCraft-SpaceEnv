@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.60. Public
+This document describes the runtime modules in version 0.1.61. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -213,6 +213,12 @@ Optional Astropy/ERFA conversion provides an offline ITRS Sun vector at UTC
 with final Earth-orientation coverage checks. This component does not supply
 a time-dependent transport solver, observation-model residuals or global
 fields inferred from a satellite time series.
+
+The component also supplies complete native-hour plans, retaining `None` for
+absent records, and a same-UTC final-EOP ITRS/GCRS rotation. It does not
+interpolate or create a time-dependent field solver. Consumers must rotate
+Earth-fixed geometries and the solar direction together and retain separately
+dated observations and radiation/auroral products on their own time support.
 
 
 ## Optional GOES scientific records

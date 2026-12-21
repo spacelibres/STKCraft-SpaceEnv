@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.61 — 2026-12-21
+
+- Add complete native OMNI hourly plans with explicit missing records and unchanged model eligibility.
+- Add final-EOP ITRS-to-GCRS rotation with explicit UTC, matrix convention and source identity.
+- Verify full-day local magnetic/boundary/solar alignment and discrete playback without temporal field interpolation.
+- Keep observations, historical radiation and independently dated auroral calculations on separate clocks.
+
 ## 0.1.60 — 2026-12-21
 
 - Add explicitly selected native AE8/AP8 differential GEO spectra alongside the unchanged integral default.

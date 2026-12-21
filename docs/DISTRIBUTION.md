@@ -90,3 +90,8 @@ The original AE8/AP8 wrapper also exposes the provider's differential output
 selector. Historical maps and native libraries remain external dependencies;
 generated spectra, CSV/JSON outputs, local plotting tools, tests and figures
 are excluded from the public distribution.
+
+Native-hour planning and final-EOP rotation helpers are original interface
+code. OMNI records, orientation tables, computed field states, local playback,
+tests, figures and the viewer remain excluded. No time-dependent MHD solver
+or observational reconstruction is distributed by those helpers.

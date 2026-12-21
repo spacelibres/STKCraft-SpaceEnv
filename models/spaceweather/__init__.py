@@ -26,7 +26,7 @@ def iso(value):
 
 
 def parse_omni_hourly(text):
-    """Parse documented OMNI2 annual 55-word records (optional word 56 allowed).
+    """Parse documented OMNI2 annual 55/56/57-word records.
 
     Hours denote [start,end); the representative model time is the midpoint.
     The product is already time shifted. Dst is the published Kyoto index;
@@ -37,8 +37,8 @@ def parse_omni_hourly(text):
         if not line.strip():
             continue
         w = line.split()
-        if len(w) not in (55, 56):
-            raise ValueError(f"OMNI line {number}: require 55 or 56 words")
+        if len(w) not in (55, 56, 57):
+            raise ValueError(f"OMNI line {number}: require 55, 56 or 57 words")
         year, day, hour = map(int, w[:3])
         if not 1900 <= year <= 2100 or not 1 <= day <= 366 or not 0 <= hour < 24:
             raise ValueError(f"OMNI line {number}: invalid calendar fields")
@@ -93,6 +93,63 @@ def select_omni(product, timestamp, *, require_usable=True):
                 raise ValueError("unusable OMNI hour: " + "; ".join(row["reasons"]))
             return row
     raise ValueError("no OMNI hour contains requested UTC")
+
+
+def hourly_sequence(product, start_utc, end_utc):
+    """Enumerate every native UTC hour in [start,end), retaining absent rows.
+
+    Both endpoints must be exact UTC hour boundaries. Each item contains the
+    original record or None, never a nearest record, interpolation or default
+    quiet driver. Midpoints label independent static model evaluations.
+    """
+    start, end = utc(start_utc), utc(end_utc)
+    if any(t.minute or t.second or t.microsecond for t in (start, end)) or end <= start:
+        raise ValueError('require increasing UTC hour boundaries')
+    rows = {}
+    for row in product['rows']:
+        t = utc(row['start_utc'])
+        if t in rows or t.minute or t.second or t.microsecond or utc(row['end_utc']) != t+timedelta(hours=1):
+            raise ValueError('invalid or duplicate native hourly interval')
+        rows[t] = row
+    items = []
+    t = start
+    while t < end:
+        items.append(dict(start_utc=iso(t), end_utc=iso(t+timedelta(hours=1)),
+                          representative_utc=iso(t+timedelta(minutes=30)), record=rows.get(t)))
+        t += timedelta(hours=1)
+    return dict(kind='native-omni-hourly-sequence', start_utc=iso(start), end_utc=iso(end),
+                items=items, time_interpolation=False, missing_record_count=sum(i['record'] is None for i in items))
+
+
+def earth_rotation(timestamp):
+    """ITRS -> GCRS rotation at UTC, using ERFA IAU 2006/2000A and final EOP.
+
+    This geocentric rotation includes UT1 Earth rotation and polar motion.
+    It is not a heliocentric orbit or a replacement for a full state/velocity
+    transformation. Matrix rows multiply column position/direction vectors.
+    """
+    import erfa
+    import numpy as np
+    import astropy.units as u
+    from astropy.time import Time
+    from astropy.utils import iers
+    from pathlib import Path
+    dt = utc(timestamp)
+    table = iers.IERS_B.open(iers.IERS_B_FILE)
+    t = Time(dt, scale='utc')
+    with iers.earth_orientation_table.set(table):
+        _, status = t.get_delta_ut1_utc(return_status=True)
+        xp, yp, pm_status = table.pm_xy(t, return_status=True)
+        if int(status) < 0 or int(pm_status) < 0:
+            raise ValueError('UTC outside bundled final IERS B coverage')
+        matrix = erfa.c2t06a(t.tt.jd1,t.tt.jd2,t.ut1.jd1,t.ut1.jd2,
+                            xp.to_value(u.rad),yp.to_value(u.rad)).T
+    if np.max(np.abs(matrix @ matrix.T-np.eye(3))) > 1e-12 or abs(np.linalg.det(matrix)-1) > 1e-12:
+        raise ValueError('invalid Earth orientation rotation')
+    return dict(utc=iso(dt), source_frame='ITRS', target_frame='GCRS',
+                matrix_itrs_to_gcrs=matrix.tolist(),
+                source='ERFA c2t06a IAU 2006/2000A; UT1 and polar motion from bundled final IERS B',
+                erfa_version=erfa.__version__, iers_b_sha256=hashlib.sha256(Path(iers.IERS_B_FILE).read_bytes()).hexdigest())
 
 
 def parse_goes_integral(text, species):

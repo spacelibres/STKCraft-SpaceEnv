@@ -89,11 +89,18 @@ jobs:
           "$RUNNER_TEMP/spaceenv-t96/bin/python" -m pip install -r models/spaceweather/requirements.txt
           "$RUNNER_TEMP/spaceenv-t96/bin/python" - <<'PY'
           import math
-          from models.spaceweather import solar_state
+          from models.spaceweather import solar_state, earth_rotation, hourly_sequence
           state = solar_state("2024-03-20T12:00:00Z")
           assert state["coordinate_system"] == "ITRS"
           assert math.isclose(sum(x*x for x in state["sun_ecef"]), 1.0, abs_tol=1e-12)
           assert state["sun_ecef"][0] > 0.99
+          orientation = earth_rotation("2024-03-20T12:00:00Z")
+          assert orientation["iers_b_sha256"] == state["iers_b_sha256"]
+          assert orientation["source_frame"] == "ITRS" and orientation["target_frame"] == "GCRS"
+          matrix = orientation["matrix_itrs_to_gcrs"]
+          assert all(math.isclose(sum(a*b for a,b in zip(matrix[i], matrix[j])), float(i==j), abs_tol=1e-12) for i in range(3) for j in range(3))
+          plan = hourly_sequence({"rows": []}, "2024-01-01T00:00:00Z", "2024-01-01T02:00:00Z")
+          assert plan["missing_record_count"] == 2 and all(item["record"] is None for item in plan["items"])
           PY
 
       - name: Check optional scientific reader dependencies

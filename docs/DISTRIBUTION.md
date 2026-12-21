@@ -85,3 +85,8 @@ interface code. Instrument PDF references, observed vectors, derived viewing
 angles, local tests and figures are not bundled. Nominal cones do not imply
 a distributed detector response, on-orbit alignment calibration or particle
 model validation dataset.
+
+The original AE8/AP8 wrapper also exposes the provider's differential output
+selector. Historical maps and native libraries remain external dependencies;
+generated spectra, CSV/JSON outputs, local plotting tools, tests and figures
+are excluded from the public distribution.

@@ -77,6 +77,11 @@ jobs:
           assert result["flux_unit"] == "m^-2 s^-1"
           assert result["magnetic_model"] == "Jensen-Cain 1960"
           assert math.isfinite(result["flux_m2_s"][0][0]) and result["flux_m2_s"][0][0] > 0
+          for model in ("ae8min", "ae8max", "ap8min", "ap8max"):
+              energy = 1.0 if model.startswith("ae8") else 10.0
+              spectrum = evaluate_geo(model, [energy], [[3.0, 0.0, 0.0]], flux_type="differential")
+              assert spectrum["flux_unit"] == "m^-2 s^-1 MeV^-1"
+              assert spectrum["flux_m2_s_mev"][0][0] > 0
           PY
 
       - name: Check optional UTC solar-state component

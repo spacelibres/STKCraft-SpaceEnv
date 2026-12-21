@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.59. Public
+This document describes the runtime modules in version 0.1.60. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -195,8 +195,10 @@ pins its numerical dependency and exposes unit and input-domain conventions.
 
 [models/ae8ap8](../models/ae8ap8/README.md) provides the pinned native IRBEM
 geographic mapping chain for AE8/AP8. GEO Cartesian input uses Re=6371.2 km;
-output is omnidirectional integral flux above explicit MeV thresholds, in
-m^-2 s^-1. Missing/below-resolution results remain nullable. Historical
+default output is omnidirectional integral flux above explicit MeV thresholds,
+in m^-2 s^-1. Explicit differential mode returns the native +/-0.001 MeV
+central difference in m^-2 s^-1 MeV^-1, with complete energy support and a
+separate output key. Missing/below-resolution results remain nullable. Historical
 Jensen-Cain or GSFC mapping is selected by the map identity, independently
 of modern IGRF/T96. No event-time response, dose or particle path is implied.
 The Rust native-coordinate evaluator remains unchanged.

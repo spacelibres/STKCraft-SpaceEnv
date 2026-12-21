@@ -1,4 +1,4 @@
-"""Historical GEO integral flux through the pinned SpacePy/IRBEM mapping chain."""
+"""Historical GEO flux through the pinned SpacePy/IRBEM mapping chain."""
 import ctypes
 import math
 import numbers
@@ -34,8 +34,12 @@ def _check_native_abi():
     return nmax.value
 
 
-def evaluate_geo(model, energies_mev, positions_geo_re):
-    """Return [position][threshold] omnidirectional integral flux in m^-2 s^-1.
+def evaluate_geo(model, energies_mev, positions_geo_re, *, flux_type='integral'):
+    """Return [position][energy] omnidirectional integral or differential flux.
+
+    Integral output is m^-2 s^-1; differential output is m^-2 s^-1 MeV^-1.
+    The latter is the provider's fixed +/-0.001 MeV central difference,
+    not a fitted derivative or a directional flux per steradian.
 
     GEO is Earth-fixed Cartesian; 1 Re = 6371.2 km. Historical magnetic
     coordinates are computed internally by fly_in_nasa_aeap1, not by modern
@@ -44,10 +48,14 @@ def evaluate_geo(model, energies_mev, positions_geo_re):
     """
     if model not in _MODELS:
         raise ValueError("model must be ae8min, ae8max, ap8min or ap8max")
+    if flux_type not in ('integral','differential'):
+        raise ValueError('flux_type must be integral or differential')
     if spacepy.__version__ != "0.8.0":
         raise ValueError("this ABI adapter requires SpacePy 0.8.0")
     which, species, activity, magnetic, reference_year = _MODELS[model]
     low, high = (0.05, 6.99984375) if species == "electrons" else (0.1, 300.0)
+    if flux_type == 'differential':
+        low, high = (0.051,6.99884375) if species=='electrons' else (0.101,299.999)
     if not 1 <= len(energies_mev) <= 25 or any(not isinstance(e, numbers.Real) or isinstance(e, (bool, np.bool_)) or not math.isfinite(e) or not low <= e <= high for e in energies_mev):
         raise ValueError(f"require 1..25 thresholds within [{low},{high}] MeV")
     raw_positions = np.asarray(positions_geo_re)
@@ -73,7 +81,7 @@ def evaluate_geo(model, energies_mev, positions_geo_re):
     flux = np.full((nmax, emax), bad, dtype=np.float64, order="F")
     with _lock:
         irbempy.irbemlib.fly_in_nasa_aeap1(
-            i4(len(positions)), i4(1), i4(which), i4(3), i4(len(energies_mev)),
+            i4(len(positions)), i4(1), i4(which), i4(3 if flux_type=='integral' else 1), i4(len(energies_mev)),
             energy.ctypes.data_as(ctypes.POINTER((r8 * 2) * emax)),
             years.ctypes.data_as(ctypes.POINTER(i4 * nmax)),
             days.ctypes.data_as(ctypes.POINTER(i4 * nmax)),
@@ -88,14 +96,16 @@ def evaluate_geo(model, energies_mev, positions_geo_re):
             if value == bad:
                 out.append(None)
                 unavailable += 1
-            elif not math.isfinite(float(value)) or value <= 0:
+            elif not math.isfinite(float(value)) or value < 0 or (flux_type=='integral' and value==0):
                 raise ValueError("unexpected native flux result; refusing to invent a value")
             else:
                 out.append(float(value) * 1e4)
         values.append(out)
+    key='flux_m2_s' if flux_type=='integral' else 'flux_m2_s_mev'
     return {"model": model, "species": species, "solar_cycle": activity,
             "magnetic_model": magnetic, "mapping_reference_year": reference_year,
             "coordinate_system": "GEO Cartesian", "position_unit": "Re=6371.2 km",
-            "flux_kind": "omnidirectional integral above threshold", "flux_unit": "m^-2 s^-1",
-            "energies_mev": list(energies_mev), "flux_m2_s": values,
+            "flux_kind": "omnidirectional integral above threshold" if flux_type=='integral' else 'omnidirectional native central-difference differential',
+            "flux_unit": "m^-2 s^-1" if flux_type=='integral' else 'm^-2 s^-1 MeV^-1',
+            "energies_mev": list(energies_mev), key: values,
             "unavailable_values": unavailable, "state_kind": "historical empirical map, not observed"}

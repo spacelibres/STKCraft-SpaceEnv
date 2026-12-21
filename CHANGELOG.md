@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.60 — 2026-12-21
+
+- Add explicitly selected native AE8/AP8 differential GEO spectra alongside the unchanged integral default.
+- Keep per-MeV units, native finite-difference support, missing values and historical mapping conventions explicit.
+- Run all four solar-cycle maps at explicit LEO heights and nominal geostationary locations; verify local differential/integral plots against native scalar calls and integral stencils.
+
 ## 0.1.59 — 2026-12-21
 
 - Add native GOES-16 BRF magnetic vectors with explicit quality and averaging support.

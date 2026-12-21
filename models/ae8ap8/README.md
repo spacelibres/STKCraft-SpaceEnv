@@ -1,8 +1,9 @@
 # Optional historical geographic radiation flux
 
 This Python component uses the pinned SpacePy 0.8.0 / IRBEM native mapping
-chain for AE8MIN, AE8MAX, AP8MIN and AP8MAX. It returns **omnidirectional
-integral flux above each energy threshold**, in m^-2 s^-1. It is separate
+chain for AE8MIN, AE8MAX, AP8MIN and AP8MAX. By default it returns **omnidirectional
+integral flux above each energy threshold**, in m^-2 s^-1. Optional native
+differential output has units m^-2 s^-1 MeV^-1. It is separate
 from the Rust API that evaluates caller-supplied native L and B/B0 coordinates.
 
 ## Run
@@ -52,6 +53,39 @@ are Fortran contiguous. Calls through this wrapper serialize the native
 shared state; direct calls to the same IRBEM library are outside that lock.
 No fallback field, energy clamp, arbitrary shell geometry, dose, particle
 trajectory or directional flux is supplied.
+
+## Native differential spectra
+
+Use `evaluate_geo(model, energies_mev, positions_geo_re,
+flux_type="differential")`, or add `"flux_type": "differential"` to the CLI
+request. The optional selector defaults to `"integral"`; other selectors
+are rejected. Differential results use **`flux_m2_s_mev`**, keeping the
+integral field **`flux_m2_s`** and its meaning unchanged. Both remain
+omnidirectional; neither has a per-steradian unit or requires a 4-pi factor.
+
+IRBEM `whatf=1` computes `(F(>E-0.001)-F(>E+0.001))/0.002`, with energy in
+MeV, from the historical integral map. This is the provider's fixed central
+difference, not an analytic derivative, fitted smooth spectrum or independent
+measurement. Native map interpolation corners may produce visible slope
+changes. The wrapper does not smooth or conceal them.
+
+To keep the full stencil inside the reviewed map energy domain, accepted
+differential centres are **0.051..6.99884375 MeV** for electrons and
+**0.101..299.999 MeV** for protons. Integral limits remain unchanged. Native
+missing/below-resolution values stay `None`; an actual native differential
+zero remains zero. Both integral stencil endpoints must exceed the native
+map's 1 cm^-2 s^-1 resolution floor before IRBEM supplies a differential
+result. Missing support is not a physical zero.
+
+The original historical geographic mapping and model-specific reference
+years apply equally to both output types. Energy batching must respect the
+25-energy native limit and preserve original order. Local plotted spectra
+evaluate all four maps at WGS84 heights 400/800/1200 km at two explicitly
+specified geographic locations, and at nominal geostationary height 35786 km
+at three longitudes, using 166 energies per map and position. GEO as a
+coordinate-system name does not mean geostationary orbital altitude. These
+are fixed spatial evaluations, not orbit averages. Gaps remain visible;
+generated plots and raw outputs are not bundled.
 
 ## Provenance and validation limits
 

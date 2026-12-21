@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.1.53",
+  "version": "0.1.54",
   "rust_toolchain": "1.99.1",
   "documentation_language": "en",
   "files": [
@@ -21,8 +21,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "a0615725cb6f098db77200d833cdd32a377a89e9f07306ea0b159458e6332b4b",
-      "bytes": 926
+      "sha256": "827781f730b79ed82e3beb90f286d08d2848b914b3700d468e2ea5b9a9628aea",
+      "bytes": 1537
     },
     {
       "path": "applications/particle_motion/__init__.py",
@@ -56,18 +56,18 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "1e67e7d27d08bac7c2d77bbf0c39d6a348187fdd5cd0e1b8f7420778e6df42ba",
+      "sha256": "36969c5256885cb434c51e46f242d5e50f203a9c0c7173883586433ec6d32a02",
       "bytes": 614
     },
     {
       "path": "Cargo.toml",
-      "sha256": "1efdc44b9d2248ee5f69e3a5301846a8e86e740914527604e590bdbab099f93a",
+      "sha256": "76d1ff7e9b52564f57d3bd0f353d0fcac34261afe4fbfcf8b1b3e3f8c3af278d",
       "bytes": 375
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "e83bd20ae28d1430a5b78292d6a52b04cacb15aecf0e318d38f20e2910bd8126",
-      "bytes": 4231
+      "sha256": "bdc1d3011238abfcadc100cacb5b6791b21416f576a265dbf6977c31c526d60e",
+      "bytes": 4540
     },
     {
       "path": "docs/DATA.md",
@@ -81,12 +81,12 @@
     },
     {
       "path": "docs/MODELS.md",
-      "sha256": "ecd9ac63673d10e9394e1deabe5c808cd771108da50e8e84d60011b71d8b47ea",
+      "sha256": "cf63213b294acb72a85de083f70fd3bd6c8652baf6ca38620afd20be55bfdb2b",
       "bytes": 13514
     },
     {
       "path": "docs/VERSIONING.md",
-      "sha256": "bf16e61c66ddb0de1844d3ed7722edd6829c55c25c79c31ef56e5d11cc2c5904",
+      "sha256": "871b7c8b943f0b371beefae47858452b3dac840a7eafd9d2eb637ca643e27d2f",
       "bytes": 1428
     },
     {
@@ -216,7 +216,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "2f03d6eba7d04dec010f1cb37d2907acaeefc9ce73840ee59ce820baea1ba498",
+      "sha256": "4273606fa03a4dd1a4d25a4a34eba844c176aca929c95ad36b21ca9c0f1a5d26",
       "bytes": 6033
     },
     {
@@ -406,13 +406,13 @@
     },
     {
       "path": "web/README.md",
-      "sha256": "f9404ecd87cb664af6bdf3ba5a0cce16ea8163497be0b0b311ec2ba5473b0939",
-      "bytes": 1412
+      "sha256": "e7cb1f78da8324cbbefa1fac22887033b6485e2a0bf8a8d76061098e214d6757",
+      "bytes": 2040
     },
     {
       "path": "web/spaceenv.css",
-      "sha256": "541a0d75c7f5ffd712202c09ca76b93a747c7244673436d709163a7353841701",
-      "bytes": 3209
+      "sha256": "f6ecf3313adca2d79c43d419763f801babec603b67042520ac2b68fe59229dbd",
+      "bytes": 4924
     }
   ]
 }

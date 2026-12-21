@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.54 — 2026-12-21
+
+- Use an opaque pure-black scientific canvas and matching page and panel backgrounds.
+- Keep concise controls, UTC, quantities and legends in the main view; move explanatory prose into collapsed source details.
+- Preserve scientific colors, spatial scales, data and model behavior.
+
 ## 0.1.53 — 2026-12-21
 
 - Add explicit-input Shue 1998 magnetopause and Jelinek 2012 dayside bow-shock geometry.

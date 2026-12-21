@@ -4,3 +4,16 @@
 
 /* Scientific density colors follow the renderer, independently of brand roles. */
 .density-ramp{background:linear-gradient(90deg,rgb(30,110,208),rgb(26,240,224) 40.22%,rgb(255,173,51) 78.26%,rgb(255,51,31))}
+
+/* Pure black scientific stage; model explanations stay in collapsed source details. */
+:root{--deep:#000000;--card:#000000}
+html,body,main,header,.stage,#world,.story,footer{background:#000000!important;background-image:none!important}
+header{height:64px;padding:12px 24px}header .brand img{width:36px;height:36px}.brand{gap:16px}
+header .brand span,header .header-links,.live,.stage-title p,.callout,.scene-note,.debris-caption,.story-main,footer>span:nth-child(2),.weather-explanation,#boundaryStatus small,.particle-panel>small,.aurora-panel>small{display:none!important}
+.stage-title{top:16px;left:24px}.stage-title h1{font-size:22px!important;font-weight:600!important;letter-spacing:0}
+.weather-panel,.magnetic-key,.particle-panel,.aurora-panel,.debris-panel,.radiation-panel,.heat-key,.region-tag,.sun-tag{background:#000000!important;backdrop-filter:none!important;box-shadow:none!important;border-color:#303030!important}
+.weather-panel,.magnetic-key,.particle-panel,.aurora-panel{padding:12px!important}
+.weather-panel p{margin:4px 0}.weather-panel button{margin:4px 0}#boundaryStatus{font-size:12px;line-height:1.5}
+.story{padding:12px 24px;justify-content:flex-end;border-color:#222}.controls{gap:8px}.controls button{min-height:40px;padding:8px 12px}
+footer{border-color:#222}#dataDetails[open]{background:#000!important}
+@media(max-width:650px){header{height:52px;padding:8px 16px}header .brand img{width:32px;height:32px}.stage-title{left:16px;top:12px}.stage-title h1{font-size:19px!important}.story{padding:12px 16px}.weather-mode.boundaries-mode .stage{min-height:960px}.weather-mode.boundaries-mode .weather-panel{top:540px;bottom:auto}.weather-mode.boundaries-mode .magnetic-key{bottom:12px}}

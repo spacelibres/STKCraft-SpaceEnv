@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.46. Public
+This document describes the runtime modules in version 0.1.47. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -61,6 +61,16 @@ errors, invalid fields and evaluator failures are explicit. Radial endpoints
 lie within the tolerance band; no out-of-domain surface extrapolation is used.
 A partial line is not automatically closed, nor is it a particle trajectory
 or an evaluation of general magnetic invariants.
+
+`GsmFrame::new` constructs a right-handed GSM basis from caller-supplied
+Earth-fixed Sun and northern dipole directions for one state. X points to
+the Sun; Z is the perpendicular northern dipole projection; Y completes the
+basis. Collinear directions are rejected. The computed tilt is positive
+toward the Sun. This is not the aberrated GSW frame and supplies no ephemeris.
+`MagneticModel::with_external_field_ecef` evaluates the internal field and an
+external-only callback in this basis. The callback takes GSM Re=6371.2 km
+positions and returns GSM nT. The result retains separate internal, external
+and total ECEF vectors in tesla. State consistency remains the caller's duty.
 
 `CenteredDipole` is a separate degree-one representation with ECEF position in
 metres and field in tesla. Its coordinates are not an automatic adapter to

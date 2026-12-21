@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.47 — 2026-12-21
+
+- Add explicit fixed-state GSM rotations and internal/external field composition
+  with separate source vectors and unit conversion.
+- Add a serial external-field worker interface for coupled evaluation.
+
 ## 0.1.46 — 2026-12-21
 
 - Add an optional explicit-input Python T96 external-field component, with

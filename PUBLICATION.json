@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.1.46",
+  "version": "0.1.47",
   "rust_toolchain": "1.99.1",
   "documentation_language": "en",
   "files": [
@@ -41,18 +41,18 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "addf66b5ada6c669f83d70e6b321d7093516d23637802fcf4a76420e6d77e51b",
+      "sha256": "cb4c4c3801320051ecf9e8bbdc0cd1ec7f1c04069178813a516c7a28d46fe6c8",
       "bytes": 614
     },
     {
       "path": "Cargo.toml",
-      "sha256": "3632a39cd835f35b080e2501f0dd3c6dc617a7728d1ef85ac5efa823e805df50",
+      "sha256": "025f8669b230441abfd6a0d140345cdb8f23727f886f8cee40bde1dbe9bdfd76",
       "bytes": 375
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "0adda41136a151f4cbb2dae5951068d185dfeeb926a74e9a48ab809166605850",
-      "bytes": 1845
+      "sha256": "35b6cf4d33f0aa96c58236dc0c568a7fbf1c30e5e78d1f5881ba2875afd6ed8f",
+      "bytes": 2076
     },
     {
       "path": "docs/DATA.md",
@@ -66,12 +66,12 @@
     },
     {
       "path": "docs/MODELS.md",
-      "sha256": "bff098d8607bf95bf575be5bffa033d155f097e0f990e4aecb9e0531c6da78ec",
-      "bytes": 7611
+      "sha256": "9894dba93b35c983ac6d2253629e52104a4d9b19486be180c5d0fb24075cbcc6",
+      "bytes": 8293
     },
     {
       "path": "docs/VERSIONING.md",
-      "sha256": "8b88266b2312341b25ddcce276e1ec1262a63fd95fb293faf74a9f401e19c4d1",
+      "sha256": "d4da06c1aef1e84155d3fad6cfd723d2fd18603e66595e9ebec4d6e732435f8e",
       "bytes": 1428
     },
     {
@@ -96,13 +96,18 @@
     },
     {
       "path": "models/t96/README.md",
-      "sha256": "b4a781f655720da306d61241a5ab97cd64421ecbc0d925cb3b35ab815944e970",
-      "bytes": 2894
+      "sha256": "5970d0bf9ed0b9e2d6b823313e1ca1a11cb33c0df9edee9c10e8c749cac84530",
+      "bytes": 3526
     },
     {
       "path": "models/t96/requirements.txt",
       "sha256": "3067abc34f0bc83f31c56d207a42fb999fc2eff4266475f703af08176f9596c2",
       "bytes": 120
+    },
+    {
+      "path": "models/t96/stream.py",
+      "sha256": "fb1600e686c6d8906c2396241e6dc0ab43229457680ea03877d258dd46d72385",
+      "bytes": 938
     },
     {
       "path": "NOTICE",
@@ -111,7 +116,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "61e77a25ab39857f74cd7c5114ca1df52c9627f6f8da145fcd92cfa57ebc639a",
+      "sha256": "50c6d73b93a6c29fc408c1f8a73ee122c7e6a7a0ac0f4bbc9011e89604ae3c99",
       "bytes": 6033
     },
     {
@@ -255,9 +260,14 @@
       "bytes": 8627
     },
     {
+      "path": "src/magnetic/gsm.rs",
+      "sha256": "d20fcaef08c9f5da41412fcf0cac7826aeec0ae9d68e1de96bf05c6103004c1f",
+      "bytes": 4103
+    },
+    {
       "path": "src/magnetic/mod.rs",
-      "sha256": "8491209a2e9e3fa8fb1c2b8d5db6ccc30cde03d98591f02c1ca388feebe2b058",
-      "bytes": 1389
+      "sha256": "3336292861013bff906db11ec13bdc853eb548987505420b9724e77f52d76088",
+      "bytes": 1474
     },
     {
       "path": "src/magnetic/trace.rs",

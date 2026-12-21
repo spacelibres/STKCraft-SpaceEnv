@@ -1,8 +1,9 @@
 # Optional T96 external magnetic field
 
 This Python production component evaluates the T96 external field in GSM axes.
-It is independent of the Rust library and is not yet wired into the local
-three-dimensional viewer. It does not include the Earth's internal field.
+It supplies external-only values; the Rust library can compose them with its
+internal field through an explicit GSM frame. It does not include the Earth's
+internal field on its own.
 
 ## Install and evaluate
 
@@ -63,3 +64,15 @@ That comparison does not establish global accuracy or storm-time fidelity.
 Sources: [NASA model definition](https://ccmc.gsfc.nasa.gov/models/Tsyganenko%20Magnetic%20Field~T96/),
 [NASA input interface](https://ccmc.gsfc.nasa.gov/ror/requests/instant/tsyganenko.php),
 [pinned upstream comparison](https://github.com/tsssss/geopack/blob/ab7efdc824b6613036648e21c18ee2ea413cf080/geopack/test_geopack1.md).
+
+
+## Serial worker
+
+`python -m models.t96.stream pressure_npa dst_nt by_nt bz_nt tilt_rad` fixes
+one state. It first writes `READY T96 GSM nT`. Each subsequent stdin line
+contains three GSM position components in Re; each output line contains three
+external field components in nT. Invalid input emits an `ERROR` line and exits
+with status 2. Callers must check the handshake, response length and exit
+status; never replace a failed response by zero field. Closing the worker
+ends that fixed state. The Rust composition API accepts the resulting vectors
+after consistent frame and unit conversion.

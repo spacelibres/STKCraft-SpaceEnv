@@ -36,3 +36,6 @@ pub use trace::{
     trace_field_line, FieldLine, FieldLineSample, TraceConfig, TraceDirection, TraceError,
     TraceStop,
 };
+
+mod gsm;
+pub use gsm::{CombinedField, CombinedFieldError, GsmFrame, GsmFrameError};

@@ -103,7 +103,7 @@ jobs:
               assert "result" in hello, hello
               assert hello["result"]["protocolVersion"] == "2025-11-25"
               assert hello["result"]["serverInfo"]["name"] == "spaceenv-mcp"
-              assert hello["result"]["serverInfo"]["version"] == "0.1.64"
+              assert hello["result"]["serverInfo"]["version"] == "0.1.65"
               process.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
               process.stdin.flush()
               listing = exchange({"jsonrpc":"2.0","id":2,"method":"tools/list"})

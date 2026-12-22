@@ -13,7 +13,7 @@ use spaceenv::{
         trace_field_line, Geodetic, GsmFrame, MagneticModel, Shue1998, T96Input, TraceConfig,
         TraceDirection, TraceStop, T96,
     },
-    radiation::IntegralFlux,
+    radiation::{DifferentialFlux, IntegralFlux},
 };
 use std::sync::Arc;
 
@@ -120,6 +120,9 @@ pub enum Direction {
 #[derive(Debug, Deserialize, Serialize, schemars::JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct RadiationRequest {
+    /// Omit for integral flux; select differential for the fixed +/-0.001 MeV stencil.
+    #[serde(default)]
+    differential: bool,
     /// ID registered with a model-specific --ae8min/--ae8max/--ap8min/--ap8max flag.
     map_id: String,
     /// Native historical model L, NOT radius in Earth radii or a modern L estimate.
@@ -231,7 +234,7 @@ impl SpaceEnvServer {
             "coefficient_inputs": self.inputs.magnetic.values().map(|x| &x.identity).collect::<Vec<_>>(),
             "radiation_inputs": self.inputs.radiation.values().map(|x| &x.identity).collect::<Vec<_>>(),
             "available_tools": ["spaceenv_capabilities", "spaceenv_workflow", "spaceenv_t96_field", "spaceenv_magnetosphere_field", "spaceenv_magnetic_field", "spaceenv_magnetic_trace", "spaceenv_radiation_spectrum", "spaceenv_magnetopause", "spaceenv_us1976", "spaceenv_nrlmsise00", "spaceenv_chapman"],
-            "not_implemented": ["geographic AE8/AP8 mapping", "differential AE8/AP8 spectrum", "OMNI/GOES scientific readers", "OP2010 precipitation", "GLOW emission"],
+            "not_implemented": ["geographic AE8/AP8 mapping", "OMNI/GOES scientific readers", "OP2010 precipitation", "GLOW emission"],
             "data_policy": "Only inputs explicitly registered at startup; IDs are not file paths. No network or file writes.",
             "limits": {"spectrum_thresholds":256, "boundary_angles":256, "trace_attempted_steps":2048}
         }))
@@ -448,7 +451,7 @@ impl SpaceEnvServer {
     }
 
     #[tool(
-        description = "Evaluate native historical AE8/AP8 omnidirectional INTEGRAL flux at explicit L and B/B0 for MeV thresholds. Not geographic conversion, differential flux, dose or GOES observation.",
+        description = "Evaluate native historical AE8/AP8 omnidirectional INTEGRAL flux at explicit L and B/B0 for MeV thresholds. Select differential=true for the native fixed-stencil spectrum. Not geographic conversion, dose or GOES observation.",
         annotations(
             read_only_hint = true,
             destructive_hint = false,
@@ -468,6 +471,15 @@ impl SpaceEnvServer {
         }
         let mut values = Vec::with_capacity(p.energies_mev.len());
         for energy in &p.energies_mev {
+            if p.differential {
+                match input.model.differential_flux(p.native_l,p.native_b_over_b0,*energy) {
+                    Ok(DifferentialFlux::Available{flux_m2_s_mev})=>values.push(json!({"energy_mev":energy,"status":"available","flux_m2_s_mev":flux_m2_s_mev})),
+                    Ok(DifferentialFlux::UnavailableOrBelowResolution)=>values.push(json!({"energy_mev":energy,"status":"unavailable_or_below_resolution","flux_m2_s_mev":null})),
+                    Err(e)=>return failure("model_domain",e),
+                }
+                continue;
+            }
+
             match input.model.integral_flux(p.native_l, p.native_b_over_b0, *energy) {
                 Ok(IntegralFlux::Available {flux_m2_s, log10_flux_cm2_s})=>values.push(json!({"energy_mev":energy,"status":"available","flux_m2_s":flux_m2_s,"log10_flux_cm2_s":log10_flux_cm2_s})),
                 Ok(IntegralFlux::UnavailableOrBelowResolution)=>values.push(json!({"energy_mev":energy,"status":"unavailable_or_below_resolution","flux_m2_s":null,"log10_flux_cm2_s":null})),
@@ -476,7 +488,7 @@ impl SpaceEnvServer {
         }
         success(
             json!({"input":input.identity,"native_l":p.native_l,"native_b_over_b0":p.native_b_over_b0,
-            "quantity":"omnidirectional integral flux above threshold", "flux_unit":"m^-2 s^-1", "energy_unit":"MeV", "values":values,
+            "quantity":if p.differential {"omnidirectional fixed-stencil differential flux"} else {"omnidirectional integral flux above threshold"}, "flux_unit":if p.differential {"m^-2 s^-1 MeV^-1"} else {"m^-2 s^-1"}, "energy_unit":"MeV", "values":values,
             "interpretation":"Historical statistical model, not a current global observation; unavailable values are not zero."}),
         )
     }

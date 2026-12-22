@@ -98,3 +98,10 @@ Geographic/differential AE8/AP8, OMNI/GOES and auroral models remain
 explicitly unsupported. Native T96 is described separately; adding MCP and
 a skill does not implement the remaining models.
 See the [native implementation backlog](RUST-INTEGRATION.md).
+
+Native differential spectra are now supported at explicit historical L and B/B0.
+Use `Ae8Ap8Map::differential_flux`, or `spaceenv_radiation_spectrum` with
+`differential: true`. The fixed +/-0.001 MeV stencil returns m^-2 s^-1 MeV^-1;
+both endpoints must lie inside the actual quantized map and be available.
+Missing endpoints remain missing, and negative/nonfinite differences are errors.
+The default MCP request remains integral. Geographic mapping is still pending.

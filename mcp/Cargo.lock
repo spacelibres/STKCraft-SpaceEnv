@@ -566,7 +566,7 @@ dependencies = [
 
 [[package]]
 name = "spaceenv"
-version = "0.1.64"
+version = "0.1.65"
 dependencies = [
  "libm",
  "stkcraft-time",
@@ -574,7 +574,7 @@ dependencies = [
 
 [[package]]
 name = "spaceenv-mcp"
-version = "0.1.64"
+version = "0.1.65"
 dependencies = [
  "rmcp",
  "serde",

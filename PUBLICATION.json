@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.1.64",
+  "version": "0.1.65",
   "rust_toolchain": "1.99.1",
   "documentation_language": "en",
   "files": [
@@ -11,7 +11,7 @@
     },
     {
       "path": ".github/workflows/build.yml",
-      "sha256": "64ff22659101161b6342dc457afddb0fd371b081538c1d75685e7d9b0584190e",
+      "sha256": "ef60afd1b75db09b6e43db68bd82a66c60d148da7c5c5f0400ce71d30fe2e4e9",
       "bytes": 6286
     },
     {
@@ -41,18 +41,18 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "ca8b41f56ef981e2c37134bfa7e72cbdf2ff53d39b370ea4f6b305e98b03300c",
+      "sha256": "ec0448052062ddc1e70c9f015f59cf10c8602e0bc3462de84ae179fa12d039f1",
       "bytes": 614
     },
     {
       "path": "Cargo.toml",
-      "sha256": "770c3755428034c9fcca57ff1c2f850f1d401864659af5ca1c42a6dda2beb2a7",
+      "sha256": "5b9bc08fe0a75c780d0a5051fa22dd5f329b4b4fa425cc0dac68b3e9d7338fcb",
       "bytes": 375
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "3f2dc9f72b7bcbdeda69191b707244bab55dce4ca4a91c6eb5dd162592b5e51a",
-      "bytes": 9999
+      "sha256": "0202d880b5185175814c24811a9d8d6239c2996faa5731f5b3e184a79e0f3722",
+      "bytes": 10306
     },
     {
       "path": "docs/DATA.md",
@@ -66,18 +66,18 @@
     },
     {
       "path": "docs/MCP.md",
-      "sha256": "5f84cce26e8f2ffb40c18d6030aae1030b202202cb27558f01521e9fe33691d3",
-      "bytes": 6522
+      "sha256": "7ead1ac0ee8a6d736bfa43b98de4450d184f09a0b8de6a06ff6440f243046d72",
+      "bytes": 6991
     },
     {
       "path": "docs/MODELS.md",
-      "sha256": "7d38d6c4bc2a41a292e31eef26cf71f4823c485c2cac871e8868db06f0cb57fb",
-      "bytes": 11401
+      "sha256": "798df6f0f229217965bbcd4365e4855dc735a69dc1747c02f3bf97dcfb57d426",
+      "bytes": 11877
     },
     {
       "path": "docs/RUST-INTEGRATION.md",
-      "sha256": "910b727c56fce11320b20df831cda85490d530d932de99254affecfabe9a826b",
-      "bytes": 5636
+      "sha256": "0cd3b82162a6095d78c13f8be304172387d1f0658b603a34e05bb5a68c8cd9f5",
+      "bytes": 6153
     },
     {
       "path": "docs/T96.md",
@@ -86,7 +86,7 @@
     },
     {
       "path": "docs/VERSIONING.md",
-      "sha256": "fb66be16a160c0332d221905a8fd37f1fc9bc21bcb3b287a8ba14cb3ee185852",
+      "sha256": "a4a4de07a932fadd39dc62dc2699419b21dfbccbe7d9ac1950df013ed4b3ed1f",
       "bytes": 1428
     },
     {
@@ -96,12 +96,12 @@
     },
     {
       "path": "mcp/Cargo.lock",
-      "sha256": "6916f51405fc5d24723fb7110e54bad36cb2631255248f0882d704ca3f422070",
+      "sha256": "2cf80bd8979b35d56b587887fb40730ae460a29b4a1022db401f99eaf20fea19",
       "bytes": 20763
     },
     {
       "path": "mcp/Cargo.toml",
-      "sha256": "2d44593291cb32f97122f4c8f425b8622cbfe9a0168bec61d830e442fc04f5da",
+      "sha256": "520ef77cdba5212e1aea5b3f7a4de568040862fc75d9bb45907c6227c0313d1e",
       "bytes": 612
     },
     {
@@ -116,8 +116,8 @@
     },
     {
       "path": "mcp/src/server.rs",
-      "sha256": "27761d301245b84cc0e9b00b8d7c1c759fae77283cd25d426c93dadc8733e76d",
-      "bytes": 25878
+      "sha256": "550a7a0da0ecded31b1f14a99a693c72d75b198f4b75e0064fe2d428ce61652a",
+      "bytes": 26754
     },
     {
       "path": "NOTICE",
@@ -126,7 +126,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "90f47049f84a0b513947f5f2c8b3e0c7ed60b10081875ca0457ceea2ad7b5c1e",
+      "sha256": "d8beee48a652a8276e11c308d2e8a8a58fdffdf8db7c411a607a15ce4c800bc5",
       "bytes": 6927
     },
     {
@@ -141,8 +141,8 @@
     },
     {
       "path": "skills/spacelibre-spaceenv/SKILL.md",
-      "sha256": "c8a3230d94a019f63dcc96b29f6ee77eac6a7a7275ee27820b7e979276c0c4ff",
-      "bytes": 4785
+      "sha256": "850660ab42a88c54f0dd80a089343af05b301a8a9948dc5cf65573c70aa15d18",
+      "bytes": 5212
     },
     {
       "path": "src/atmosphere/mod.rs",
@@ -321,8 +321,8 @@
     },
     {
       "path": "src/radiation/ae8ap8.rs",
-      "sha256": "6a6f69f78c50d3ce78a3204135af751ce6a3f63c39e5c04c66b90118cdce0b58",
-      "bytes": 15551
+      "sha256": "7e14aecf07477e477b29f0fe8e2e45887720149fbb12b0a1330fa3ff7618a37f",
+      "bytes": 17138
     },
     {
       "path": "src/radiation/LICENCE-LGPL-3.0",
@@ -331,8 +331,8 @@
     },
     {
       "path": "src/radiation/mod.rs",
-      "sha256": "930c6ed76ba5d70cedca3c7331f03511c1cb243a85ec7fc37877e99f8d9aceff",
-      "bytes": 167
+      "sha256": "6a3380b25f921fbdf9602a3464bf4fe393f6ed2bd2979fb920b463dda76f1c41",
+      "bytes": 185
     },
     {
       "path": "src/time.rs",

@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.64. Public
+This document describes the runtime modules in version 0.1.65. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -145,7 +145,7 @@ The wrapper's L ranges are 1.2–12 for electrons and 1–11 for protons, with
 B/B0 in 1–1000. Energy limits follow the actual quantized map, not a rounded
 nominal endpoint. Known original AE8MIN record ordering is preserved in its
 specific context; arbitrary malformed maps are not silently sorted. No
-geographic adapter, differential spectrum, dose or device response is provided.
+geographic adapter, dose or device response is provided. Differential spectra use the documented fixed energy stencil.
 
 This implementation is LGPL-3.0-or-later; see THIRD_PARTY.md.
 
@@ -192,9 +192,16 @@ when modules are combined.
 
 ## Native implementation boundary
 
-Only the Rust interfaces described above are included. Historical geographic AE-8/AP-8 mapping, differential AE-8/AP-8 spectra,
+Only the Rust interfaces described above are included. Historical geographic AE-8/AP-8 mapping,
 OMNI/GOES scientific readers, OP2010 precipitation and GLOW emission columns
 are not implemented in the Rust crate. Prior source releases included separate
 reference prototypes; those did not provide these capabilities to Rust callers.
 The general external-field callback remains an extension point; native T96 is now available separately.
 See [Rust integration and backlog](RUST-INTEGRATION.md).
+
+Native differential spectra are now supported at explicit historical L and B/B0.
+Use `Ae8Ap8Map::differential_flux`, or `spaceenv_radiation_spectrum` with
+`differential: true`. The fixed +/-0.001 MeV stencil returns m^-2 s^-1 MeV^-1;
+both endpoints must lie inside the actual quantized map and be available.
+Missing endpoints remain missing, and negative/nonfinite differences are errors.
+The default MCP request remains integral. Geographic mapping is still pending.

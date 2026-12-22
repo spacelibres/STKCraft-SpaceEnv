@@ -42,6 +42,13 @@ pub enum IntegralFlux {
     },
     UnavailableOrBelowResolution,
 }
+
+/// Fixed +/-0.001 MeV historical central difference, not a directional flux.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum DifferentialFlux {
+    Available { flux_m2_s_mev: f64 },
+    UnavailableOrBelowResolution,
+}
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Ae8Ap8Error {
     InvalidMap(&'static str),
@@ -67,6 +74,39 @@ pub struct Ae8Ap8Map {
     energies: Vec<f64>,
 }
 impl Ae8Ap8Map {
+    /// Omnidirectional differential flux in m^-2 s^-1 MeV^-1.
+    /// Both stencil endpoints must lie inside the actual quantized map and
+    /// return available integral flux. No endpoint clamping or extrapolation.
+    /// Native historical L and B/B0 must be supplied by the caller.
+    pub fn differential_flux(
+        &self,
+        l: f64,
+        b_over_b0: f64,
+        energy_mev: f64,
+    ) -> Result<DifferentialFlux, Ae8Ap8Error> {
+        let low = energy_mev - 0.001;
+        let high = energy_mev + 0.001;
+        if !energy_mev.is_finite() || low == high {
+            return Err(Ae8Ap8Error::OutsideDomain("differential energy stencil"));
+        }
+        let first = self.integral_flux(l, b_over_b0, low)?;
+        let second = self.integral_flux(l, b_over_b0, high)?;
+        match (first, second) {
+            (
+                IntegralFlux::Available { flux_m2_s: a, .. },
+                IntegralFlux::Available { flux_m2_s: b, .. },
+            ) => {
+                let flux = (a - b) / 0.002;
+                if !flux.is_finite() || flux < 0.0 {
+                    return Err(Ae8Ap8Error::NumericalFailure);
+                }
+                Ok(DifferentialFlux::Available {
+                    flux_m2_s_mev: flux,
+                })
+            }
+            _ => Ok(DifferentialFlux::UnavailableOrBelowResolution),
+        }
+    }
     /// Parse NASA radbelt ASC: one ignored leading column, then I6 fields.
     /// Header identity must match the explicit model. Lengths, ordered energy
     /// and L nodes, bounding sentinel records, and zero tail are validated.

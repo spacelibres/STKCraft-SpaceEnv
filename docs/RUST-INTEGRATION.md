@@ -78,8 +78,8 @@ data; numerical verification records remain separate.
   Statistical boundary radii use model Earth radii. These are independent
   calculations, not an automatically coupled magnetosphere solution.
 - AE8/AP8 accepts historical native `L`, `B/B0` and MeV; integral output uses
-  m^-2 s^-1. Geographic conversion and per-MeV differential spectra are not
-  currently Rust capabilities. An unavailable result must not become zero.
+  m^-2 s^-1. Geographic conversion remains unimplemented; per-MeV differential spectra
+  require explicit native historical magnetic coordinates. An unavailable result must not become zero.
 - `with_external_field_ecef` and field-line tracing accept caller-owned Rust
   callbacks. The callback must obey the documented units and frames. The bundled `T96` implementation can supply that callback with explicit
   model inputs; a generic callback alone does not identify a model.
@@ -92,7 +92,7 @@ data; numerical verification records remain separate.
 | --- | --- | --- |
 | T96 external magnetic field | Native Rust implemented | See [T96](T96.md) for driver/coordinate domains and comparison limits |
 | Geographic AE8/AP8 | Not implemented; native map-coordinate integral evaluator exists | Historical field and magnetic-coordinate mapping, separate from modern IGRF |
-| Differential AE8/AP8 | Not implemented | Explicit energy stencil, domain/resolution handling and independent comparison |
+| Differential AE8/AP8 | Native fixed +/-0.001 MeV stencil implemented | Explicit historical coordinates; no geographic conversion |
 | OMNI/GOES scientific products | Not implemented; existing SOLMAG/CelesTrak readers are separate | Native parsing, timestamps, quality masks, calibrated units and format boundaries |
 | OP2010 / GLOW / global aurora | Not implemented; Chapman-alpha is a separate parameterized model | Model/license assessment, native numerical implementation and validation |
 | Particle trajectories and rendering | Downstream application responsibility | Consume Rust fields/fluxes without moving application logic into the environment library |
@@ -101,3 +101,10 @@ Reference prototypes from earlier releases are excluded from the production
 distribution. They are evidence for future work, not alternative runtime
 backends. Each model becomes supported only when its native Rust API, error
 behavior, documented conventions and numerical checks are completed together.
+
+Native differential spectra are now supported at explicit historical L and B/B0.
+Use `Ae8Ap8Map::differential_flux`, or `spaceenv_radiation_spectrum` with
+`differential: true`. The fixed +/-0.001 MeV stencil returns m^-2 s^-1 MeV^-1;
+both endpoints must lie inside the actual quantized map and be available.
+Missing endpoints remain missing, and negative/nonfinite differences are errors.
+The default MCP request remains integral. Geographic mapping is still pending.

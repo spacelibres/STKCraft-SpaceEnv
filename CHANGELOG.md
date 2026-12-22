@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.65
+
+- Add native fixed-stencil AE8/AP8 differential spectra and optional MCP differential requests.
+- Verify 400 independent original Fortran stencils, including missing values and endpoint rejection.
+- Geographic mapping remains unimplemented; native historical magnetic coordinates are required.
+
+
 ## 0.1.64 — 2026-12-22
 
 - Implement the complete native T96 external-field kernel with explicit validated GSM inputs, no shared global work state and no interpreter dependency.

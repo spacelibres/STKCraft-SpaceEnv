@@ -42,9 +42,7 @@ download or redistribute licensed datasets.
   coordinate frame, quantity and unit. These are statistical/parameterized
   models unless a tool explicitly identifies an observation product.
 - AE8/AP8 L is not geometric radius. Historical B/B0 is not modern B/Bmin.
-  Geographic LEO/GEO mapping and differential AE8/AP8 spectra are currently
-  unsupported. Do not infer them using IGRF, a dipole or finite differences
-  and present them as implemented library results.
+  Geographic LEO/GEO mapping is currently unsupported. Do not infer them using IGRF, a dipole and present those approximations as native historical coordinates.
 - Preserve `unavailable_or_below_resolution` with null flux; never replace it
   with zero, interpolate over it, or convert an error into a physical result.
 - Field-line integration follows a fixed-state vector field. It is not
@@ -67,3 +65,10 @@ On a tool error, correct the explicit request or obtain the missing input.
 Do not repeatedly retry an unchanged unsupported calculation. For a visual
 output, plot the returned physical quantity and mask with its actual scale
 and units; model-derived values must not be labelled measurements.
+
+Native differential spectra are now supported at explicit historical L and B/B0.
+Use `Ae8Ap8Map::differential_flux`, or `spaceenv_radiation_spectrum` with
+`differential: true`. The fixed +/-0.001 MeV stencil returns m^-2 s^-1 MeV^-1;
+both endpoints must lie inside the actual quantized map and be available.
+Missing endpoints remain missing, and negative/nonfinite differences are errors.
+The default MCP request remains integral. Geographic mapping is still pending.

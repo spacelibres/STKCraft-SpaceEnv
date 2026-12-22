@@ -1,6 +1,6 @@
 [package]
 name = "spaceenv-mcp"
-version = "0.1.64"
+version = "0.1.65"
 edition = "2021"
 publish = false
 license = "MIT AND LGPL-3.0-or-later"
@@ -8,7 +8,7 @@ description = "Read-only MCP adapter for the native SpaceEnv Rust library"
 repository = "https://github.com/spacelibres/STKCraft-SpaceEnv"
 
 [dependencies]
-spaceenv = { path = "..", version = "=0.1.64" }
+spaceenv = { path = "..", version = "=0.1.65" }
 rmcp = { version = "=3.16.0", default-features = false, features = ["base64", "macros", "server", "transport-io"] }
 tokio = { version = "=1.55.0", features = ["macros", "rt-multi-thread"] }
 serde = { version = "=1.0.230", features = ["derive"] }

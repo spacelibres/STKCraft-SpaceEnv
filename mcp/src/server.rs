@@ -9,7 +9,10 @@ use serde_json::{json, Value};
 use spaceenv::{
     atmosphere::{nrlmsise00, us1976, Nrlmsise00Activity, Nrlmsise00Ap, Nrlmsise00Input},
     ionosphere::ChapmanAlpha,
-    magnetic::{trace_field_line, Geodetic, Shue1998, TraceConfig, TraceDirection, TraceStop},
+    magnetic::{
+        trace_field_line, Geodetic, GsmFrame, MagneticModel, Shue1998, T96Input, TraceConfig,
+        TraceDirection, TraceStop, T96,
+    },
     radiation::IntegralFlux,
 };
 use std::sync::Arc;
@@ -48,6 +51,63 @@ pub struct TraceRequest {
     max_arc_length_m: f64,
     /// Maximum attempted steps including rejected steps, 1..2048.
     max_steps: usize,
+    /// Optional native T96 coupling; omission retains the internal-only calculation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    external_t96: Option<T96Coupling>,
+}
+
+#[derive(Debug, Deserialize, Serialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct T96Request {
+    dynamic_pressure_npa: f64,
+    dst_nt: f64,
+    imf_by_gsm_nt: f64,
+    imf_bz_gsm_nt: f64,
+    dipole_tilt_rad: f64,
+    /// GSM Cartesian position in Earth radii, Re=6371.2 km; 1 < r < 60 Re.
+    position_gsm_re: [f64; 3],
+}
+
+#[derive(Debug, Deserialize, Serialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct T96Coupling {
+    /// Caller-supplied same-state Earth-fixed Sun direction, not an ephemeris.
+    sun_direction_ecef: [f64; 3],
+    dynamic_pressure_npa: f64,
+    dst_nt: f64,
+    imf_by_gsm_nt: f64,
+    imf_bz_gsm_nt: f64,
+}
+
+#[derive(Debug, Deserialize, Serialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct MagnetosphereRequest {
+    coefficient_id: String,
+    decimal_year: f64,
+    position_ecef_m: [f64; 3],
+    external_t96: T96Coupling,
+}
+
+fn prepare_external(
+    model: &MagneticModel,
+    year: f64,
+    drivers: &T96Coupling,
+) -> Result<(GsmFrame, T96), String> {
+    let north = model
+        .centered_dipole(year)
+        .map_err(|e| e.to_string())?
+        .north_axis_ecef();
+    let frame = GsmFrame::new(drivers.sun_direction_ecef, north)
+        .map_err(|_| "Sun direction and coefficient dipole cannot define GSM".to_owned())?;
+    let external = T96::new(T96Input {
+        dynamic_pressure_npa: drivers.dynamic_pressure_npa,
+        dst_nt: drivers.dst_nt,
+        imf_by_gsm_nt: drivers.imf_by_gsm_nt,
+        imf_bz_gsm_nt: drivers.imf_bz_gsm_nt,
+        dipole_tilt_rad: frame.dipole_tilt_rad(),
+    })
+    .map_err(|e| e.to_string())?;
+    Ok((frame, external))
 }
 
 #[derive(Debug, Deserialize, Serialize, schemars::JsonSchema)]
@@ -170,8 +230,8 @@ impl SpaceEnvServer {
             "runtime": "native Rust library, standalone Rust MCP adapter",
             "coefficient_inputs": self.inputs.magnetic.values().map(|x| &x.identity).collect::<Vec<_>>(),
             "radiation_inputs": self.inputs.radiation.values().map(|x| &x.identity).collect::<Vec<_>>(),
-            "available_tools": ["spaceenv_capabilities", "spaceenv_workflow", "spaceenv_magnetic_field", "spaceenv_magnetic_trace", "spaceenv_radiation_spectrum", "spaceenv_magnetopause", "spaceenv_us1976", "spaceenv_nrlmsise00", "spaceenv_chapman"],
-            "not_implemented": ["T96 external field", "geographic AE8/AP8 mapping", "differential AE8/AP8 spectrum", "OMNI/GOES scientific readers", "OP2010 precipitation", "GLOW emission"],
+            "available_tools": ["spaceenv_capabilities", "spaceenv_workflow", "spaceenv_t96_field", "spaceenv_magnetosphere_field", "spaceenv_magnetic_field", "spaceenv_magnetic_trace", "spaceenv_radiation_spectrum", "spaceenv_magnetopause", "spaceenv_us1976", "spaceenv_nrlmsise00", "spaceenv_chapman"],
+            "not_implemented": ["geographic AE8/AP8 mapping", "differential AE8/AP8 spectrum", "OMNI/GOES scientific readers", "OP2010 precipitation", "GLOW emission"],
             "data_policy": "Only inputs explicitly registered at startup; IDs are not file paths. No network or file writes.",
             "limits": {"spectrum_thresholds":256, "boundary_angles":256, "trace_attempted_steps":2048}
         }))
@@ -190,6 +250,75 @@ impl SpaceEnvServer {
         success(
             json!({"skill_name":"spacelibre-spaceenv", "skill_markdown":include_str!("../../skills/spacelibre-spaceenv/SKILL.md"), "connection_markdown":include_str!("../../skills/spacelibre-spaceenv/references/CONNECTION.md")}),
         )
+    }
+
+    #[tool(
+        description = "Evaluate native T96 external-only GSM field in nT at a GSM position in Re=6371.2 km with explicit pressure, Dst, IMF By/Bz and tilt. No internal field, time inference or observations.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = false
+        )
+    )]
+    fn spaceenv_t96_field(&self, Parameters(p): Parameters<T96Request>) -> CallToolResult {
+        let request = json!(&p);
+        let model = match T96::new(T96Input {
+            dynamic_pressure_npa: p.dynamic_pressure_npa,
+            dst_nt: p.dst_nt,
+            imf_by_gsm_nt: p.imf_by_gsm_nt,
+            imf_bz_gsm_nt: p.imf_bz_gsm_nt,
+            dipole_tilt_rad: p.dipole_tilt_rad,
+        }) {
+            Ok(m) => m,
+            Err(e) => return failure("model_domain", e),
+        };
+        match model.field_gsm_nt(p.position_gsm_re) {
+            Ok(field) => success(
+                json!({"model":"T96_1996","model_kind":"external_only","frame":"GSM","field_nt":field,"position_unit":"Re=6371.2 km","field_unit":"nT","request":request,
+                "interpretation":"Instantaneous empirical model; finite domain is not a calibration or observational accuracy guarantee. Exterior behavior retains historical reference-dipole subtraction."}),
+            ),
+            Err(e) => failure("model_domain", e),
+        }
+    }
+
+    #[tool(
+        description = "Combine native IGRF/WMM and T96 at an ECEF position in metres. Derive GSM north/tilt from the same coefficient year and explicit same-state Sun direction. Return separate internal/external/total ECEF fields in tesla; no ephemeris or default activity.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = false
+        )
+    )]
+    fn spaceenv_magnetosphere_field(
+        &self,
+        Parameters(p): Parameters<MagnetosphereRequest>,
+    ) -> CallToolResult {
+        let Some(input) = self.inputs.magnetic.get(&p.coefficient_id) else {
+            return failure(
+                "missing_input",
+                "unknown coefficient_id; inspect capabilities",
+            );
+        };
+        let (frame, external) =
+            match prepare_external(&input.model, p.decimal_year, &p.external_t96) {
+                Ok(s) => s,
+                Err(e) => return failure("model_domain", e),
+            };
+        match input
+            .model
+            .with_external_field_ecef(p.decimal_year, p.position_ecef_m, &frame, |g| {
+                external.field_gsm_nt(g)
+            }) {
+            Ok(b) => success(
+                json!({"input":input.identity,"request":p,"model_kind":"internal_plus_native_t96","frame":"ECEF","field_unit":"T",
+                "internal_ecef_t":b.internal_ecef_t,"external_ecef_t":b.external_ecef_t,"total_ecef_t":b.total_ecef_t,
+                "gsm_axes_ecef":frame.axes_ecef(),"dipole_tilt_rad":frame.dipole_tilt_rad(),
+                "interpretation":"Explicit fixed-state model composition, not observed global field. T96 exterior reference-dipole subtraction does not exactly cancel a modern IGRF field."}),
+            ),
+            Err(e) => failure("model_domain", format!("{e:?}")),
+        }
     }
 
     #[tool(
@@ -226,7 +355,7 @@ impl SpaceEnvServer {
     }
 
     #[tool(
-        description = "Integrate a fixed-state IGRF/WMM internal magnetic field line in ECEF metres. Returns stop reason and partial samples. Geometry is not a particle trajectory or full magnetosphere.",
+        description = "Integrate a fixed-state IGRF/WMM field line in ECEF metres, optionally coupled to native T96 with explicit solar direction/drivers. Returns stop reason and samples; not a particle trajectory.",
         annotations(
             read_only_hint = true,
             destructive_hint = false,
@@ -251,6 +380,23 @@ impl SpaceEnvServer {
                 "require 1..2048 steps, inner_radius_m >= 6378137 and max_arc_length_m <= 1e9",
             );
         }
+        let external_state = match &p.external_t96 {
+            Some(drivers) => {
+                if p.outer_radius_m + p.max_step_m >= 60.0 * 6_371_200.0 {
+                    return failure("request_limit", "coupled trace outer radius plus max step must remain below 60 T96 Earth radii");
+                }
+                match prepare_external(&input.model, p.decimal_year, drivers) {
+                    Ok(state) => Some(state),
+                    Err(e) => return failure("model_domain", e),
+                }
+            }
+            None => None,
+        };
+        let model_kind = if external_state.is_some() {
+            "internal_plus_native_t96"
+        } else {
+            "internal_only_exterior_continuation"
+        };
         let request = json!(&p);
         let config = TraceConfig {
             inner_radius_m: p.inner_radius_m,
@@ -267,7 +413,20 @@ impl SpaceEnvServer {
             Direction::Against => TraceDirection::Against,
         };
         match trace_field_line(p.seed_ecef_m, direction, config, |position| {
-            input.model.internal_field_ecef(p.decimal_year, position)
+            if let Some((frame, external)) = &external_state {
+                input
+                    .model
+                    .with_external_field_ecef(p.decimal_year, position, frame, |g| {
+                        external.field_gsm_nt(g)
+                    })
+                    .map(|b| b.total_ecef_t)
+                    .map_err(|e| format!("{e:?}"))
+            } else {
+                input
+                    .model
+                    .internal_field_ecef(p.decimal_year, position)
+                    .map_err(|e| e.to_string())
+            }
         }) {
             Ok(line) => {
                 let stop = match line.stop {
@@ -279,7 +438,7 @@ impl SpaceEnvServer {
                 };
                 let samples:Vec<_> = line.samples.iter().map(|s|json!({"position_ecef_m":s.position_m,"field_ecef_t":s.field_t,"arc_length_m":s.arc_length_m})).collect();
                 success(
-                    json!({"input":input.identity,"decimal_year":p.decimal_year,"model_kind":"internal_only_exterior_continuation",
+                    json!({"input":input.identity,"decimal_year":p.decimal_year,"model_kind":model_kind,
                     "request":request,"frame":"ECEF","direction":format!("{direction:?}"),"stop":stop,"samples":samples,
                     "interpretation":"Fixed-state field geometry; a stopping limit does not prove an open or closed field line. Local tolerance is not global accuracy."}),
                 )
@@ -441,6 +600,6 @@ impl ServerHandler for SpaceEnvServer {
     fn get_info(&self) -> ServerConfig {
         ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             .with_server_info(Implementation::new(env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION")))
-            .with_instructions("Read spaceenv_workflow and spaceenv_capabilities before evaluating models. Native Rust only. Preserve frames, units, registered data identities, missing states and model limitations. No T96 or geographic radiation backend is currently provided.")
+            .with_instructions("Read spaceenv_workflow and spaceenv_capabilities before evaluating models. Native Rust only. Preserve frames, units, registered data identities, missing states and model limitations. Native T96 is available with explicit GSM inputs or IGRF coupling; geographic radiation mapping is not provided.")
     }
 }

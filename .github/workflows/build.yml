@@ -103,12 +103,12 @@ jobs:
               assert "result" in hello, hello
               assert hello["result"]["protocolVersion"] == "2025-11-25"
               assert hello["result"]["serverInfo"]["name"] == "spaceenv-mcp"
-              assert hello["result"]["serverInfo"]["version"] == "0.1.63"
+              assert hello["result"]["serverInfo"]["version"] == "0.1.64"
               process.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
               process.stdin.flush()
               listing = exchange({"jsonrpc":"2.0","id":2,"method":"tools/list"})
-              assert len(listing["result"]["tools"]) == 9
-              for name, arguments in [("spaceenv_capabilities", {}), ("spaceenv_us1976", {"altitude_m":30000.0}), ("spaceenv_workflow", {})]:
+              assert len(listing["result"]["tools"]) == 11
+              for name, arguments in [("spaceenv_capabilities", {}), ("spaceenv_us1976", {"altitude_m":30000.0}), ("spaceenv_workflow", {}), ("spaceenv_t96_field", {"dynamic_pressure_npa":2.0,"dst_nt":-87.0,"imf_by_gsm_nt":2.0,"imf_bz_gsm_nt":-5.0,"dipole_tilt_rad":-0.533585131,"position_gsm_re":[-5.1,0.3,2.8]})]:
                   result = exchange({"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":name,"arguments":arguments}})["result"]
                   assert not result.get("isError"), result
                   assert result["structuredContent"]["status"] == "ok"

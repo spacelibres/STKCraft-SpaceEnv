@@ -21,7 +21,9 @@ use the repository's `docs/RUST-INTEGRATION.md` (local authoring copy:
 | User needs | Tool | Required distinction |
 | --- | --- | --- |
 | Internal IGRF/WMM at a geographic point | `spaceenv_magnetic_field` | COF ID, UTC decimal year, WGS84 degrees/km; NED tesla and nT |
-| Fixed-state magnetic field geometry | `spaceenv_magnetic_trace` | ECEF metres, ECEF tesla, explicit direction and integration bounds; internal field only |
+| Native external T96 field | `spaceenv_t96_field` | Explicit GSM Re/nT, tilt rad and solar-wind/Dst drivers; external field only |
+| Combined internal + T96 field | `spaceenv_magnetosphere_field` | ECEF m/T, COF year and explicit same-state Sun direction/drivers; retain source components |
+| Fixed-state magnetic field geometry | `spaceenv_magnetic_trace` | ECEF metres/tesla, explicit bounds/direction; optional `external_t96` coupling, otherwise internal only |
 | Trapped-particle integral spectrum | `spaceenv_radiation_spectrum` | Map ID, native historical L and B/B0, explicit MeV thresholds; omnidirectional m^-2 s^-1 |
 | Statistical magnetopause | `spaceenv_magnetopause` | nPa, GSM Bz nT, polar angle rad; dimensionless model Earth radii |
 | Lower neutral atmosphere | `spaceenv_us1976` | Geometric altitude 0..70000 m; SI outputs |
@@ -52,9 +54,14 @@ download or redistribute licensed datasets.
 - The internal field, statistical magnetopause and radiation maps remain
   separate models. Their simultaneous display does not establish a coupled
   magnetosphere or a same-UTC global observation.
-- T96 external fields, OMNI/GOES scientific readers, OP2010 and GLOW are not
-  native capabilities yet. Do not launch Python prototypes as a backend or
-  claim that an external-field callback implements T96.
+- Native T96 uses finite explicit driver/position domains, not a universal
+  calibration guarantee. Coupled tools derive tilt from the same coefficient
+  year and caller Sun direction. Preserve its historical reference-dipole
+  subtraction outside the model magnetopause; modern IGRF does not cancel it
+  exactly. Never replace the native T96 boundary with the separate Shue model.
+- OMNI/GOES scientific readers, OP2010 and GLOW are not native capabilities
+  yet. Do not launch reference prototypes as a backend. A generic external
+  callback does not by itself identify or implement a physical model.
 
 On a tool error, correct the explicit request or obtain the missing input.
 Do not repeatedly retry an unchanged unsupported calculation. For a visual

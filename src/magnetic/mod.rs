@@ -42,3 +42,6 @@ pub use gsm::{CombinedField, CombinedFieldError, GsmFrame, GsmFrameError};
 
 mod boundary;
 pub use boundary::{BoundaryError, Jelinek2012BowShock, Shue1998};
+
+mod t96;
+pub use t96::{T96Error, T96Input, T96};

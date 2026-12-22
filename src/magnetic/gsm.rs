@@ -2,6 +2,13 @@
 /// Invalid or nearly collinear directions cannot define a stable GSM basis.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct GsmFrameError;
+
+impl std::fmt::Display for GsmFrameError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("directions cannot define a stable GSM frame")
+    }
+}
+impl std::error::Error for GsmFrameError {}
 /// Right-handed GSM basis. X points toward the Sun, Z is the north dipole
 /// direction projected perpendicular to X, and Y = Z cross X. This is GSM,
 /// not the solar-wind-aberrated GSW frame. No ephemeris is inferred.
@@ -75,6 +82,24 @@ pub enum CombinedFieldError<E> {
     Internal(super::MagneticError),
     External(E),
     NonFiniteExternal,
+}
+impl<E: std::fmt::Display> std::fmt::Display for CombinedFieldError<E> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Internal(e) => write!(f, "internal magnetic field: {e}"),
+            Self::External(e) => write!(f, "external magnetic field: {e}"),
+            Self::NonFiniteExternal => f.write_str("combined magnetic field is not finite"),
+        }
+    }
+}
+impl<E: std::error::Error + 'static> std::error::Error for CombinedFieldError<E> {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::Internal(e) => Some(e),
+            Self::External(e) => Some(e),
+            Self::NonFiniteExternal => None,
+        }
+    }
 }
 impl super::MagneticModel {
     /// Combine the internal harmonic field with an external-only GSM callback.

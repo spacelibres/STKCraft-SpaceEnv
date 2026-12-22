@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.64 — 2026-12-22
+
+- Implement the complete native T96 external-field kernel with explicit validated GSM inputs, no shared global work state and no interpreter dependency.
+- Verify 4,744 states against two independent implementations, all 31 component routines and the major current/boundary branches; distinguish numerical equivalence from observational accuracy.
+- Add direct coefficient-derived northern dipole direction and standard GSM/combined-field error chains.
+- Add native T96 and combined IGRF/T96 MCP tools, plus optional explicit T96 coupling in field-line traces; update the skill and retain existing internal-only requests.
+- Replace the local magnetic report probe with native Rust T96; keep historical prototype code and validation outputs outside the public tree.
+
+
 ## 0.1.63 — 2026-12-22
 
 - Add a separate native Rust stdio MCP server using the pinned official SDK; keep the library dependency graph unchanged.

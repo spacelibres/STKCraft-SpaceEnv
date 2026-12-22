@@ -6,7 +6,7 @@
 
 **Explicit-input space-environment models and data readers for scientific computing in Rust.**
 
-Version **0.1.63** · Rust 2021 · GitHub source distribution
+Version **0.1.64** · Rust 2021 · GitHub source distribution
 
 SpaceEnv is a foundation library alongside time and geometry libraries. It
 answers environment questions from explicit model inputs, coefficients and
@@ -18,7 +18,7 @@ Pin the reviewed Git tag in your application's `Cargo.toml`:
 
 ```toml
 [dependencies]
-spaceenv = { git = "https://github.com/spacelibres/STKCraft-SpaceEnv.git", tag = "v0.1.63" }
+spaceenv = { git = "https://github.com/spacelibres/STKCraft-SpaceEnv.git", tag = "v0.1.64" }
 ```
 
 ```rust
@@ -62,7 +62,7 @@ input identity and missing-value rules. See [MCP and skill setup](docs/MCP.md).
 | --- | --- | --- |
 | `atmosphere` | US1976 subset; NRLMSISE-00 neutral species, temperatures and mass densities | US1976: geometric 0–70 km; NRLMSISE-00 wrapper: 0–1000 km, standard physical switches and explicit activity |
 | `flux` | SOLMAG and CelesTrak readers; explicit F10.7 policies and NRLMSISE-00 history inputs | No silent observed/predicted substitution, gap filling or activity fallback |
-| `magnetic` | IGRF/WMM NED and full ECEF fields; adaptive field-line tracing; explicit GSM composition; statistical boundary geometry | Supply coefficients, epoch and frames; external-field callback is caller-supplied; T96 is not implemented in this crate |
+| `magnetic` | IGRF/WMM NED and full ECEF fields; adaptive field-line tracing; explicit GSM composition; statistical boundary geometry | Supply coefficients, epoch and frames; native T96 has explicit GSM drivers/tilt; caller supplies consistent epoch and frames |
 | `eclipse` | Solar visibility using explicit spherical-source/occluder geometry | Geometry only; no ephemeris or propagation |
 | `irradiance` | Direct solar, receiving-plane projection, uniform-sphere infrared and Lambertian albedo | Explicit geometry and parameters; not surface temperature or a force model |
 | `radiation` | Historical AE-8/AP-8 map parsing and omnidirectional integral flux | Native historical `L`, `B/B0` and MeV inputs; no automatic modern-field coordinate conversion |
@@ -89,7 +89,7 @@ and several raw MASTER accessors retain documented native units. Read
 ## Build and API documentation
 
 ```sh
-git clone --branch v0.1.63 https://github.com/spacelibres/STKCraft-SpaceEnv.git
+git clone --branch v0.1.64 https://github.com/spacelibres/STKCraft-SpaceEnv.git
 cd STKCraft-SpaceEnv
 cargo check --locked --lib
 cargo doc --locked --no-deps
@@ -116,7 +116,7 @@ the library does not establish observational accuracy or complete model coverage
 ## Version and compatibility
 
 `Cargo.toml`, `Cargo.lock`, this README, `PUBLICATION.json`, the annotated Git
-tag and the GitHub release must agree on **0.1.63**. Published tags are
+tag and the GitHub release must agree on **0.1.64**. Published tags are
 immutable. This is a `0.x` API; compatibility changes and limitations are
 recorded in [CHANGELOG.md](CHANGELOG.md). See [versioning](docs/VERSIONING.md).
 

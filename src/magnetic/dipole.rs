@@ -73,6 +73,12 @@ fn checked(x: f64) -> Result<f64, DipoleError> {
     }
 }
 impl CenteredDipole {
+    /// Unit ECEF direction toward the northern geomagnetic dipole pole.
+    /// This is opposite to the physical dipole moment and defines GSM north.
+    pub fn north_axis_ecef(&self) -> [f64; 3] {
+        self.axis
+    }
+
     /// Construct from reference radius in metres and degree-one coefficients in tesla.
     pub fn from_gauss(
         radius_m: f64,

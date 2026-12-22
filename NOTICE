@@ -16,3 +16,7 @@ Its upstream MIT notice is retained in assets/ALBATROSS-LICENSE.
 
 See THIRD_PARTY.md for component boundaries. External model datasets and
 generated build artifacts are not included.
+
+T96 external-field adaptation: MIT geopack port, Copyright (c) 2018 Sheng Tian;
+physical model by Nikolai Tsyganenko; Rust adaptation 2026 SpaceEnv contributors.
+See src/magnetic/t96/LICENSE-MIT and docs/T96.md.

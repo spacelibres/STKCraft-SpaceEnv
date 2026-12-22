@@ -7,6 +7,7 @@ The project MIT license does not replace the notices below.
 | NRLMSISE-00 engine and coefficient adaptation | Steven Michael's satkit, commit `30dd3fcb3bf7dbdfe9429c9d56ac6fc74b8ca77b` | MIT; `src/atmosphere/nrlmsise00/LICENSE-MIT` and source headers |
 | AE-8/AP-8 TRARA1/TRARA2 adaptation | IRBEM-LIB `AE8_AP8.f`; copyright 1987 D. Bilitza, 2007 S. Bourdarie; Rust adaptation 2026 SpaceEnv contributors | LGPL-3.0-or-later; `src/radiation/LICENCE-LGPL-3.0` and `src/radiation/ae8ap8.rs` |
 | Albatross SVG | Supplied STKCraft_web brand asset | Upstream MIT notice in `assets/ALBATROSS-LICENSE`; exact asset provenance in `assets/README.md` |
+| T96 external-field kernel | Nikolai Tsyganenko model; MIT geopack port by Sheng Tian at commit `ab7efdc824b6613036648e21c18ee2ea413cf080`; native Rust adaptation | MIT; `src/magnetic/t96/LICENSE-MIT`; original notice retained |
 | `libm` | crates.io package pinned by Cargo metadata | Dependency license remains in its own distribution |
 | `stkcraft-time` | crates.io package pinned by Cargo metadata | Dependency license remains in its own distribution |
 

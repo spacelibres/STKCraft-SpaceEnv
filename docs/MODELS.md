@@ -1,6 +1,6 @@
 # Model coverage and numerical conventions
 
-This document describes the runtime modules in version 0.1.63. Public
+This document describes the runtime modules in version 0.1.64. Public
 Rust types and error variants are the authoritative interface. This document lists implemented
 interfaces and their boundaries.
 
@@ -116,6 +116,15 @@ the historical magnetic coordinates used by AE-8/AP-8. Neither interface
 implements solar-wind compression, magnetotail physics or a general external
 magnetosphere.
 
+## Native T96 external field
+
+`magnetic::T96` evaluates external GSM vectors in nT with explicit instantaneous
+pressure, Dst, IMF By/Bz and dipole tilt. Positions use Re=6371.2 km. Work
+state is call-local; it has no interpreter or external model dependency.
+Use the explicit composition API to combine with IGRF, retaining source
+components and the historical exterior reference-dipole limitation.
+See [T96 contracts, provenance and numerical comparison](T96.md).
+
 ## Visibility and irradiance
 
 `eclipse::visibility` evaluates explicit observer, source and occluder spheres
@@ -183,10 +192,9 @@ when modules are combined.
 
 ## Native implementation boundary
 
-Only the Rust interfaces described above are included. T96 external fields,
-historical geographic AE-8/AP-8 mapping, differential AE-8/AP-8 spectra,
+Only the Rust interfaces described above are included. Historical geographic AE-8/AP-8 mapping, differential AE-8/AP-8 spectra,
 OMNI/GOES scientific readers, OP2010 precipitation and GLOW emission columns
 are not implemented in the Rust crate. Prior source releases included separate
 reference prototypes; those did not provide these capabilities to Rust callers.
-The external-field callback is an extension point, not a T96 implementation.
+The general external-field callback remains an extension point; native T96 is now available separately.
 See [Rust integration and backlog](RUST-INTEGRATION.md).

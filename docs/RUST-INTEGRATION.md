@@ -12,7 +12,7 @@ arguments enable caller-supplied IGRF/WMM coefficients and an AE8-MIN ASCII map:
 use spaceenv::{
     atmosphere::us1976,
     ionosphere::ChapmanAlpha,
-    magnetic::{Geodetic, MagneticModel, Shue1998},
+    magnetic::{Geodetic, GsmFrame, MagneticModel, Shue1998, T96Input, T96},
     radiation::{Ae8Ap8Map, Ae8Ap8Model, IntegralFlux},
 };
 
@@ -26,10 +26,28 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("vertical_tec_m2={}", layer.vertical_tec(100_000.0, 1_000_000.0)?);
     println!("magnetopause_nose_re={}", boundary.nose_re());
 
+    let external = T96::new(T96Input {
+        dynamic_pressure_npa: 2.0, dst_nt: -20.0,
+        imf_by_gsm_nt: 2.0, imf_bz_gsm_nt: -5.0, dipole_tilt_rad: 0.3,
+    })?;
+    println!("external_gsm_nt={:?}", external.field_gsm_nt([-5.1, 0.3, 2.8])?);
+
     if let Some(path) = args.first() {
         let model = MagneticModel::parse(&std::fs::read_to_string(path)?)?;
         let field = model.evaluate(2025.0, Geodetic::new(0.0, 0.0, 400.0))?;
         println!("internal_field_total_t={}", field.total_t());
+        // Prescribed Sun direction, not an ephemeris for the coefficient year.
+        let north = model.centered_dipole(2025.0)?.north_axis_ecef();
+        let frame = GsmFrame::new([1.0, 0.0, 0.0], north)?;
+        let coupled_external = T96::new(T96Input {
+            dipole_tilt_rad: frame.dipole_tilt_rad(), ..external.input()
+        })?;
+        let combined = model.with_external_field_ecef(
+            2025.0, [20_000_000.0, 1_000_000.0, 5_000_000.0], &frame,
+            |gsm| coupled_external.field_gsm_nt(gsm),
+        )?;
+        println!("combined_ecef_t={:?}", combined.total_ecef_t);
+
     }
     if let Some(path) = args.get(1) {
         let map = Ae8Ap8Map::parse_ascii(Ae8Ap8Model::Ae8Min, &std::fs::read_to_string(path)?)?;
@@ -63,8 +81,8 @@ data; numerical verification records remain separate.
   m^-2 s^-1. Geographic conversion and per-MeV differential spectra are not
   currently Rust capabilities. An unavailable result must not become zero.
 - `with_external_field_ecef` and field-line tracing accept caller-owned Rust
-  callbacks. The callback must obey the documented units and frames. A callback
-  interface is not a bundled T96 implementation.
+  callbacks. The callback must obey the documented units and frames. The bundled `T96` implementation can supply that callback with explicit
+  model inputs; a generic callback alone does not identify a model.
 - Ephemerides, Earth orientation and orbit propagation belong to the caller
   or geometry/time libraries. A renderer consumes results outside this crate.
 
@@ -72,7 +90,7 @@ data; numerical verification records remain separate.
 
 | Capability | Current Rust status | Required next implementation |
 | --- | --- | --- |
-| T96 external magnetic field | Not implemented; callback extension only | Native evaluator, driver domains, frame conventions and independent reference comparison |
+| T96 external magnetic field | Native Rust implemented | See [T96](T96.md) for driver/coordinate domains and comparison limits |
 | Geographic AE8/AP8 | Not implemented; native map-coordinate integral evaluator exists | Historical field and magnetic-coordinate mapping, separate from modern IGRF |
 | Differential AE8/AP8 | Not implemented | Explicit energy stencil, domain/resolution handling and independent comparison |
 | OMNI/GOES scientific products | Not implemented; existing SOLMAG/CelesTrak readers are separate | Native parsing, timestamps, quality masks, calibrated units and format boundaries |

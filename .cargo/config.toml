@@ -1,0 +1,13 @@
+[build]
+target-dir = "target"
+
+[profile.dev]
+incremental = false
+debug = 0
+
+[profile.test]
+incremental = false
+debug = 0
+
+[profile.release]
+incremental = false

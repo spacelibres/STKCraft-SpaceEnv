@@ -88,12 +88,12 @@ jobs:
           cargo check --locked --manifest-path mcp/Cargo.toml
           cargo clippy --locked --manifest-path mcp/Cargo.toml -- -D warnings
           cargo build --locked --manifest-path mcp/Cargo.toml
-          mcp/target/debug/spaceenv-mcp --version
+          target/debug/spaceenv-mcp --version
       - name: Verify MCP initialization and live tool calls
         shell: python
         run: |
           import json, subprocess
-          process = subprocess.Popen(["mcp/target/debug/spaceenv-mcp"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+          process = subprocess.Popen(["target/debug/spaceenv-mcp"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
           def exchange(message):
               process.stdin.write(json.dumps(message) + "\n")
               process.stdin.flush()
@@ -103,7 +103,7 @@ jobs:
               assert "result" in hello, hello
               assert hello["result"]["protocolVersion"] == "2025-11-25"
               assert hello["result"]["serverInfo"]["name"] == "spaceenv-mcp"
-              assert hello["result"]["serverInfo"]["version"] == "0.1.65"
+              assert hello["result"]["serverInfo"]["version"] == "0.1.66"
               process.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
               process.stdin.flush()
               listing = exchange({"jsonrpc":"2.0","id":2,"method":"tools/list"})

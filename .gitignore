@@ -54,3 +54,6 @@
 /skills/*
 !/skills/spacelibre-spaceenv/
 !/skills/spacelibre-spaceenv/**
+
+!/.cargo/
+!/.cargo/config.toml

@@ -12,7 +12,7 @@ From the repository root:
 
 ```sh
 cargo build --release --locked --manifest-path mcp/Cargo.toml
-mcp/target/release/spaceenv-mcp --version
+target/release/spaceenv-mcp --version
 ```
 
 On Windows the binary ends in `.exe`. Configure the MCP client to launch the
@@ -24,7 +24,7 @@ are standalone CLI actions and do not start an MCP session.
 Optional startup input registration:
 
 ```sh
-mcp/target/release/spaceenv-mcp --cof igrf14=/chosen/data/IGRF14.COF --ae8min ae8min=/chosen/data/ae8min.asc
+target/release/spaceenv-mcp --cof igrf14=/chosen/data/IGRF14.COF --ae8min ae8min=/chosen/data/ae8min.asc
 ```
 
 Each flag takes `ID=PATH`. Valid IDs contain 1..64 ASCII letters, digits,

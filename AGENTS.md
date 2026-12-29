@@ -23,3 +23,7 @@ Production environment capabilities must be implemented in Rust and callable fro
 ## MCP and skill contract
 
 Maintain the standalone native Rust MCP server and its companion skill with the library. Keep tool schemas, units, source identities, error/missing states and supported model coverage aligned. Verify real MCP client calls before release. The adapter must not add runtime dependencies to the root library or invoke external model processes. Publish production server/skill sources only; keep validation clients and local input data private.
+
+## Build artifact retention (mandatory)
+
+Use a single root target directory for library, MCP, consumer and publication checks. Do not create per-version target trees or override CARGO_TARGET_DIR to separate caches. Disable incremental compilation and dev/test debug symbols. Before finishing a build/test/release, retain only the latest verified deliverable, then run cargo clean to remove temporary compiler output, dependencies and incremental caches. Check live executable references before removing old deliverables; switch to the verified latest executable first. Keep one latest successful deliverable, without historical version copies or duplicate debug/release binaries. Source, input datasets, provenance and numerical verification reports are not compiler waste. Report any failed cleanup and remaining paths. Verify the retained executable version and operation. Cleanup is a required completion gate.

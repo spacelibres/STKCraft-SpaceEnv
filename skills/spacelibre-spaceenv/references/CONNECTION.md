@@ -6,7 +6,7 @@ From a reviewed SpaceEnv checkout, build the separate Rust server:
 cargo build --release --locked --manifest-path mcp/Cargo.toml
 ```
 
-The binary is `mcp/target/release/spaceenv-mcp` (`.exe` on Windows). Use its
+The binary is `target/release/spaceenv-mcp` (`.exe` on Windows). Use its
 absolute path in the MCP client's stdio configuration. No Python interpreter
 or model subprocess is needed. Do not put a shell command into the executable
 field. The server writes protocol messages only to stdout.

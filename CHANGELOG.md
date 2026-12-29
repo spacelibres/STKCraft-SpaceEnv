@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.66
+
+- Require shared Cargo output, disabled incremental/dev-test debug artifacts and cleanup before completion.
+- Retain only the latest verified deliverable while protecting live executable references, scientific data and verification records.
+
+
 ## 0.1.65
 
 - Add native fixed-stencil AE8/AP8 differential spectra and optional MCP differential requests.

@@ -1,9 +1,14 @@
 {
   "schema": 1,
-  "version": "0.1.65",
+  "version": "0.1.66",
   "rust_toolchain": "1.99.1",
   "documentation_language": "en",
   "files": [
+    {
+      "path": ".cargo/config.toml",
+      "sha256": "880b120bcb67564a86c62d14cdd0babd403e03a9981f3be826f9f440769d0b13",
+      "bytes": 160
+    },
     {
       "path": ".gitattributes",
       "sha256": "56197aec944130d79bfd41f6f7e6d4d26f753a35e0829c3901bb77c9d41154d7",
@@ -11,18 +16,18 @@
     },
     {
       "path": ".github/workflows/build.yml",
-      "sha256": "ef60afd1b75db09b6e43db68bd82a66c60d148da7c5c5f0400ce71d30fe2e4e9",
-      "bytes": 6286
+      "sha256": "60538fdc20c3978c8e1b02bbe755f41a8fe1ed9bd10b650603c06a6324d1b625",
+      "bytes": 6278
     },
     {
       "path": ".gitignore",
-      "sha256": "0c28a6ba1917b5bfe1eba9fa22c8eeb6606dafd7d98e686196e321c39f358614",
-      "bytes": 749
+      "sha256": "f4798c6fe51082576166ef0474688289c8ab975455fe2f1ded7e86f140498915",
+      "bytes": 781
     },
     {
       "path": "AGENTS.md",
-      "sha256": "5e0f7510f476fdc072f37aebabd63e714d4ad4039d25897fdc16f64437ef39c1",
-      "bytes": 2638
+      "sha256": "ec0fa1deed583b7931875cc848033c887cfd080500ad618fddc9dbc896bd3e7f",
+      "bytes": 3553
     },
     {
       "path": "assets/ALBATROSS-LICENSE",
@@ -41,18 +46,18 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "ec0448052062ddc1e70c9f015f59cf10c8602e0bc3462de84ae179fa12d039f1",
+      "sha256": "d0d3e03cc7c4d0fec45c0fe6b0b0c4477b073b43498b7b40f4d7b17fce9af9b6",
       "bytes": 614
     },
     {
       "path": "Cargo.toml",
-      "sha256": "5b9bc08fe0a75c780d0a5051fa22dd5f329b4b4fa425cc0dac68b3e9d7338fcb",
+      "sha256": "1faf09b7b3406f1213f41b77bc3b8f658ef0385334a840456be5b1d6438875b4",
       "bytes": 375
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "0202d880b5185175814c24811a9d8d6239c2996faa5731f5b3e184a79e0f3722",
-      "bytes": 10306
+      "sha256": "c0ed9d3ee5b6f0943d2788406b60a3a74b848fd43c102b48d4bcc919192ba6bc",
+      "bytes": 10560
     },
     {
       "path": "docs/DATA.md",
@@ -66,12 +71,12 @@
     },
     {
       "path": "docs/MCP.md",
-      "sha256": "7ead1ac0ee8a6d736bfa43b98de4450d184f09a0b8de6a06ff6440f243046d72",
-      "bytes": 6991
+      "sha256": "a12f34b711aa7282a79c1f9ef3a08ea076f4782c05851b98c4d245698f86bb5e",
+      "bytes": 6983
     },
     {
       "path": "docs/MODELS.md",
-      "sha256": "798df6f0f229217965bbcd4365e4855dc735a69dc1747c02f3bf97dcfb57d426",
+      "sha256": "1a8de7caf5c9797f1cf4adc515c21508c407bdebc8aed7e2a092a408e11e9f07",
       "bytes": 11877
     },
     {
@@ -86,7 +91,7 @@
     },
     {
       "path": "docs/VERSIONING.md",
-      "sha256": "a4a4de07a932fadd39dc62dc2699419b21dfbccbe7d9ac1950df013ed4b3ed1f",
+      "sha256": "9f82f6907174d2a060a63be2178d29006b472718258eb4b3999df86252850027",
       "bytes": 1428
     },
     {
@@ -96,12 +101,12 @@
     },
     {
       "path": "mcp/Cargo.lock",
-      "sha256": "2cf80bd8979b35d56b587887fb40730ae460a29b4a1022db401f99eaf20fea19",
+      "sha256": "ddac54ffe05e62d5a4371fb0ae23ae00feac5f9055ecc403ff07551c6e6fca05",
       "bytes": 20763
     },
     {
       "path": "mcp/Cargo.toml",
-      "sha256": "520ef77cdba5212e1aea5b3f7a4de568040862fc75d9bb45907c6227c0313d1e",
+      "sha256": "cd854eb14ab887064e4cbf96c4be0eae20b2beda82cbdaf806ce4682c4b7ec95",
       "bytes": 612
     },
     {
@@ -126,7 +131,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "d8beee48a652a8276e11c308d2e8a8a58fdffdf8db7c411a607a15ce4c800bc5",
+      "sha256": "f3eebb9ef578a9dc1d338427062f479ccce2e136e565b337ecfa12f4f9f9bf7f",
       "bytes": 6927
     },
     {
@@ -136,8 +141,8 @@
     },
     {
       "path": "skills/spacelibre-spaceenv/references/CONNECTION.md",
-      "sha256": "5a64aee98c4eb37da2e10d948f609b2fd946eb9850a257382f667c8b6a341b02",
-      "bytes": 2272
+      "sha256": "9562de719c436a9739a65955786472d7de804ab168eef323d0ab36e138d858d9",
+      "bytes": 2268
     },
     {
       "path": "skills/spacelibre-spaceenv/SKILL.md",
